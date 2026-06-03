@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LearnQuest — a tiny learning quest for Arika." />
+  <title>LearnQuest — Hi Arika 👋</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Nunito', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .heart-lost { filter: grayscale(1); opacity: 0.3; }
+    .pop { animation: pop 0.4s ease-out; }
+    @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.25)} 100%{transform:scale(1)} }
+    .slide-in { animation: slideIn 0.25s ease-out; }
+    @keyframes slideIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .opt:active { transform: scale(0.98); }
+    button { user-select: none; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50 via-white to-emerald-50 min-h-screen text-slate-800">
+  <!-- Header (always visible) -->
+  <header class="px-4 py-3 flex items-center justify-between max-w-md mx-auto">
+    <div class="text-2xl">🌱 <span class="font-extrabold text-base text-emerald-600">LearnQuest</span></div>
+    <div id="header-stats" class="flex gap-3 text-sm font-bold text-slate-700">
+      <span title="Streak">🔥 <span id="streak-count">0</span></span>
+      <span title="XP today">⚡ <span id="xp-today">0</span>/30</span>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-4 pb-16">
+    <!-- HOME SCREEN -->
+    <section id="screen-home" class="screen active slide-in">
+      <h1 class="text-3xl font-extrabold mt-6">Hi Arika 👋</h1>
+      <p class="text-slate-600 mt-1">Ready for today's quest?</p>
+
+      <div class="mt-6 bg-white rounded-2xl p-5 shadow-md border border-emerald-100">
+        <p class="text-xs uppercase tracking-wide text-emerald-600 font-bold">Today's lesson</p>
+        <h2 class="text-xl font-bold mt-1">🌱 Photosynthesis</h2>
+        <p class="text-sm text-slate-600 mt-2">Discover how plants make their own food — and where their mass really comes from.</p>
+        <button onclick="startLesson('photosynthesis')" class="mt-4 w-full bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-bold py-3 rounded-xl text-lg shadow">
+          Start lesson →
+        </button>
+      </div>
+
+      <h3 class="mt-10 text-lg font-bold text-slate-700">Library</h3>
+      <div id="library" class="mt-3 space-y-3"></div>
+
+      <p class="text-xs text-center text-slate-400 mt-10">
+        Built by Dad with ❤️. This is the early preview — the full app is coming.
+      </p>
+    </section>
+
+    <!-- READING SCREEN -->
+    <section id="screen-reading" class="screen">
+      <div class="flex items-center gap-3 mt-4">
+        <button onclick="confirmExit()" class="text-slate-400 text-xl px-2" aria-label="Exit">✕</button>
+        <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="reading-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="reading-hearts" class="text-base"></div>
+      </div>
+      <div class="mt-6">
+        <p class="text-xs uppercase tracking-wide text-emerald-600 font-bold">Reading</p>
+        <h2 id="reading-title" class="text-2xl font-extrabold mt-1"></h2>
+        <div id="reading-body" class="mt-4 text-lg leading-relaxed text-slate-700"></div>
+      </div>
+      <button id="reading-next-btn" onclick="readNext()" disabled class="mt-8 w-full bg-emerald-500 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl text-lg shadow">
+        Next →
+      </button>
+      <p id="reading-hint" class="text-center text-xs text-slate-400 mt-2">Take a moment to read…</p>
+    </section>
+
+    <!-- QUESTION SCREEN -->
+    <section id="screen-question" class="screen">
+      <div class="flex items-center gap-3 mt-4">
+        <button onclick="confirmExit()" class="text-slate-400 text-xl px-2" aria-label="Exit">✕</button>
+        <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="question-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="question-hearts" class="text-base"></div>
+      </div>
+      <div class="mt-6">
+        <p class="text-xs uppercase tracking-wide text-emerald-600 font-bold">Question</p>
+        <h2 id="question-prompt" class="text-xl font-bold mt-1 leading-snug"></h2>
+        <div id="question-options" class="mt-6 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK SCREEN -->
+    <section id="screen-feedback" class="screen">
+      <div id="feedback-banner" class="mt-12 p-6 rounded-2xl text-center slide-in">
+        <div id="feedback-emoji" class="text-6xl"></div>
+        <h2 id="feedback-headline" class="text-2xl font-extrabold mt-2"></h2>
+        <p id="feedback-correct-answer" class="mt-2 text-sm text-slate-600 font-semibold"></p>
+        <p id="feedback-explanation" class="mt-3 text-slate-700"></p>
+      </div>
+      <button onclick="continueAfterFeedback()" class="mt-8 w-full bg-emerald-500 text-white font-bold py-3 rounded-xl text-lg shadow">
+        Continue →
+      </button>
+    </section>
+
+    <!-- SUMMARY SCREEN -->
+    <section id="screen-summary" class="screen">
+      <div class="mt-12 text-center">
+        <div class="text-7xl">🎉</div>
+        <h2 class="text-3xl font-extrabold mt-4">Lesson complete!</h2>
+        <p class="text-slate-600 mt-2">Great work, Arika.</p>
+      </div>
+      <div class="mt-8 bg-white rounded-2xl p-6 shadow-md space-y-4 border border-emerald-100">
+        <div class="flex justify-between items-center">
+          <span class="text-slate-600">XP earned</span>
+          <span class="font-extrabold text-emerald-600 text-xl">+<span id="summary-xp">0</span> ⚡</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-600">Hearts</span>
+          <span id="summary-hearts" class="font-bold text-xl"></span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-600">Medal</span>
+          <span id="summary-medal" class="font-extrabold"></span>
+        </div>
+      </div>
+      <p id="summary-note" class="text-center text-sm text-slate-500 mt-4"></p>
+      <button onclick="goHome()" class="mt-6 w-full bg-emerald-500 text-white font-bold py-3 rounded-xl text-lg shadow">
+        Back to library →
+      </button>
+    </section>
+  </main>
+
+  <script>
+  // =====================================================================
+  // CONTENT — Phase 0 ships with Photosynthesis only. Add chapters by
+  // appending to this object; UI auto-picks them up.
+  // =====================================================================
+  const CHAPTERS = {
+    photosynthesis: {
+      title: "Photosynthesis",
+      emoji: "🌱",
+      description: "How plants make their food — and where their mass really comes from.",
+      sections: [
+        {
+          title: "What is photosynthesis?",
+          body: "<p>Photosynthesis is how plants make their own food. Using <strong>sunlight</strong> as energy, plants take <strong>water</strong> from the soil and <strong>carbon dioxide</strong> from the air, and turn them into a sugar called <strong>glucose</strong>.</p><p class='mt-3'>Glucose is what the plant uses to grow. As a by-product, the plant releases <strong>oxygen</strong> back into the air — the same oxygen we breathe.</p>"
+        },
+        {
+          title: "Van Helmont's willow tree",
+          body: "<p>In the 1600s, a scientist named <strong>Jan Baptist van Helmont</strong> wanted to find out where a plant's mass comes from. He planted a small willow tree weighing <strong>2.4&nbsp;kg</strong> in a pot with <strong>97.8&nbsp;kg</strong> of dried soil.</p><p class='mt-3'>For five years, he watered it only with rainwater. When he weighed everything again, the tree was now <strong>82.0&nbsp;kg</strong> — but the soil had lost only <strong>0.6&nbsp;kg</strong>!</p><p class='mt-3'>So where did the rest of that ~80&nbsp;kg come from? The answer turned out to be: <strong>the air</strong> — through photosynthesis.</p>"
+        },
+        {
+          title: "The equation",
+          body: "<p>In simple words:</p><p class='mt-3 p-3 bg-emerald-50 rounded-xl text-center font-semibold leading-relaxed'>carbon dioxide&nbsp;+&nbsp;water<br><span class='text-emerald-600'>↓ (sunlight energy)</span><br>glucose&nbsp;+&nbsp;oxygen</p><p class='mt-4'>In chemical symbols:</p><p class='mt-3 p-3 bg-emerald-50 rounded-xl text-center font-semibold'>6&nbsp;CO₂ + 6&nbsp;H₂O → C₆H₁₂O₆ + 6&nbsp;O₂</p><p class='mt-4 text-sm text-slate-600'>The reactants (on the left) come from the air and soil. The products (on the right) are food for the plant and the oxygen we breathe.</p>"
+        }
+      ],
+      questions: [
+        {
+          id: "p-q1",
+          type: "mcq",
+          prompt: "What three things does a plant need to perform photosynthesis?",
+          options: [
+            "Sunlight, water, and carbon dioxide",
+            "Soil, sunlight, and oxygen",
+            "Water and minerals only",
+            "Sunlight and warmth only"
+          ],
+          correct: 0,
+          explanation: "Photosynthesis needs light (energy), water (from the soil), and CO₂ (from the air). Oxygen is the by-product — not an input."
+        },
+        {
+          id: "p-q2",
+          type: "tf",
+          prompt: "Photosynthesis releases oxygen as a by-product.",
+          correct: true,
+          explanation: "Yes — plants split water molecules and release O₂. That's the oxygen we breathe."
+        },
+        {
+          id: "p-q3",
+          type: "mcq",
+          prompt: "In van Helmont's experiment, where did MOST of the willow tree's added mass come from?",
+          options: [
+            "From the soil",
+            "From rainwater alone",
+            "From the air (carbon dioxide)",
+            "From sunlight directly"
+          ],
+          correct: 2,
+          explanation: "The soil barely changed weight (0.6 kg lost), but the tree gained ~80 kg. Most of that new mass came from CO₂ in the air, captured during photosynthesis."
+        },
+        {
+          id: "p-q4",
+          type: "tf",
+          prompt: "Plants get most of their mass from the soil.",
+          correct: false,
+          explanation: "False. Van Helmont's tree gained ~80 kg while the soil lost less than 1 kg. Most of a plant's mass comes from air — specifically CO₂."
+        },
+        {
+          id: "p-q5",
+          type: "mcq",
+          prompt: "What is the chemical formula for glucose, the sugar plants make?",
+          options: [
+            "H₂O",
+            "CO₂",
+            "C₆H₁₂O₆",
+            "O₂"
+          ],
+          correct: 2,
+          explanation: "Glucose is C₆H₁₂O₆ — six carbons, twelve hydrogens, six oxygens. It's the energy molecule plants build from CO₂ and water."
+        }
+      ]
+    }
+  };
+
+  // =====================================================================
+  // STATE — persisted to localStorage so progress survives reloads.
+  // =====================================================================
+  const STORAGE_KEY = "learnquest.v1.state";
+  const DAILY_GOAL = 30;
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  }
+  function yesterdayStr() {
+    const d = new Date(); d.setDate(d.getDate() - 1);
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  }
+
+  function defaultState() {
+    return {
+      version: 1,
+      user: { name: "Arika" },
+      daily: { xp: 0, date: todayStr(), goalHitToday: false },
+      streak: { count: 0, lastDay: null },
+      chapters: {} // slug -> { medal, wrongQuestions: [], rightQuestions: [] }
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const s = JSON.parse(raw);
+      if (s.daily.date !== todayStr()) {
+        s.daily = { xp: 0, date: todayStr(), goalHitToday: false };
+      }
+      return s;
+    } catch (e) {
+      console.warn("State load failed; resetting.", e);
+      return defaultState();
+    }
+  }
+  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  let state = loadState();
+
+  function chapterState(slug) {
+    if (!state.chapters[slug]) {
+      state.chapters[slug] = { medal: "none", wrongQuestions: [], rightQuestions: [] };
+    }
+    return state.chapters[slug];
+  }
+  function heartsFor(slug) {
+    const cs = chapterState(slug);
+    const unredeemed = cs.wrongQuestions.filter(qid => !cs.rightQuestions.includes(qid));
+    return Math.max(0, 3 - unredeemed.length);
+  }
+
+  // =====================================================================
+  // SESSION — in-memory state for the current lesson.
+  // =====================================================================
+  let session = null;
+
+  function startLesson(slug) {
+    session = {
+      slug,
+      sectionIdx: 0,
+      questionIdx: 0,
+      sessionXp: 0,
+      sectionUnlockAt: 0,
+      lastResult: null
+    };
+    renderReading();
+  }
+
+  function totalSteps() {
+    const ch = CHAPTERS[session.slug];
+    return ch.sections.length + ch.questions.length;
+  }
+
+  function renderReading() {
+    const ch = CHAPTERS[session.slug];
+    const section = ch.sections[session.sectionIdx];
+    showScreen("screen-reading");
+    document.getElementById("reading-title").textContent = section.title;
+    document.getElementById("reading-body").innerHTML = section.body;
+    renderHearts("reading-hearts");
+    document.getElementById("reading-progress-bar").style.width =
+      `${(session.sectionIdx / totalSteps()) * 100}%`;
+
+    // Min read time = max(5s, words/250 * 60s)
+    const text = section.body.replace(/<[^>]+>/g, " ");
+    const words = text.split(/\s+/).filter(Boolean).length;
+    const unlockMs = Math.max(5000, Math.round(words / 250 * 60 * 1000));
+    session.sectionUnlockAt = Date.now() + unlockMs;
+    const btn = document.getElementById("reading-next-btn");
+    const hint = document.getElementById("reading-hint");
+    btn.disabled = true;
+    hint.textContent = "Take a moment to read…";
+    (function tick() {
+      if (Date.now() >= session.sectionUnlockAt) {
+        btn.disabled = false;
+        hint.textContent = "Ready when you are.";
+      } else {
+        requestAnimationFrame(tick);
+      }
+    })();
+  }
+
+  function readNext() {
+    const ch = CHAPTERS[session.slug];
+    session.sessionXp += 2; // section read
+    if (session.sectionIdx < ch.sections.length - 1) {
+      session.sectionIdx++;
+      renderReading();
+    } else {
+      session.sessionXp += 10; // full-reading bonus
+      renderQuestion();
+    }
+  }
+
+  function renderQuestion() {
+    const ch = CHAPTERS[session.slug];
+    const q = ch.questions[session.questionIdx];
+    showScreen("screen-question");
+    renderHearts("question-hearts");
+    document.getElementById("question-progress-bar").style.width =
+      `${((ch.sections.length + session.questionIdx) / totalSteps()) * 100}%`;
+    document.getElementById("question-prompt").textContent = q.prompt;
+    const optEl = document.getElementById("question-options");
+    optEl.innerHTML = "";
+
+    const mkBtn = (label, isCorrect) => {
+      const b = document.createElement("button");
+      b.className = "opt w-full text-left bg-white border-2 border-slate-200 hover:border-emerald-400 active:border-emerald-600 rounded-xl p-4 font-semibold transition";
+      b.textContent = label;
+      b.onclick = () => submitAnswer(isCorrect);
+      return b;
+    };
+    if (q.type === "mcq") {
+      q.options.forEach((opt, idx) => optEl.appendChild(mkBtn(opt, idx === q.correct)));
+    } else if (q.type === "tf") {
+      optEl.appendChild(mkBtn("True", q.correct === true));
+      optEl.appendChild(mkBtn("False", q.correct === false));
+    }
+  }
+
+  function submitAnswer(isCorrect) {
+    const ch = CHAPTERS[session.slug];
+    const q = ch.questions[session.questionIdx];
+    const cs = chapterState(session.slug);
+    const wasPreviouslyWrong = cs.wrongQuestions.includes(q.id);
+    let xpDelta = 0;
+
+    if (isCorrect) {
+      const baseXp = q.type === "mcq" ? 10 : 5;
+      xpDelta = wasPreviouslyWrong ? baseXp * 2 : baseXp;
+      cs.wrongQuestions = cs.wrongQuestions.filter(id => id !== q.id);
+      if (!cs.rightQuestions.includes(q.id)) cs.rightQuestions.push(q.id);
+    } else {
+      // Only record as wrong if not already mastered earlier
+      if (!cs.rightQuestions.includes(q.id) && !cs.wrongQuestions.includes(q.id)) {
+        cs.wrongQuestions.push(q.id);
+      }
+    }
+    session.sessionXp += xpDelta;
+    session.lastResult = { isCorrect, q, xpDelta, wasPreviouslyWrong };
+    saveState();
+    renderFeedback();
+  }
+
+  function renderFeedback() {
+    showScreen("screen-feedback");
+    const { isCorrect, q, xpDelta, wasPreviouslyWrong } = session.lastResult;
+    const banner = document.getElementById("feedback-banner");
+    const emoji = document.getElementById("feedback-emoji");
+    const headline = document.getElementById("feedback-headline");
+    const correctAns = document.getElementById("feedback-correct-answer");
+    const explanation = document.getElementById("feedback-explanation");
+
+    correctAns.textContent = "";
+
+    if (isCorrect) {
+      banner.className = "mt-12 p-6 rounded-2xl text-center bg-emerald-100 slide-in";
+      emoji.textContent = wasPreviouslyWrong ? "✨" : "✅";
+      headline.textContent = wasPreviouslyWrong
+        ? `Redeemed! +${xpDelta} XP 🔥`
+        : `Correct! +${xpDelta} XP`;
+    } else {
+      banner.className = "mt-12 p-6 rounded-2xl text-center bg-rose-100 slide-in";
+      emoji.textContent = "💙";
+      headline.textContent = "Not quite — that's okay.";
+      if (q.type === "mcq") {
+        correctAns.textContent = `The right answer was: "${q.options[q.correct]}"`;
+      } else if (q.type === "tf") {
+        correctAns.textContent = `The right answer was: ${q.correct ? "True" : "False"}`;
+      }
+    }
+    explanation.textContent = q.explanation;
+  }
+
+  function continueAfterFeedback() {
+    const ch = CHAPTERS[session.slug];
+    session.questionIdx++;
+    if (session.questionIdx < ch.questions.length) {
+      renderQuestion();
+    } else {
+      completeSession();
+    }
+  }
+
+  function completeSession() {
+    const cs = chapterState(session.slug);
+
+    // Medal calc
+    const heartsAtEnd = heartsFor(session.slug);
+    let m = cs.medal;
+    if (m === "none") m = "bronze";
+    if (heartsAtEnd >= 2 && (m === "bronze" || m === "silver")) m = "silver";
+    if (heartsAtEnd === 3 && cs.wrongQuestions.length === 0) m = "gold";
+    // Medals never regress
+    const rank = { none:0, bronze:1, silver:2, gold:3 };
+    if (rank[m] > rank[cs.medal]) cs.medal = m;
+
+    // Daily XP + goal bonus
+    if (state.daily.date !== todayStr()) {
+      state.daily = { xp: 0, date: todayStr(), goalHitToday: false };
+    }
+    const before = state.daily.xp;
+    state.daily.xp += session.sessionXp;
+    if (!state.daily.goalHitToday && before < DAILY_GOAL && state.daily.xp >= DAILY_GOAL) {
+      state.daily.xp += 5;
+      session.sessionXp += 5;
+      state.daily.goalHitToday = true;
+    }
+
+    // Streak
+    const today = todayStr();
+    if (state.streak.lastDay === today) {
+      // already counted today
+    } else if (state.streak.lastDay === yesterdayStr()) {
+      state.streak.count += 1;
+      state.streak.lastDay = today;
+    } else {
+      state.streak.count = 1;
+      state.streak.lastDay = today;
+    }
+
+    saveState();
+    renderSummary();
+  }
+
+  function renderSummary() {
+    showScreen("screen-summary");
+    document.getElementById("summary-xp").textContent = session.sessionXp;
+    const hearts = heartsFor(session.slug);
+    let heartHtml = "";
+    for (let i = 0; i < 3; i++) heartHtml += i < hearts ? "❤️" : `<span class="heart-lost">❤️</span>`;
+    document.getElementById("summary-hearts").innerHTML = heartHtml;
+    const medal = chapterState(session.slug).medal;
+    const medalLabel = medal === "gold" ? "🥇 Gold" : medal === "silver" ? "🥈 Silver" : medal === "bronze" ? "🥉 Bronze" : "—";
+    document.getElementById("summary-medal").textContent = medalLabel;
+    const note = document.getElementById("summary-note");
+    if (medal !== "gold") {
+      note.textContent = "Tip: come back tomorrow to redeem missed questions and level up your medal.";
+    } else {
+      note.textContent = "🌟 Gold mastery! You've answered every question right at least once.";
+    }
+    renderHeaderStats();
+  }
+
+  function goHome() {
+    session = null;
+    renderHome();
+  }
+
+  function confirmExit() {
+    if (confirm("Leave this lesson? You'll lose this session's progress (questions you answered will still count).")) {
+      goHome();
+    }
+  }
+
+  // =====================================================================
+  // UI helpers
+  // =====================================================================
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    const el = document.getElementById(id);
+    el.classList.remove("slide-in"); void el.offsetWidth; el.classList.add("slide-in");
+    el.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function renderHeaderStats() {
+    document.getElementById("streak-count").textContent = state.streak.count;
+    document.getElementById("xp-today").textContent = Math.min(state.daily.xp, 999);
+  }
+
+  function renderHearts(elId) {
+    const hearts = heartsFor(session.slug);
+    let html = "";
+    for (let i = 0; i < 3; i++) html += i < hearts ? "❤️" : `<span class="heart-lost">❤️</span>`;
+    document.getElementById(elId).innerHTML = html;
+  }
+
+  function renderLibrary() {
+    const libEl = document.getElementById("library");
+    libEl.innerHTML = "";
+    Object.entries(CHAPTERS).forEach(([slug, ch]) => {
+      const hearts = heartsFor(slug);
+      const medal = chapterState(slug).medal;
+      const medalEmoji = medal === "gold" ? "🥇" : medal === "silver" ? "🥈" : medal === "bronze" ? "🥉" : "▫️";
+      let heartHtml = "";
+      for (let i = 0; i < 3; i++) heartHtml += i < hearts ? "❤️" : `<span class="heart-lost">❤️</span>`;
+
+      const card = document.createElement("button");
+      card.onclick = () => startLesson(slug);
+      card.className = "w-full text-left bg-white rounded-2xl p-4 shadow-sm hover:shadow-md transition border border-slate-100";
+      card.innerHTML = `
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">${ch.emoji}</div>
+          <div class="flex-1">
+            <h4 class="font-bold">${ch.title}</h4>
+            <p class="text-xs text-slate-500 mt-0.5">${ch.description}</p>
+          </div>
+          <div class="text-right">
+            <div class="text-xl">${medalEmoji}</div>
+            <div class="text-sm mt-1">${heartHtml}</div>
+          </div>
+        </div>
+      `;
+      libEl.appendChild(card);
+    });
+  }
+
+  function renderHome() {
+    showScreen("screen-home");
+    renderHeaderStats();
+    renderLibrary();
+  }
+
+  // Boot
+  renderHome();
+  </script>
+</body>
+</html>
