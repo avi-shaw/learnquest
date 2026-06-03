@@ -1,24 +1,32 @@
 # LearnQuest 🌱
 
-A tiny single-page learning quest for Arika — Photosynthesis to start with, more coming.
+A single-file learning quest for Arika — Science & Math lessons in a Duolingo-style XP / hearts / streaks shell, all in one HTML file.
 
-This is the **early preview**: one static HTML file with no backend. It's a stopgap while the full app (a Python/FastAPI build at [avi-shaw/homeschool-companion](https://github.com/avi-shaw/homeschool-companion), private) is under construction.
+**Live:** https://avi-shaw.github.io/learnquest/
+
+This is the **early preview** — a stopgap while the full Python/FastAPI app at [avi-shaw/homeschool-companion](https://github.com/avi-shaw/homeschool-companion) (private) is under construction.
 
 ## How to play
 
-Visit the deployed site (once GitHub Pages is enabled): **https://avi-shaw.github.io/learnquest/**
+Just visit the URL above. Your XP, hearts, streak, and medals are stored in your **browser's localStorage** — they survive reloads on the same device but don't sync across devices, and clearing site data wipes them.
 
-Your XP, hearts, streak, and medals are stored in your **browser** (`localStorage`) — they won't sync between devices, and clearing site data wipes them.
+📱 Tip: open the URL on your iPad/iPhone in Safari → Share button → "Add to Home Screen" → LearnQuest gets a real-app-style icon.
 
 ## Heart mechanic
 
-Hearts aren't lives — they're a mastery map. Each chapter has 3 hearts. A wrong answer dims one. **Come back later and answer that question correctly → the heart restores.** All 3 hearts full + chapter complete = 🥇 Gold.
+Hearts aren't lives — they're a mastery map. A wrong answer dims one. **Come back later and answer correctly → the heart restores.** Full hearts + chapter complete = top medal.
 
-## How to deploy locally / fork
+## Updating the live site
 
-It's a single `index.html`. Open it in any modern browser — that's it. No build step, no server.
+Edit `index.html`, commit, push — GitHub Pages auto-deploys in ~30 seconds.
 
-To deploy your own copy:
-1. Fork or copy `index.html` into a public GitHub repo.
-2. Settings → Pages → Source = `main` branch, `/ (root)` folder. Save.
-3. Wait a minute, visit `https://<your-user>.github.io/<repo>/`.
+For a beginner-friendly walkthrough of the GitHub Pages setup itself (account, repo, upload, enable Pages), see [`HOW-TO-PUBLISH.md`](./HOW-TO-PUBLISH.md).
+
+## Files in this repo
+
+| File | Purpose |
+|---|---|
+| `index.html` | The whole app. Self-contained: vanilla HTML/CSS/JS, Google Fonts CDN, YouTube embeds for lessons. No build step. |
+| `HOW-TO-PUBLISH.md` | Step-by-step GitHub Pages setup guide (written for someone setting up their first Pages site). |
+| `README.md` | This file. |
+| `.gitignore` | OS / editor noise to ignore. |

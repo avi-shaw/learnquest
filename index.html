@@ -1,559 +1,1802 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="LearnQuest — a tiny learning quest for Arika." />
-  <title>LearnQuest — Hi Arika 👋</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Nunito', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    .heart-lost { filter: grayscale(1); opacity: 0.3; }
-    .pop { animation: pop 0.4s ease-out; }
-    @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.25)} 100%{transform:scale(1)} }
-    .slide-in { animation: slideIn 0.25s ease-out; }
-    @keyframes slideIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
-    .screen { display: none; }
-    .screen.active { display: block; }
-    .opt:active { transform: scale(0.98); }
-    button { user-select: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnQuest — Learn Science & Math the Fun Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* Abadi-like stack: Abadi if installed (Word default), then close fallbacks */
+  :root {
+    --bg: #FFFAF1;
+    --ink: #1A1A2E;
+    --ink-soft: #4A4A6A;
+    --accent: #58CC02;
+    --accent-dark: #58A700;
+    --gold: #FFC800;
+    --gold-dark: #E5A100;
+    --diamond: #4FB3E8;
+    --diamond-dark: #2A8FC9;
+    --blue: #1CB0F6;
+    --blue-dark: #0E91D2;
+    --pink: #FF4B81;
+    --pink-soft: #FFB3CC;
+    --pink-soft-dark: #D88AA8;
+    --purple: #CE82FF;
+    --red: #FF4B4B;
+    --card: #FFFFFF;
+    --border: #E5E5E5;
+    --border-dark: #C9C9C9;
+    --d-easy: #58CC02;
+    --d-med: #FFC800;
+    --d-hard: #FF8C42;
+    --d-vhard: #FF4B4B;
+  }
+  /* THEMES */
+  body.theme-light { --bg:#FFFAF1; --ink:#1A1A2E; --ink-soft:#4A4A6A; --card:#FFFFFF; --border:#E5E5E5; --border-dark:#C9C9C9; }
+  body.theme-dark { --bg:#0F1530; --ink:#F0F2FF; --ink-soft:#A8B0D8; --card:#1A2148; --border:#2B3463; --border-dark:#3D4880; }
+  body.theme-blue { --bg:#E3F2FD; --ink:#0D2840; --ink-soft:#3A5878; --card:#FFFFFF; --border:#BBDEFB; --border-dark:#90CAF9; }
+  body.theme-pink { --bg:#FCE4EC; --ink:#3D1A2E; --ink-soft:#7A4060; --card:#FFFFFF; --border:#F8BBD0; --border-dark:#F48FB1; }
+  body.theme-mint { --bg:#E0F7EC; --ink:#0F2E1F; --ink-soft:#3D6850; --card:#FFFFFF; --border:#B7E4C7; --border-dark:#8FD9AE; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Abadi', 'Abadi MT', 'Verdana', 'Tahoma', 'Geneva', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
+  }
+  h1, h2, h3, .display { font-family: 'Fraunces', serif; }
+
+  /* ===== HEADER ===== */
+  header {
+    background: var(--card);
+    border-bottom: 2px solid var(--border);
+    padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .logo { font-family: 'Fraunces', serif; font-weight: 900; font-size: 26px; color: var(--accent); display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .logo-icon { width: 36px; height: 36px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 3px 0 var(--accent-dark); }
+
+  .stats-left, .stats-right { display: flex; gap: 12px; align-items: center; }
+  .stat { display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: 16px; }
+  .stat-fire { color: #FF9600; }
+  .stat-diamond { color: var(--diamond); }
+  .stat-heart { color: var(--red); }
+
+  .icon-btn {
+    width: 38px; height: 38px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-bottom-width: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.1s;
+  }
+  .icon-btn:hover { transform: translateY(-1px); }
+  .icon-btn.settings { color: #6B7280; }
+  .icon-btn.shop { background: var(--pink-soft); color: white; border-color: var(--pink-soft-dark); }
+
+  .boost-indicator {
+    display: none;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 12px;
+    box-shadow: 0 2px 0 #B87400;
+  }
+  .boost-indicator.active { display: inline-flex; align-items: center; gap: 4px; }
+
+  /* ===== MAIN LAYOUT ===== */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 100px;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 24px;
+  }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } .sidebar { order: -1; } }
+
+  /* ===== SUBJECT TABS ===== */
+  .subject-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .subject-tab {
+    padding: 11px 18px; background: var(--card); border: 2px solid var(--border);
+    border-bottom-width: 4px; border-radius: 14px;
+    font-weight: 800; font-size: 14px; color: var(--ink-soft);
+    cursor: pointer; transition: all 0.15s;
+    display: flex; align-items: center; gap: 6px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .subject-tab:hover { transform: translateY(-1px); }
+  .subject-tab.biology.active { background: var(--accent); color: white; border-color: var(--accent-dark); }
+  .subject-tab.chemistry.active { background: var(--pink); color: white; border-color: #D63A6B; }
+  .subject-tab.earth.active { background: var(--blue); color: white; border-color: var(--blue-dark); }
+  .subject-tab.math.active { background: var(--purple); color: white; border-color: #9D4EDD; }
+  .subject-tab.investments.active { background: #FFB300; color: white; border-color: #E59B00; }
+
+  /* ===== UNIT + PATH ===== */
+  .unit-block { margin-bottom: 14px; }
+  .unit-header {
+    color: white; padding: 16px 22px; border-radius: 18px; margin-bottom: 4px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .unit-header h2 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 900; letter-spacing: -0.5px; }
+  .unit-header p { font-size: 12px; opacity: 0.92; margin-top: 2px; font-weight: 600; }
+  .revision-btn {
+    background: rgba(255,255,255,0.22); border: 2px solid rgba(255,255,255,0.35); color: white;
+    padding: 8px 12px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer;
+    text-transform: uppercase; white-space: nowrap; font-family: inherit;
+  }
+  .revision-btn:hover { background: rgba(255,255,255,0.32); }
+  .revision-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .path { padding: 26px 0 6px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .node { position: relative; cursor: pointer; transition: transform 0.15s; }
+  .node:hover:not(.locked) { transform: translateY(-3px); }
+  .node-circle {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; color: white;
+    box-shadow: 0 6px 0 var(--accent-dark);
+    border: 3px solid var(--card);
+  }
+  .node.locked .node-circle { background: #C9C9C9; box-shadow: 0 6px 0 #999; color: #888; }
+  .node.complete .node-circle { background: var(--gold); box-shadow: 0 6px 0 var(--gold-dark); }
+  .node.current .node-circle { animation: bounce 1.4s infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  .node-label {
+    position: absolute; top: -26px; left: 50%; transform: translateX(-50%);
+    background: var(--card); padding: 4px 10px; border-radius: 8px;
+    font-size: 10px; font-weight: 800; text-transform: uppercase;
+    color: var(--ink-soft); border: 1px solid var(--border); white-space: nowrap;
+  }
+  .node.current .node-label { background: var(--ink); color: var(--card); border-color: var(--ink); top: -30px; }
+  .node.current .node-label::after {
+    content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
+    border: 5px solid transparent; border-top-color: var(--ink); border-bottom: 0;
+  }
+  .node-name {
+    position: absolute; top: 74px; left: 50%; transform: translateX(-50%);
+    font-size: 11px; font-weight: 700; color: var(--ink-soft);
+    white-space: nowrap; text-align: center;
+  }
+  .node:nth-child(2) { margin-left: 70px; }
+  .node:nth-child(3) { margin-left: 105px; }
+  .node:nth-child(4) { margin-left: 70px; }
+  .node:nth-child(5) { margin-left: 0; }
+  .node:nth-child(6) { margin-left: -70px; }
+  .node:nth-child(7) { margin-left: -105px; }
+  .node:nth-child(8) { margin-left: -70px; }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar { display: flex; flex-direction: column; gap: 16px; }
+  .panel { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 16px; }
+  .panel h3 { font-family: 'Fraunces', serif; font-size: 17px; margin-bottom: 10px; color: var(--ink); }
+  .streak-big { display: flex; align-items: center; gap: 12px; }
+  .streak-num { font-family: 'Fraunces', serif; font-size: 40px; font-weight: 900; color: #FF9600; line-height: 1; }
+
+  .resource { display: flex; align-items: center; gap: 10px; padding: 9px; border-radius: 10px; background: var(--bg); margin-bottom: 6px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 12px; transition: all 0.15s; }
+  .resource:hover { transform: translateX(2px); }
+  .resource-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; font-weight: 900; flex-shrink: 0; }
+
+  .add-video-form input, .add-video-form select {
+    width: 100%; padding: 9px 11px; border: 2px solid var(--border); border-radius: 10px;
+    font-family: inherit; font-size: 13px; font-weight: 600; margin-bottom: 6px;
+    background: var(--card); color: var(--ink);
+  }
+  .add-video-form button {
+    width: 100%; background: var(--blue); color: white; border: none;
+    border-bottom: 3px solid var(--blue-dark); padding: 9px; border-radius: 10px;
+    font-family: inherit; font-weight: 800; font-size: 12px; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .your-video-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 9px; background: var(--bg); border-radius: 8px; margin-bottom: 5px; font-size: 11px; font-weight: 700; }
+  .your-video-item button { background: none; border: none; color: var(--red); cursor: pointer; font-weight: 900; font-size: 13px; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(15, 21, 48, 0.8); z-index: 1000;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: var(--bg); border-radius: 22px; width: 100%; max-width: 720px;
+    max-height: 90vh; overflow-y: auto; padding: 28px; position: relative;
+    color: var(--ink);
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--card); border: 2px solid var(--border);
+    font-size: 16px; cursor: pointer; font-weight: 900; color: var(--ink-soft);
+    z-index: 5; font-family: inherit;
+  }
+
+  .progress-bar { height: 13px; background: var(--border); border-radius: 99px; margin: 18px 40px 22px 0; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.4s; }
+
+  .lesson-stage { background: rgba(28, 176, 246, 0.1); border: 2px solid rgba(28, 176, 246, 0.4); border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; }
+  .lesson-stage-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--blue-dark); margin-bottom: 4px; }
+  .lesson-stage-text { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+
+  .video-intro { background: rgba(255, 200, 0, 0.15); border: 2px solid var(--gold); border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; font-weight: 700; color: var(--ink); font-size: 13px; }
+  .video-block { margin-bottom: 16px; background: #000; border-radius: 14px; overflow: hidden; }
+  .video-block iframe { width: 100%; aspect-ratio: 16/9; border: none; display: block; }
+
+  .difficulty-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.5px; color: white; margin-bottom: 10px;
+  }
+  .difficulty-badge.d1 { background: var(--d-easy); }
+  .difficulty-badge.d2 { background: var(--d-med); color:#604700; }
+  .difficulty-badge.d3 { background: var(--d-hard); }
+  .difficulty-badge.d4 { background: var(--d-vhard); }
+
+  .question { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 20px; color: var(--ink); }
+  .options { display: grid; gap: 10px; margin-bottom: 20px; }
+  .option {
+    background: var(--card); border: 2px solid var(--border); border-bottom-width: 4px;
+    padding: 14px 17px; border-radius: 14px;
+    font-family: inherit; font-size: 15px; font-weight: 700;
+    text-align: left; cursor: pointer; transition: all 0.1s; color: var(--ink);
+  }
+  .option:hover:not(:disabled) { border-color: var(--blue); }
+  .option.selected { background: rgba(28, 176, 246, 0.15); border-color: var(--blue); }
+  .option.correct { background: rgba(88, 204, 2, 0.18); border-color: var(--accent); }
+  .option.incorrect { background: rgba(255, 75, 75, 0.18); border-color: var(--red); }
+  .option:disabled { cursor: default; }
+
+  .check-btn {
+    width: 100%; padding: 15px; background: var(--accent); color: white;
+    border: none; border-bottom: 4px solid var(--accent-dark); border-radius: 14px;
+    font-family: inherit; font-size: 15px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.8px; cursor: pointer;
+  }
+  .check-btn:disabled { background: var(--border); border-bottom-color: var(--border-dark); color: #888; cursor: not-allowed; }
+  .check-btn.secondary { background: var(--blue); border-bottom-color: var(--blue-dark); }
+  .check-btn.danger { background: var(--red); border-bottom-color: #D33; }
+
+  .feedback { padding: 14px 17px; border-radius: 14px; margin-bottom: 14px; font-weight: 700; }
+  .feedback.correct { background: rgba(88, 204, 2, 0.18); color: var(--accent-dark); border: 2px solid var(--accent); }
+  .feedback.incorrect { background: rgba(255, 75, 75, 0.18); color: #C72020; border: 2px solid var(--red); }
+  .feedback-title { font-family: 'Fraunces', serif; font-size: 18px; margin-bottom: 5px; }
+  .feedback-explain { font-size: 13px; font-weight: 600; line-height: 1.5; }
+
+  /* ===== COMPLETION SCREEN ===== */
+  .complete-screen { text-align: center; padding: 20px 6px; }
+  .complete-screen .trophy { font-size: 80px; margin-bottom: 8px; animation: pop 0.6s; }
+  @keyframes pop { 0% { transform: scale(0); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+  .complete-title { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 900; color: var(--accent); margin-bottom: 6px; }
+  .complete-sub { color: var(--ink-soft); font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .complete-topic { display: inline-block; padding: 5px 12px; background: var(--card); border: 2px solid var(--border); border-radius: 99px; font-size: 12px; font-weight: 800; color: var(--ink-soft); margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .reward-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .reward { background: var(--card); border: 2px solid var(--border); border-bottom-width: 4px; padding: 12px 8px; border-radius: 14px; }
+  .reward-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--ink-soft); letter-spacing: 0.5px; }
+  .reward-value { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 900; margin-top: 3px; color: var(--ink); }
+
+  /* ===== ANIMATIONS — motivation popups ===== */
+  .motivation-popup {
+    position: fixed; top: 30%; left: 50%; transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(135deg, var(--accent), #7CD32B);
+    color: white; padding: 24px 36px; border-radius: 22px;
+    font-family: 'Fraunces', serif; font-size: 32px; font-weight: 900;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    z-index: 2000; pointer-events: none;
+    text-align: center; line-height: 1.1;
+  }
+  .motivation-popup.show { animation: popIn 1.6s ease-out forwards; }
+  @keyframes popIn {
+    0% { transform: translate(-50%, -50%) scale(0) rotate(-12deg); opacity: 0; }
+    30% { transform: translate(-50%, -50%) scale(1.15) rotate(3deg); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1) rotate(0); opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(0.8) rotate(0); opacity: 0; }
+  }
+  .motivation-popup .small { font-size: 16px; opacity: 0.95; margin-top: 6px; font-family: inherit; font-weight: 600; }
+
+  /* ===== BOBBY (the elephant) ===== */
+  .bobby-corner {
+    position: fixed; bottom: 16px; left: 16px;
+    z-index: 50; cursor: pointer;
+    display: flex; align-items: flex-end; gap: 10px;
+    pointer-events: none;
+  }
+  .bobby-svg-wrap { pointer-events: auto; transition: transform 0.2s; }
+  .bobby-svg-wrap:hover { transform: scale(1.05); }
+  .bobby-svg-wrap svg { width: 110px; height: 110px; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15)); }
+  .bobby-bubble {
+    background: var(--card);
+    border: 2px solid var(--border); border-bottom-width: 3px;
+    padding: 10px 14px; border-radius: 16px;
+    max-width: 220px; font-size: 13px; font-weight: 700;
+    color: var(--ink); position: relative;
+    pointer-events: auto;
+    margin-bottom: 30px;
+    animation: bubbleIn 0.4s ease-out;
+  }
+  @keyframes bubbleIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .bobby-bubble::after {
+    content: ''; position: absolute; left: -10px; bottom: 14px;
+    border: 8px solid transparent; border-right-color: var(--card);
+  }
+  @keyframes bobbyWiggle { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  .bobby-svg-wrap.wiggle { animation: bobbyWiggle 1.5s ease-in-out infinite; }
+
+  /* ===== BLOBB chat ===== */
+  .blobb-fab {
+    position: fixed; bottom: 18px; right: 18px;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, #1CB0F6, #58A2FF);
+    box-shadow: 0 6px 0 #0E91D2, 0 8px 20px rgba(0,0,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; cursor: pointer; z-index: 60;
+    transition: transform 0.15s;
+  }
+  .blobb-fab:hover { transform: translateY(-2px); }
+  .blobb-pulse {
+    position: absolute; inset: -4px; border-radius: 50%;
+    border: 3px solid rgba(28, 176, 246, 0.5);
+    animation: blobbPulse 2s ease-out infinite;
+  }
+  @keyframes blobbPulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+  .blobb-panel {
+    position: fixed; bottom: 84px; right: 18px;
+    width: 340px; max-width: calc(100vw - 36px);
+    height: 480px; max-height: calc(100vh - 120px);
+    background: var(--card); border: 2px solid var(--border);
+    border-radius: 18px; z-index: 70;
+    display: none; flex-direction: column;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    overflow: hidden;
+  }
+  .blobb-panel.show { display: flex; animation: slideUp 0.25s ease-out; }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .blobb-header {
+    background: linear-gradient(135deg, #1CB0F6, #58A2FF);
+    color: white; padding: 12px 14px;
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800;
+  }
+  .blobb-header .close-btn { margin-left: auto; background: none; border: none; color: white; font-size: 18px; cursor: pointer; font-weight: 900; font-family: inherit; }
+  .blobb-msgs {
+    flex: 1; overflow-y: auto; padding: 12px;
+    display: flex; flex-direction: column; gap: 8px;
+    background: var(--bg);
+  }
+  .msg { padding: 9px 13px; border-radius: 14px; max-width: 86%; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  .msg.bot { background: var(--card); border: 1px solid var(--border); align-self: flex-start; color: var(--ink); }
+  .msg.user { background: var(--blue); color: white; align-self: flex-end; }
+  .blobb-input {
+    display: flex; padding: 10px; gap: 6px; border-top: 2px solid var(--border); background: var(--card);
+  }
+  .blobb-input input {
+    flex: 1; padding: 10px 12px; border: 2px solid var(--border); border-radius: 12px;
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    background: var(--card); color: var(--ink);
+  }
+  .blobb-input button {
+    padding: 0 14px; background: var(--blue); color: white; border: none;
+    border-bottom: 3px solid var(--blue-dark); border-radius: 12px;
+    font-family: inherit; font-weight: 800; cursor: pointer; font-size: 13px;
+  }
+
+  /* ===== Settings modal ===== */
+  .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+  .theme-btn { padding: 12px 8px; border-radius: 12px; border: 2px solid var(--border); border-bottom-width: 4px; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 12px; }
+  .theme-btn.active { outline: 3px solid var(--blue); }
+  .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .toggle-row:last-child { border-bottom: none; }
+  .toggle { width: 44px; height: 24px; border-radius: 99px; background: var(--border); position: relative; cursor: pointer; transition: background 0.2s; }
+  .toggle::after { content: ''; position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: white; transition: left 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  .toggle.on { background: var(--accent); }
+  .toggle.on::after { left: 22px; }
+
+  /* ===== Shop ===== */
+  .shop-item {
+    background: var(--card); border: 2px solid var(--border); border-bottom-width: 4px;
+    border-radius: 16px; padding: 16px;
+    display: flex; align-items: center; gap: 14px; margin-bottom: 10px;
+  }
+  .shop-icon { font-size: 32px; flex-shrink: 0; }
+  .shop-item-body { flex: 1; }
+  .shop-item-title { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 900; }
+  .shop-item-desc { font-size: 12px; color: var(--ink-soft); font-weight: 600; margin-top: 2px; }
+  .shop-buy-btn {
+    background: var(--diamond); color: white; border: none;
+    border-bottom: 3px solid var(--diamond-dark); border-radius: 12px;
+    padding: 9px 14px; font-family: inherit; font-weight: 900; font-size: 13px;
+    cursor: pointer; display: flex; align-items: center; gap: 5px; flex-shrink: 0;
+  }
+  .shop-buy-btn:disabled { background: var(--border); border-bottom-color: var(--border-dark); color: #999; cursor: not-allowed; }
+
+  /* ===== Revision badge on unit header ===== */
+  .revision-screen { padding: 8px; }
+  .revision-pill { display: inline-block; padding: 6px 14px; background: var(--purple); color: white; border-radius: 99px; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+</style>
 </head>
-<body class="bg-gradient-to-b from-sky-50 via-white to-emerald-50 min-h-screen text-slate-800">
-  <!-- Header (always visible) -->
-  <header class="px-4 py-3 flex items-center justify-between max-w-md mx-auto">
-    <div class="text-2xl">🌱 <span class="font-extrabold text-base text-emerald-600">LearnQuest</span></div>
-    <div id="header-stats" class="flex gap-3 text-sm font-bold text-slate-700">
-      <span title="Streak">🔥 <span id="streak-count">0</span></span>
-      <span title="XP today">⚡ <span id="xp-today">0</span>/30</span>
+<body class="theme-light">
+
+<header>
+  <div class="logo"><div class="logo-icon">🐘</div>LearnQuest</div>
+  <div class="stats-left">
+    <div class="stat stat-fire">🔥 <span id="stat-streak">0</span></div>
+    <button class="icon-btn shop" id="open-shop" title="Shop">🛍️</button>
+  </div>
+  <div class="boost-indicator" id="boost-indicator">⚡ <span id="boost-text">2x</span> <span id="boost-time">9:42</span></div>
+  <div class="stats-right">
+    <div class="stat stat-diamond">💎 <span id="stat-diamonds">0</span></div>
+    <div class="stat stat-heart">❤️ <span id="stat-hearts">5</span></div>
+    <button class="icon-btn settings" id="open-settings" title="Settings">⚙️</button>
+  </div>
+</header>
+
+<main>
+  <div>
+    <div class="subject-tabs">
+      <div class="subject-tab biology active" data-subject="biology">🌱 Biology</div>
+      <div class="subject-tab chemistry" data-subject="chemistry">⚗️ Chemistry</div>
+      <div class="subject-tab earth" data-subject="earth">🌍 Earth</div>
+      <div class="subject-tab math" data-subject="math">🧮 Math</div>
+      <div class="subject-tab investments" data-subject="investments">📈 Investing</div>
     </div>
-  </header>
+    <div id="units-container"></div>
+  </div>
 
-  <main class="max-w-md mx-auto px-4 pb-16">
-    <!-- HOME SCREEN -->
-    <section id="screen-home" class="screen active slide-in">
-      <h1 class="text-3xl font-extrabold mt-6">Hi Arika 👋</h1>
-      <p class="text-slate-600 mt-1">Ready for today's quest?</p>
-
-      <div class="mt-6 bg-white rounded-2xl p-5 shadow-md border border-emerald-100">
-        <p class="text-xs uppercase tracking-wide text-emerald-600 font-bold">Today's lesson</p>
-        <h2 class="text-xl font-bold mt-1">🌱 Photosynthesis</h2>
-        <p class="text-sm text-slate-600 mt-2">Discover how plants make their own food — and where their mass really comes from.</p>
-        <button onclick="startLesson('photosynthesis')" class="mt-4 w-full bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-bold py-3 rounded-xl text-lg shadow">
-          Start lesson →
-        </button>
+  <aside class="sidebar">
+    <div class="panel">
+      <h3>Daily Streak</h3>
+      <div class="streak-big">
+        <div class="streak-num" id="streak-num">0</div>
+        <div><div style="font-weight:900;font-size:15px;">day streak</div><div style="font-size:12px;color:var(--ink-soft);font-weight:700">Come back tomorrow!</div></div>
       </div>
-
-      <h3 class="mt-10 text-lg font-bold text-slate-700">Library</h3>
-      <div id="library" class="mt-3 space-y-3"></div>
-
-      <p class="text-xs text-center text-slate-400 mt-10">
-        Built by Dad with ❤️. This is the early preview — the full app is coming.
-      </p>
-    </section>
-
-    <!-- READING SCREEN -->
-    <section id="screen-reading" class="screen">
-      <div class="flex items-center gap-3 mt-4">
-        <button onclick="confirmExit()" class="text-slate-400 text-xl px-2" aria-label="Exit">✕</button>
-        <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-          <div id="reading-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <div id="reading-hearts" class="text-base"></div>
+    </div>
+    <div class="panel">
+      <h3>Trusted Study Sites</h3>
+      <a class="resource" href="https://www.khanacademy.org/science" target="_blank" style="background:rgba(20,191,150,0.1)"><div class="resource-icon" style="background:#14BF96">K</div><div>Khan Academy</div></a>
+      <a class="resource" href="https://www.bbc.co.uk/bitesize/subjects/zng4d2p" target="_blank" style="background:rgba(187,25,25,0.1)"><div class="resource-icon" style="background:#BB1919">B</div><div>BBC Bitesize</div></a>
+      <a class="resource" href="https://www.ck12.org/student/" target="_blank" style="background:rgba(31,143,255,0.1)"><div class="resource-icon" style="background:#1F8FFF">C</div><div>CK-12</div></a>
+      <a class="resource" href="https://phet.colorado.edu/" target="_blank" style="background:rgba(245,138,7,0.1)"><div class="resource-icon" style="background:#F58A07">P</div><div>PhET Sims</div></a>
+    </div>
+    <div class="panel">
+      <h3>📺 Add Your Video</h3>
+      <p style="font-size:11px;color:var(--ink-soft);margin-bottom:8px;font-weight:600">Paste a YouTube link.</p>
+      <div class="add-video-form">
+        <input type="text" id="vid-url" placeholder="YouTube URL or video ID">
+        <input type="text" id="vid-title" placeholder="Video title">
+        <select id="vid-subject">
+          <option value="biology">Biology</option>
+          <option value="chemistry">Chemistry</option>
+          <option value="earth">Earth</option>
+          <option value="math">Math</option>
+          <option value="investments">Investing</option>
+        </select>
+        <button id="add-vid-btn">+ Add Video</button>
       </div>
-      <div class="mt-6">
-        <p class="text-xs uppercase tracking-wide text-emerald-600 font-bold">Reading</p>
-        <h2 id="reading-title" class="text-2xl font-extrabold mt-1"></h2>
-        <div id="reading-body" class="mt-4 text-lg leading-relaxed text-slate-700"></div>
-      </div>
-      <button id="reading-next-btn" onclick="readNext()" disabled class="mt-8 w-full bg-emerald-500 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl text-lg shadow">
-        Next →
-      </button>
-      <p id="reading-hint" class="text-center text-xs text-slate-400 mt-2">Take a moment to read…</p>
-    </section>
+      <div id="your-videos" style="margin-top:8px;"></div>
+    </div>
+  </aside>
+</main>
 
-    <!-- QUESTION SCREEN -->
-    <section id="screen-question" class="screen">
-      <div class="flex items-center gap-3 mt-4">
-        <button onclick="confirmExit()" class="text-slate-400 text-xl px-2" aria-label="Exit">✕</button>
-        <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-          <div id="question-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <div id="question-hearts" class="text-base"></div>
-      </div>
-      <div class="mt-6">
-        <p class="text-xs uppercase tracking-wide text-emerald-600 font-bold">Question</p>
-        <h2 id="question-prompt" class="text-xl font-bold mt-1 leading-snug"></h2>
-        <div id="question-options" class="mt-6 space-y-3"></div>
-      </div>
-    </section>
+<!-- Bobby the elephant -->
+<div class="bobby-corner" id="bobby-corner">
+  <div class="bobby-bubble" id="bobby-bubble" style="display:none"></div>
+  <div class="bobby-svg-wrap wiggle" id="bobby-wrap"></div>
+</div>
 
-    <!-- FEEDBACK SCREEN -->
-    <section id="screen-feedback" class="screen">
-      <div id="feedback-banner" class="mt-12 p-6 rounded-2xl text-center slide-in">
-        <div id="feedback-emoji" class="text-6xl"></div>
-        <h2 id="feedback-headline" class="text-2xl font-extrabold mt-2"></h2>
-        <p id="feedback-correct-answer" class="mt-2 text-sm text-slate-600 font-semibold"></p>
-        <p id="feedback-explanation" class="mt-3 text-slate-700"></p>
-      </div>
-      <button onclick="continueAfterFeedback()" class="mt-8 w-full bg-emerald-500 text-white font-bold py-3 rounded-xl text-lg shadow">
-        Continue →
-      </button>
-    </section>
+<!-- Blobb AI chat -->
+<button class="blobb-fab" id="blobb-fab" title="Ask Blobb"><span class="blobb-pulse"></span>💬</button>
+<div class="blobb-panel" id="blobb-panel">
+  <div class="blobb-header">
+    <span style="font-size:22px">🤖</span>
+    <div>
+      <div style="font-family:'Fraunces',serif;font-size:18px">Blobb</div>
+      <div style="font-size:11px;opacity:0.9;font-weight:600">Your science & math helper</div>
+    </div>
+    <button class="close-btn" id="blobb-close">✕</button>
+  </div>
+  <div class="blobb-msgs" id="blobb-msgs"></div>
+  <div class="blobb-input">
+    <input type="text" id="blobb-input" placeholder="Ask Blobb a question...">
+    <button id="blobb-send">Send</button>
+  </div>
+</div>
 
-    <!-- SUMMARY SCREEN -->
-    <section id="screen-summary" class="screen">
-      <div class="mt-12 text-center">
-        <div class="text-7xl">🎉</div>
-        <h2 class="text-3xl font-extrabold mt-4">Lesson complete!</h2>
-        <p class="text-slate-600 mt-2">Great work, Arika.</p>
-      </div>
-      <div class="mt-8 bg-white rounded-2xl p-6 shadow-md space-y-4 border border-emerald-100">
-        <div class="flex justify-between items-center">
-          <span class="text-slate-600">XP earned</span>
-          <span class="font-extrabold text-emerald-600 text-xl">+<span id="summary-xp">0</span> ⚡</span>
-        </div>
-        <div class="flex justify-between items-center">
-          <span class="text-slate-600">Hearts</span>
-          <span id="summary-hearts" class="font-bold text-xl"></span>
-        </div>
-        <div class="flex justify-between items-center">
-          <span class="text-slate-600">Medal</span>
-          <span id="summary-medal" class="font-extrabold"></span>
-        </div>
-      </div>
-      <p id="summary-note" class="text-center text-sm text-slate-500 mt-4"></p>
-      <button onclick="goHome()" class="mt-6 w-full bg-emerald-500 text-white font-bold py-3 rounded-xl text-lg shadow">
-        Back to library →
-      </button>
-    </section>
-  </main>
+<!-- Modals -->
+<div class="modal-overlay" id="modal"><div class="modal"><button class="modal-close" id="modal-close">✕</button><div id="modal-content"></div></div></div>
 
-  <script>
-  // =====================================================================
-  // CONTENT — Phase 0 ships with Photosynthesis only. Add chapters by
-  // appending to this object; UI auto-picks them up.
-  // =====================================================================
-  const CHAPTERS = {
-    photosynthesis: {
-      title: "Photosynthesis",
-      emoji: "🌱",
-      description: "How plants make their food — and where their mass really comes from.",
-      sections: [
-        {
-          title: "What is photosynthesis?",
-          body: "<p>Photosynthesis is how plants make their own food. Using <strong>sunlight</strong> as energy, plants take <strong>water</strong> from the soil and <strong>carbon dioxide</strong> from the air, and turn them into a sugar called <strong>glucose</strong>.</p><p class='mt-3'>Glucose is what the plant uses to grow. As a by-product, the plant releases <strong>oxygen</strong> back into the air — the same oxygen we breathe.</p>"
-        },
-        {
-          title: "Van Helmont's willow tree",
-          body: "<p>In the 1600s, a scientist named <strong>Jan Baptist van Helmont</strong> wanted to find out where a plant's mass comes from. He planted a small willow tree weighing <strong>2.4&nbsp;kg</strong> in a pot with <strong>97.8&nbsp;kg</strong> of dried soil.</p><p class='mt-3'>For five years, he watered it only with rainwater. When he weighed everything again, the tree was now <strong>82.0&nbsp;kg</strong> — but the soil had lost only <strong>0.6&nbsp;kg</strong>!</p><p class='mt-3'>So where did the rest of that ~80&nbsp;kg come from? The answer turned out to be: <strong>the air</strong> — through photosynthesis.</p>"
-        },
-        {
-          title: "The equation",
-          body: "<p>In simple words:</p><p class='mt-3 p-3 bg-emerald-50 rounded-xl text-center font-semibold leading-relaxed'>carbon dioxide&nbsp;+&nbsp;water<br><span class='text-emerald-600'>↓ (sunlight energy)</span><br>glucose&nbsp;+&nbsp;oxygen</p><p class='mt-4'>In chemical symbols:</p><p class='mt-3 p-3 bg-emerald-50 rounded-xl text-center font-semibold'>6&nbsp;CO₂ + 6&nbsp;H₂O → C₆H₁₂O₆ + 6&nbsp;O₂</p><p class='mt-4 text-sm text-slate-600'>The reactants (on the left) come from the air and soil. The products (on the right) are food for the plant and the oxygen we breathe.</p>"
-        }
-      ],
-      questions: [
-        {
-          id: "p-q1",
-          type: "mcq",
-          prompt: "What three things does a plant need to perform photosynthesis?",
-          options: [
-            "Sunlight, water, and carbon dioxide",
-            "Soil, sunlight, and oxygen",
-            "Water and minerals only",
-            "Sunlight and warmth only"
-          ],
-          correct: 0,
-          explanation: "Photosynthesis needs light (energy), water (from the soil), and CO₂ (from the air). Oxygen is the by-product — not an input."
-        },
-        {
-          id: "p-q2",
-          type: "tf",
-          prompt: "Photosynthesis releases oxygen as a by-product.",
-          correct: true,
-          explanation: "Yes — plants split water molecules and release O₂. That's the oxygen we breathe."
-        },
-        {
-          id: "p-q3",
-          type: "mcq",
-          prompt: "In van Helmont's experiment, where did MOST of the willow tree's added mass come from?",
-          options: [
-            "From the soil",
-            "From rainwater alone",
-            "From the air (carbon dioxide)",
-            "From sunlight directly"
-          ],
-          correct: 2,
-          explanation: "The soil barely changed weight (0.6 kg lost), but the tree gained ~80 kg. Most of that new mass came from CO₂ in the air, captured during photosynthesis."
-        },
-        {
-          id: "p-q4",
-          type: "tf",
-          prompt: "Plants get most of their mass from the soil.",
-          correct: false,
-          explanation: "False. Van Helmont's tree gained ~80 kg while the soil lost less than 1 kg. Most of a plant's mass comes from air — specifically CO₂."
-        },
-        {
-          id: "p-q5",
-          type: "mcq",
-          prompt: "What is the chemical formula for glucose, the sugar plants make?",
-          options: [
-            "H₂O",
-            "CO₂",
-            "C₆H₁₂O₆",
-            "O₂"
-          ],
-          correct: 2,
-          explanation: "Glucose is C₆H₁₂O₆ — six carbons, twelve hydrogens, six oxygens. It's the energy molecule plants build from CO₂ and water."
-        }
-      ]
-    }
-  };
+<!-- Motivation popup -->
+<div class="motivation-popup" id="motivation-popup"><div id="mp-main">Well done!</div><div class="small" id="mp-sub"></div></div>
 
-  // =====================================================================
-  // STATE — persisted to localStorage so progress survives reloads.
-  // =====================================================================
-  const STORAGE_KEY = "learnquest.v1.state";
-  const DAILY_GOAL = 30;
-
-  function todayStr() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  }
-  function yesterdayStr() {
-    const d = new Date(); d.setDate(d.getDate() - 1);
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  }
-
-  function defaultState() {
-    return {
-      version: 1,
-      user: { name: "Arika" },
-      daily: { xp: 0, date: todayStr(), goalHitToday: false },
-      streak: { count: 0, lastDay: null },
-      chapters: {} // slug -> { medal, wrongQuestions: [], rightQuestions: [] }
-    };
-  }
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      const s = JSON.parse(raw);
-      if (s.daily.date !== todayStr()) {
-        s.daily = { xp: 0, date: todayStr(), goalHitToday: false };
+<script>
+/* === BOBBY SVG === */
+const BOBBY_SVG = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- ground shadow -->
+  <ellipse cx="100" cy="186" rx="55" ry="6" fill="rgba(0,0,0,0.12)"/>
+  <!-- body sitting -->
+  <ellipse cx="100" cy="140" rx="48" ry="36" fill="#A8B5C8"/>
+  <!-- legs sitting forward -->
+  <ellipse cx="78" cy="172" rx="14" ry="10" fill="#8FA0B5"/>
+  <ellipse cx="122" cy="172" rx="14" ry="10" fill="#8FA0B5"/>
+  <!-- arms -->
+  <ellipse cx="58" cy="138" rx="12" ry="20" fill="#A8B5C8" transform="rotate(-20 58 138)"/>
+  <ellipse cx="142" cy="138" rx="12" ry="20" fill="#A8B5C8" transform="rotate(20 142 138)"/>
+  <!-- head -->
+  <ellipse cx="100" cy="80" rx="48" ry="44" fill="#B9C5D6"/>
+  <!-- ears -->
+  <ellipse cx="55" cy="80" rx="18" ry="26" fill="#A8B5C8"/>
+  <ellipse cx="145" cy="80" rx="18" ry="26" fill="#A8B5C8"/>
+  <ellipse cx="55" cy="80" rx="11" ry="18" fill="#FFB3CC"/>
+  <ellipse cx="145" cy="80" rx="11" ry="18" fill="#FFB3CC"/>
+  <!-- trunk -->
+  <path d="M 100 100 Q 92 122 96 138 Q 100 148 110 144 Q 116 140 112 132 Q 108 126 110 120" fill="none" stroke="#B9C5D6" stroke-width="14" stroke-linecap="round"/>
+  <!-- glasses (oversized) -->
+  <circle cx="78" cy="74" r="20" fill="rgba(255,255,255,0.85)" stroke="#1A1A2E" stroke-width="3.5"/>
+  <circle cx="122" cy="74" r="20" fill="rgba(255,255,255,0.85)" stroke="#1A1A2E" stroke-width="3.5"/>
+  <line x1="98" y1="74" x2="102" y2="74" stroke="#1A1A2E" stroke-width="3"/>
+  <!-- eyes behind glasses -->
+  <circle cx="78" cy="74" r="6" fill="#1A1A2E"/>
+  <circle cx="122" cy="74" r="6" fill="#1A1A2E"/>
+  <circle cx="80" cy="71" r="2" fill="white"/>
+  <circle cx="124" cy="71" r="2" fill="white"/>
+  <!-- little smile -->
+  <path d="M 92 108 Q 100 114 108 108" fill="none" stroke="#5A4A4A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- tuft of hair -->
+  <path d="M 100 36 Q 95 28 100 24 Q 105 28 100 36" fill="#1A1A2E"/>
+</svg>`;
+document.getElementById('bobby-wrap').innerHTML = BOBBY_SVG;
+</script>
+<script>
+/* ============================================================
+   LEARNQUEST DATA — Science from Arika's worksheets, Math added
+   Each question: { d:1-4 difficulty, q, opts[], correct, why }
+============================================================ */
+const SUBJECTS = {
+  biology: {
+    color:'#58CC02', colorDark:'#58A700',
+    units: [
+      {
+        title:'Unit 1 · Food Chains & Energy', sub:'How energy flows through living things (WS5)',
+        lessons:[
+          { name:'Food Chains', icon:'🌾',
+            video:{ id:'-oVavgmveyY', title:'Amoeba Sisters – Food Webs & Energy Pyramids', desc:'Watch this first, then test yourself!' },
+            intro:'Arrows show energy flow — from prey to predator.',
+            questions:[
+              { d:1, q:'In Grass → Grasshopper → Frog → Snake → Hawk, the arrow from Frog to Snake tells you that:', opts:['The frog eats the snake','Energy passes from the frog to the snake when the snake eats it','They are at the same level','The snake produces energy for the frog'], correct:1, why:'Arrows always point from the organism being eaten to the eater, showing energy flow.' },
+              { d:2, q:'Which organism in that chain is BOTH predator and prey?', opts:['Grass','The hawk','The frog','None of them'], correct:2, why:'The frog eats grasshoppers (predator) but is eaten by snakes (prey).' },
+              { d:3, q:'A student says "the hawk is a producer because it is at the top." Why is this WRONG?', opts:['The hawk is a plant','Producers make their own food; the hawk eats other animals','The hawk is a decomposer','Top organisms must be producers'], correct:1, why:'Producers make their own food (like grass). The hawk consumes other organisms.' },
+              { d:4, q:'If a disease wiped out all snakes, what would happen SHORT-TERM to frogs and hawks?', opts:['Frogs rise, hawks fall (lost food)','Frogs fall, hawks rise','Both die at once','No change'], correct:0, why:'Fewer snakes = fewer frogs eaten (frogs rise), and hawks lose prey (hawks fall).' }
+            ]},
+          { name:'Producers & Consumers', icon:'🍃',
+            questions:[
+              { d:1, q:'A secondary consumer:', opts:['Eats producers','Eats primary consumers','Is always a producer','Makes its own food'], correct:1, why:'Secondary consumers eat the primary consumers — one step higher in the chain.' },
+              { d:2, q:'Why is a plant an autotroph but a mushroom is NOT?', opts:['Mushrooms are too small','Plants photosynthesise; mushrooms absorb food from other matter','Mushrooms are animals','Plants cannot make food'], correct:1, why:'Autotroph = self-feeder. Plants photosynthesise; fungi absorb food from other things.' },
+              { d:3, q:'Heterotrophs are best described as organisms that:', opts:['Always photosynthesise','Cannot make their own food and consume others','Are always plants','Never need energy'], correct:1, why:'Hetero-troph = "other-feeding". Consumers must eat others to get energy.' },
+              { d:4, q:'Decomposers are not eaten by predators, yet removing them collapses an ecosystem. Why?', opts:['They produce sunlight','Without them, nutrients stay locked in dead matter and producers cannot grow','They are top predators','They make oxygen'], correct:1, why:'They recycle nutrients from dead matter back into soil — without that, producers starve.' }
+            ]},
+          { name:'Energy Pyramids', icon:'🔺',
+            intro:'Only ~10% of energy passes up each level. The rest is lost as heat.',
+            questions:[
+              { d:2, q:'Most energy is lost between levels MAINLY because organisms:', opts:['Throw food away','Use energy for movement and life, releasing heat in respiration','Refuse to eat','Store all energy forever'], correct:1, why:'Living, moving and respiring uses up most energy as heat.' },
+              { d:3, q:'If producers capture 10,000 units, how much reaches secondary consumers (two levels up)?', opts:['1,000','100','5,000','10,000'], correct:1, why:'~10% per level: 10,000 → 1,000 → 100. About 1% reaches two levels up.' },
+              { d:4, q:'A pyramid of numbers has ONE oak tree below thousands of insects (looks upside-down). The biomass pyramid is normal because:', opts:['Insects weigh more','The oak\'s huge mass outweighs all the insects combined','Trees are not producers','Biomass ignores producers'], correct:1, why:'One oak has enormous biomass. Numbers mislead; biomass shows the true picture.' },
+              { d:4, q:'Why can chains almost never support a 6th or 7th trophic level?', opts:['Animals get bored','After ~5 ten-percent steps, too little energy remains','Not enough names','Predators refuse'], correct:1, why:'After several 10% losses, the energy is too small to sustain another level.' }
+            ]},
+          { name:'Biodiversity', icon:'🦋',
+            questions:[
+              { d:2, q:'Highest biodiversity?', opts:['A field of one grass species','A pond with many plants, fish, insects and amphibians','An empty car park','One potted plant'], correct:1, why:'Biodiversity = variety of species. The pond has the most.' },
+              { d:3, q:'A lake loses its only algae species. Most likely chain of events:', opts:['Nothing changes','Primary consumers starve, then predators decline — whole web destabilises','Predators multiply','Lake gains species'], correct:1, why:'Algae are the producers. Lose them and the whole food web above collapses.' },
+              { d:4, q:'Why does HIGH biodiversity make an ecosystem more RESILIENT?', opts:['Looks nicer','If one species is lost, others fill similar roles, keeping the system working','Stops all species dying','No connection at all'], correct:1, why:'Many species means losing one can be buffered by others — the system bounces back.' }
+            ]},
+          { name:'Boss: Food Chains', icon:'🏆', isBoss:true,
+            questions:[
+              { d:3, q:'Which word equation for photosynthesis is correct?', opts:['glucose + oxygen → CO₂ + water','CO₂ + water → (light) → glucose + oxygen','fuel + oxygen → CO₂ + heat','water → hydrogen + oxygen'], correct:1, why:'Photosynthesis builds glucose from CO₂ + water using light. The first is respiration!' },
+              { d:4, q:'How much algae (10% rule) supports a 270 kg shark four levels up?', opts:['2,700 kg','27,000 kg','270 kg','2.7 kg'], correct:1, why:'Energy drops ~10× per level. About 27,000 kg of algae are needed.' },
+              { d:4, q:'A frog and a fox eat the same insect in different chains. This means:', opts:['Chains unrelated; insect is a producer','The chains link into a food web; the insect is a primary consumer','The insect is a decomposer','The insect is an apex predator'], correct:1, why:'One organism in many chains = a food web. The insect eating plants is a primary consumer.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'The toughest set — apply, combine, reason.',
+            questions:[
+              { d:3, q:'Difference between food chain and food WEB?', opts:['A web has no producers','A chain shows one pathway; a web links many chains','Webs are only for oceans','No difference'], correct:1, why:'A food web is many interconnected food chains.' },
+              { d:4, q:'Pesticide is sprayed on plants. Why is the TOP predator most at risk?', opts:['Eats plants directly','Toxins concentrate as they move up levels (bioaccumulation)','Predators are weaker','Toxins avoid small animals'], correct:1, why:'Predators eat many prey, each carrying some toxin — it builds up at the top.' },
+              { d:4, q:'Removing rabbits from a grassland could REDUCE the grass too. Why?', opts:['Rabbits plant grass','Foxes may switch to other grazers OR system destabilises in complex ways','Grass needs rabbits to breathe','It cannot happen'], correct:1, why:'Webs are interconnected — removing one species can ripple in unexpected ways.' },
+              { d:4, q:'An apex predator is removed; prey explodes; vegetation is stripped. This effect is called:', opts:['Photosynthesis','A trophic cascade','Neutralisation','Decomposition'], correct:1, why:'A trophic cascade — the impact ripples down through the food web.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 2 · Ecosystems & Relationships', sub:'Biotic, abiotic, symbiosis (WS6)',
+        lessons:[
+          { name:'Biotic & Abiotic', icon:'🌳',
+            video:{ id:'0mjafH5pVLA', title:'GCSE Biology – Biotic and Abiotic Factors', desc:'Living vs non-living.' },
+            questions:[
+              { d:1, q:'Which list contains ONLY biotic factors?', opts:['Bacteria, foxes, oak trees','Sunlight, foxes, water','Soil pH, fungi, temperature','Air, bacteria, rainfall'], correct:0, why:'Biotic = living. Bacteria, foxes and oaks are all alive.' },
+              { d:3, q:'A dead fallen log is best classed as:', opts:['Biotic (it was once alive)','Non-living material that supports living decomposers','Neither','Sunlight'], correct:1, why:'Once dead, it is non-living — but it supports decomposers.' },
+              { d:4, q:'A pond gets extra fertiliser, lowering oxygen. How does this ABIOTIC change affect the BIOTIC community?', opts:['No effect','Low oxygen kills fish, reshaping the whole community','Only changes rocks','Animals grow larger'], correct:1, why:'Abiotic factors decide who can survive — low oxygen kills sensitive species.' },
+              { d:4, q:'How does soil pH (abiotic) indirectly control which ANIMALS live somewhere?', opts:['It cannot','It decides which plants grow, which decides which animals find food and shelter','pH only matters to rocks','Animals drink the pH'], correct:1, why:'Plants suited to that pH thrive; they determine which animals can live there.' }
+            ]},
+          { name:'Symbiosis Part 1', icon:'🤝',
+            video:{ id:'rNjPI84sApQ', title:'Amoeba Sisters – Ecological Relationships', desc:'Ways species live together.' },
+            questions:[
+              { d:2, q:'Two cheetahs chase one gazelle; two oaks reach for the same light. Both show:', opts:['Predation','Competition','Mutualism','Decomposition'], correct:1, why:'Competition = struggle for the same limited resource.' },
+              { d:3, q:'How is competition DIFFERENT from predation?', opts:['Identical','Predation = hunting; competition = sharing limited resources','Competition only in water','Predation never animals'], correct:1, why:'In predation one eats another; in competition both want the same resource.' },
+              { d:4, q:'Within-species competition is often FIERCER than between-species. Why?', opts:['Robins are aggressive','Same-species individuals need identical food, mates and space','Different species never compete','Not actually fiercer'], correct:1, why:'Same species need identical resources, so compete most directly.' }
+            ]},
+          { name:'Symbiosis Part 2', icon:'🐠',
+            video:{ id:'eChtyqSqUIs', title:'Stated Clearly – What is Symbiosis?', desc:'Mutualism, parasitism, commensalism.' },
+            questions:[
+              { d:2, q:'Tick feeds on dog (dog harmed); bee gets nectar and pollinates flower (both benefit). These are:', opts:['Mutualism, parasitism','Parasitism, mutualism','Competition, predation','Commensalism, parasitism'], correct:1, why:'Tick+dog = parasitism. Bee+flower = mutualism.' },
+              { d:3, q:'Which relationship is the ODD ONE OUT?', opts:['Mutualism — both are harmed','Parasitism — the only one with active harm','Commensalism — both benefit','They are all the same'], correct:1, why:'In mutualism/commensalism nobody is harmed. Only parasitism harms one.' },
+              { d:4, q:'A remora attaches to a shark, eating leftovers without affecting the shark. A vet says "parasitism." Why is the vet WRONG?', opts:['Remora harms shark','Shark is unaffected, so it is commensalism','Both harmed','Shark benefits — mutualism'], correct:1, why:'Parasitism requires harm. Shark unaffected = commensalism.' },
+              { d:4, q:'Clownfish protected by anemone; anemone gets food scraps & cleaning. Classify and justify:', opts:['Commensalism — only fish benefits','Mutualism — both benefit clearly','Parasitism — anemone harmed','Competition — fighting for food'], correct:1, why:'Both benefit = mutualism.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'The toughest ecosystem set.',
+            questions:[
+              { d:3, q:'Smallest to largest order?', opts:['Ecosystem → community → population → organism','Organism → population → community → ecosystem','Population → organism → ecosystem → community','Community → ecosystem → organism → population'], correct:1, why:'One organism → same-species population → all-species community → ecosystem (with abiotic factors).' },
+              { d:4, q:'Why might two species with IDENTICAL niches not coexist long-term?', opts:['They become friends','One out-competes the other (competitive exclusion)','Resources unlimited','They merge'], correct:1, why:'Two species with identical needs compete so directly that one is driven out.' },
+              { d:4, q:'Habitat vs niche — what does NICHE add?', opts:['Same as habitat','The role or "job" an organism plays — what it eats, when active, how it interacts','Only soil type','A kind of food'], correct:1, why:'Habitat = where it lives. Niche = how it lives, its full role.' },
+              { d:4, q:'Cleaner fish eat parasites off bigger fish. If they vanished, what is most likely?', opts:['Nothing — unimportant','Parasite loads on big fish rise, harming reef community','Reef instantly dies','Big fish become producers'], correct:1, why:'This mutualism keeps fish healthy. Lose it and parasites build up.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 3 · Owl Pellets & Photosynthesis', sub:'Be a real scientist (WS7 & WS8)',
+        lessons:[
+          { name:'Owl Pellet Dissection', icon:'🦉',
+            video:{ id:'aY1zsBH0vnk', title:'How to Dissect an Owl Pellet', desc:'See how scientists find what an owl ate.' },
+            questions:[
+              { d:1, q:'Why does an owl produce a pellet?', opts:['It enjoys it','Bones and fur cannot be digested, so they are compacted and coughed up','It is unwell','To mark territory'], correct:1, why:'Owls swallow prey whole; indigestible bones and fur are regurgitated as a pellet.' },
+              { d:2, q:'Three skulls in one pellet means the owl:', opts:['Has three heads','Ate at least three small prey animals','Only eats once a year','Is a producer'], correct:1, why:'Each skull = one prey animal. So at least three were eaten.' },
+              { d:4, q:'Pellets contain mostly vole skulls one month, mostly shrew skulls the next. Best inference:', opts:['The owl changed species','Available prey shifted between months','Voles turned into shrews','Data is useless'], correct:1, why:'Pellet contents track what prey is locally available — owls as ecosystem indicators.' }
+            ]},
+          { name:"Van Helmont's Tree", icon:'🌱',
+            video:{ id:'8VXGe_omLYU', title:'Photosynthesis History Part 1', desc:'The willow tree experiment.' },
+            intro:'Willow gained ~79.6 kg over 5 years; soil lost only ~0.6 kg. Where did the mass come from?',
+            questions:[
+              { d:3, q:'What did Van Helmont WRONGLY conclude, and what is the real answer?', opts:['He was right — water only','He thought "water only"; really most mass comes from CO₂ in air plus water','From the pot','From the soil'], correct:1, why:'He concluded water alone; we now know most mass is from CO₂ in air, captured via photosynthesis.' },
+              { d:4, q:'Why was adding ONLY rainwater scientifically important?', opts:['Tastes better','It controlled the variables — no fertiliser added, proving mass did not come from food','Rainwater is magic','Kept soil dry'], correct:1, why:'A controlled experiment — only one input — proves the mass cannot come from added food.' },
+              { d:4, q:'Repeating in complete darkness, you would predict:', opts:['Faster mass gain','Little/no mass gain — photosynthesis needs light','Tree turns to soil','Soil gains mass'], correct:1, why:'No light = no photosynthesis = no new mass from CO₂.' }
+            ]},
+          { name:'Boss: Photosynthesis', icon:'🏆', isBoss:true,
+            questions:[
+              { d:3, q:'Which statement about photosynthesis is FALSE?', opts:['Uses CO₂ and water','Releases oxygen','Uses light energy','Releases CO₂ as a product'], correct:3, why:'Releasing CO₂ is respiration — the opposite. Photosynthesis releases oxygen.' },
+              { d:4, q:'Pondweed bubbles oxygen fastest in bright light, slower in dim, stops in dark. Best conclusion:', opts:['Light has no effect','Rate of photosynthesis depends on light intensity','Oxygen made in dark','Pondweed is dying'], correct:1, why:'A classic limiting-factor experiment: more light → more photosynthesis → more O₂.' },
+              { d:4, q:'Plenty of light and water but NO CO₂. Photosynthesis will:', opts:['Speed up','Slow down/stop — CO₂ is a required raw material','Stay the same','Make extra oxygen'], correct:1, why:'CO₂ is essential. Without it the reaction can\'t proceed.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'The toughest photosynthesis set.',
+            questions:[
+              { d:2, q:'Where exactly does photosynthesis happen?', opts:['Nucleus, using DNA','Chloroplast, using chlorophyll','Cell wall, using cellulose','Vacuole, using water'], correct:1, why:'Chloroplasts contain chlorophyll, which absorbs light energy.' },
+              { d:4, q:'Fairest experiment to prove "oxygen only in light" changes:', opts:['Light AND temperature together','Only light (light vs dark), keeping everything else equal','Plant type each time','Beaker size'], correct:1, why:'A fair test changes only ONE variable.' },
+              { d:4, q:'A leaf with iodine turns blue-black where it was lit, brown where covered. This proves:', opts:['Leaf is dying','Light is needed to make starch (from glucose) by photosynthesis','Iodine is acid','Chlorophyll is brown'], correct:1, why:'Iodine + starch = blue-black. Only lit parts photosynthesised and stored starch.' },
+              { d:4, q:'Why does more light eventually STOP speeding up photosynthesis?', opts:['Light becomes harmful','Another factor (CO₂ or temperature) becomes the limiting factor','Plants dislike bright light','Photosynthesis reverses'], correct:1, why:'Once light is plentiful, something else becomes the bottleneck.' }
+            ]}
+        ]
       }
-      return s;
-    } catch (e) {
-      console.warn("State load failed; resetting.", e);
-      return defaultState();
-    }
-  }
-  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-  let state = loadState();
-
-  function chapterState(slug) {
-    if (!state.chapters[slug]) {
-      state.chapters[slug] = { medal: "none", wrongQuestions: [], rightQuestions: [] };
-    }
-    return state.chapters[slug];
-  }
-  function heartsFor(slug) {
-    const cs = chapterState(slug);
-    const unredeemed = cs.wrongQuestions.filter(qid => !cs.rightQuestions.includes(qid));
-    return Math.max(0, 3 - unredeemed.length);
-  }
-
-  // =====================================================================
-  // SESSION — in-memory state for the current lesson.
-  // =====================================================================
-  let session = null;
-
-  function startLesson(slug) {
-    session = {
-      slug,
-      sectionIdx: 0,
-      questionIdx: 0,
-      sessionXp: 0,
-      sectionUnlockAt: 0,
-      lastResult: null
-    };
-    renderReading();
-  }
-
-  function totalSteps() {
-    const ch = CHAPTERS[session.slug];
-    return ch.sections.length + ch.questions.length;
-  }
-
-  function renderReading() {
-    const ch = CHAPTERS[session.slug];
-    const section = ch.sections[session.sectionIdx];
-    showScreen("screen-reading");
-    document.getElementById("reading-title").textContent = section.title;
-    document.getElementById("reading-body").innerHTML = section.body;
-    renderHearts("reading-hearts");
-    document.getElementById("reading-progress-bar").style.width =
-      `${(session.sectionIdx / totalSteps()) * 100}%`;
-
-    // Min read time = max(5s, words/250 * 60s)
-    const text = section.body.replace(/<[^>]+>/g, " ");
-    const words = text.split(/\s+/).filter(Boolean).length;
-    const unlockMs = Math.max(5000, Math.round(words / 250 * 60 * 1000));
-    session.sectionUnlockAt = Date.now() + unlockMs;
-    const btn = document.getElementById("reading-next-btn");
-    const hint = document.getElementById("reading-hint");
-    btn.disabled = true;
-    hint.textContent = "Take a moment to read…";
-    (function tick() {
-      if (Date.now() >= session.sectionUnlockAt) {
-        btn.disabled = false;
-        hint.textContent = "Ready when you are.";
-      } else {
-        requestAnimationFrame(tick);
+    ]
+  },
+  chemistry: {
+    color:'#FF4B81', colorDark:'#D63A6B',
+    units: [
+      {
+        title:'Unit 1 · pH, Acids & Bases', sub:'From your pH slides',
+        lessons:[
+          { name:'The pH Scale', icon:'🌈',
+            intro:'pH runs 0 to 14. Lower = more acidic.',
+            questions:[
+              { d:1, q:'X has pH 3, Y has pH 6. Which is correct?', opts:['Y more acidic','X more acidic (lower = more acidic)','Equally acidic','Both alkaline'], correct:1, why:'Lower pH = more acidic. pH 3 is more acidic than pH 6.' },
+              { d:2, q:'Which is alkaline?', opts:['Lemon juice (pH 2)','Pure water (pH 7)','Soap (pH 10)','Vinegar (pH 3)'], correct:2, why:'Alkaline = pH above 7. Soap at 10 is alkaline.' },
+              { d:4, q:'Each pH step = 10× change. pH 3 is how many times more acidic than pH 5?', opts:['2x','10x','100x','5x'], correct:2, why:'Each step is ×10. From 5 to 3 = two steps = 100×.' },
+              { d:4, q:'Mix equal amounts of pH 1 acid and pH 13 alkali. Result?', opts:['pH 1','Around pH 7 (neutral)','pH 14','pH 0'], correct:1, why:'Equal opposites cancel out, giving roughly neutral pH 7.' }
+            ]},
+          { name:'What is pH?', icon:'🔢',
+            intro:'pH = "power of Hydrogen" — measures H⁺ ion concentration.',
+            questions:[
+              { d:1, q:'High H⁺ concentration means:', opts:['Alkaline, high pH','Acidic, low pH','Neutral','Pure metal'], correct:1, why:'More H⁺ = more acidic = LOWER pH.' },
+              { d:3, q:'Why is H⁺ sometimes called a "proton"?', opts:['Very heavy','Hydrogen atom = 1 proton + 1 electron; lose the electron, only the proton remains','Many electrons','Negative charge'], correct:1, why:'Strip the electron from a hydrogen atom and only a proton is left.' },
+              { d:4, q:'Acid A has pH 1, acid B has pH 4. How many times more H⁺ does A have?', opts:['3x','100x','1,000x','4x'], correct:2, why:'Three steps × 10 each = 1,000× more H⁺ ions.' }
+            ]},
+          { name:'Acids & Bases', icon:'⚗️',
+            intro:'Acids release H⁺. Bases take up H⁺. Soluble bases = alkalis.',
+            questions:[
+              { d:2, q:'Key difference between acid and base in terms of H⁺?', opts:['Both release H⁺','Acids release H⁺; bases take H⁺','Both take H⁺','Neither involves H⁺'], correct:1, why:'Acids donate H⁺; bases accept H⁺.' },
+              { d:3, q:'All alkalis are bases, but not all bases are alkalis. Why?', opts:['Alkalis are not bases','Alkali = base that dissolves in water; insoluble bases are not alkalis','Bases never dissolve','Alkalis lack H⁺'], correct:1, why:'Alkali is just a soluble base. Insoluble bases (some metal oxides) are still bases.' },
+              { d:4, q:'Correct match?', opts:['NaOH — acid','MgO — insoluble base','Vinegar — alkali','Lemon — base'], correct:1, why:'MgO is a metal oxide and insoluble base. NaOH is an alkali.' },
+              { d:4, q:'A liquid feels soapy, tastes bitter, turns red litmus blue. Most reliable clue?', opts:['Soapy feel proves acid','Litmus colour — the scientific test for alkaline','Water — neutral','Salt — taste proof'], correct:1, why:'Soapy/bitter hint at alkali, but litmus is the reliable test. Never taste in a lab!' }
+            ]},
+          { name:'Boss: Neutralisation', icon:'🏆', isBoss:true,
+            intro:'Acid + base = neutralisation. Produces water + salt.',
+            questions:[
+              { d:3, q:'In acid-alkali neutralisation, which ions combine to form what?', opts:['H⁺ and OH⁻ → water','Na⁺ and Cl⁻ → acid','H⁺ and H⁺ → H₂ gas','OH⁻ alone → water'], correct:0, why:'H⁺ from acid + OH⁻ from alkali → H₂O. Plus a salt.' },
+              { d:4, q:'Acidic field (pH 5). Best treatment?', opts:['Vinegar','Lime (alkali) — neutralises excess acid','Salt — raises pH','More acid — to balance'], correct:1, why:'Lime is alkaline — neutralises acid. Salt is neutral; acid makes it worse.' },
+              { d:4, q:'Add alkali slowly to acid, tracking pH. Sharp jump near neutral marks:', opts:['Acid strengthening','The end point — last acid neutralised','Alkali freezing','Nothing real'], correct:1, why:'The steep pH jump near 7 marks the neutralisation end point.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'The toughest acids & bases set.',
+            questions:[
+              { d:3, q:'Universal indicator turns ORANGE. Compared to GREEN, this means:', opts:['Orange more alkaline','Orange = acidic; green = neutral','Same pH','Orange = pure water'], correct:1, why:'Red/orange = acidic; green = neutral; blue/purple = alkaline.' },
+              { d:4, q:'Litmus turns red. What can\'t you conclude?', opts:['Acidic — exact pH','Acidic — but litmus does NOT tell you how strong','Alkaline','Exactly pH 7'], correct:1, why:'Litmus shows acid/alkali but not strength.' },
+              { d:4, q:'Stomach acid is pH 1-2. Why use a MILD base (antacid), not strong?', opts:['Strong is fine, safer','Mild base safely neutralises some; strong base would be dangerous','Antacids are acids','It does not help'], correct:1, why:'Strong base would be corrosive and could overshoot pH.' },
+              { d:4, q:'Acid + carbonate → salt + water + ? Identify gas AND its test:', opts:['Oxygen — relights splint','Carbon dioxide — turns limewater milky','Hydrogen — squeaky pop','Nitrogen — no test'], correct:1, why:'CO₂ is produced and turns limewater milky.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 2 · Ocean Acidification', sub:'When the sea absorbs too much CO₂ (WS4)',
+        lessons:[
+          { name:'What is It?', icon:'🌊',
+            video:{ id:'gZGj0BbDT38', title:'What is Ocean Acidification?', desc:'Intro.' },
+            questions:[
+              { d:1, q:'Myth: the ocean is becoming "acidic like vinegar." What is really happening?', opts:['Now a strong acid','pH is dropping (less alkaline / more acidic), still above 7','Nothing changes','Becoming more alkaline'], correct:1, why:'Still slightly alkaline, but pH is falling toward neutral — that downward shift is "acidification".' },
+              { d:3, q:'Why does the ocean absorb so much extra CO₂?', opts:['Fish breathe it out','CO₂ from air dissolves into seawater at the surface','Rain makes it','Volcanoes pump it in'], correct:1, why:'The ocean surface absorbs atmospheric CO₂ directly.' },
+              { d:4, q:'Acidification and warming are "two faces of one problem." Link?', opts:['Both from rain','Both driven by rising CO₂, mainly from fossil fuels','Both from the Moon','Unrelated'], correct:1, why:'Extra CO₂ traps heat AND dissolves into seas — one cause, two effects.' }
+            ]},
+          { name:'The Chemistry', icon:'🧪',
+            video:{ id:'d0kacyyLVB4', title:'Greenpeace – Acidification in a Nutshell', desc:'The reaction.' },
+            intro:'CO₂ + water → carbonic acid → releases H⁺ → pH drops.',
+            questions:[
+              { d:3, q:'Order: CO₂ dissolves → ? → pH drops.', opts:['Forms oxygen','Forms carbonic acid, releases H⁺ ions','Freezes','Evaporates'], correct:1, why:'CO₂ + water → carbonic acid → H⁺ ions → lower pH.' },
+              { d:4, q:'Why does H⁺ make the CO₂-acidity link airtight?', opts:['H⁺ is blue','Acidity IS defined by H⁺ concentration; more H⁺ = lower pH','H⁺ removes acidity','H⁺ is alkaline'], correct:1, why:'Acidity = H⁺ concentration, so making H⁺ must lower pH.' },
+              { d:4, q:'Bubble CO₂ through water + universal indicator. Predict colour change:', opts:['Green → blue','Green → yellow/orange (lowered pH)','No change','Red → purple'], correct:1, why:'Lower pH shifts indicator toward acidic colours.' }
+            ]},
+          { name:'The Consequences', icon:'🐚',
+            video:{ id:'XajNg6ARogw', title:'NBC News Learn – Ocean Acidification', desc:'Why it matters.' },
+            questions:[
+              { d:2, q:'Why is acidification bad for corals/mussels/snails?', opts:['They like warm water','Acidic water makes calcium carbonate shells/skeletons harder to build and keep','Cannot see','Grow too fast'], correct:1, why:'Their calcium carbonate is dissolved/weakened by acid.' },
+              { d:4, q:'Dropping acid on marble models acidification because:', opts:['Marble is alive','Acid breaks down calcium carbonate — same as shells in acidic seas','Marble is a metal','Produces oxygen'], correct:1, why:'Both are acid attacking calcium carbonate.' },
+              { d:4, q:'If shellfish collapse, knock-on effect on marine web?', opts:['None','Predators of shellfish lose food, populations fall, web disrupted','Everyone gets oxygen','Ocean becomes pure acid'], correct:1, why:'Lose shellfish and predators starve — disruption ripples through the web.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'The toughest set — connect ocean chemistry to the pH scale.',
+            questions:[
+              { d:4, q:'Ocean pH fell from 8.2 (1850) to 8.1 today. Why is this serious?', opts:['Not serious','pH is logarithmic (×10 per unit), so 0.1 = large H⁺ rise','pH cannot change','Ocean is now an acid'], correct:1, why:'A 0.1 pH drop is ~30% rise in acidity — big for sensitive marine life.' },
+              { d:3, q:'Acid + shell (CaCO₃) releases which gas?', opts:['Oxygen','Carbon dioxide','Hydrogen','Nitrogen'], correct:1, why:'Acid + carbonate → salt + water + CO₂.' },
+              { d:4, q:'Which action tackles acidification at its ROOT?', opts:['Add alkali to ocean','Cut CO₂ emissions from fossil fuels','Catch more fish','Heat the ocean'], correct:1, why:'Less CO₂ released = less dissolved into seas.' }
+            ]}
+        ]
       }
-    })();
-  }
-
-  function readNext() {
-    const ch = CHAPTERS[session.slug];
-    session.sessionXp += 2; // section read
-    if (session.sectionIdx < ch.sections.length - 1) {
-      session.sectionIdx++;
-      renderReading();
-    } else {
-      session.sessionXp += 10; // full-reading bonus
-      renderQuestion();
-    }
-  }
-
-  function renderQuestion() {
-    const ch = CHAPTERS[session.slug];
-    const q = ch.questions[session.questionIdx];
-    showScreen("screen-question");
-    renderHearts("question-hearts");
-    document.getElementById("question-progress-bar").style.width =
-      `${((ch.sections.length + session.questionIdx) / totalSteps()) * 100}%`;
-    document.getElementById("question-prompt").textContent = q.prompt;
-    const optEl = document.getElementById("question-options");
-    optEl.innerHTML = "";
-
-    const mkBtn = (label, isCorrect) => {
-      const b = document.createElement("button");
-      b.className = "opt w-full text-left bg-white border-2 border-slate-200 hover:border-emerald-400 active:border-emerald-600 rounded-xl p-4 font-semibold transition";
-      b.textContent = label;
-      b.onclick = () => submitAnswer(isCorrect);
-      return b;
-    };
-    if (q.type === "mcq") {
-      q.options.forEach((opt, idx) => optEl.appendChild(mkBtn(opt, idx === q.correct)));
-    } else if (q.type === "tf") {
-      optEl.appendChild(mkBtn("True", q.correct === true));
-      optEl.appendChild(mkBtn("False", q.correct === false));
-    }
-  }
-
-  function submitAnswer(isCorrect) {
-    const ch = CHAPTERS[session.slug];
-    const q = ch.questions[session.questionIdx];
-    const cs = chapterState(session.slug);
-    const wasPreviouslyWrong = cs.wrongQuestions.includes(q.id);
-    let xpDelta = 0;
-
-    if (isCorrect) {
-      const baseXp = q.type === "mcq" ? 10 : 5;
-      xpDelta = wasPreviouslyWrong ? baseXp * 2 : baseXp;
-      cs.wrongQuestions = cs.wrongQuestions.filter(id => id !== q.id);
-      if (!cs.rightQuestions.includes(q.id)) cs.rightQuestions.push(q.id);
-    } else {
-      // Only record as wrong if not already mastered earlier
-      if (!cs.rightQuestions.includes(q.id) && !cs.wrongQuestions.includes(q.id)) {
-        cs.wrongQuestions.push(q.id);
+    ]
+  },
+  earth: {
+    color:'#1CB0F6', colorDark:'#0E91D2',
+    units: [
+      {
+        title:"Unit 1 · Earth's Atmosphere", sub:'Our protective blanket (WS1)',
+        lessons:[
+          { name:'The Atmosphere', icon:'🌫️',
+            video:{ id:'WcE36Ha3PtQ', title:'FuseSchool – Earth\'s Atmosphere', desc:'Our atmosphere is like a blanket.' },
+            intro:'Without the atmosphere there would be no life on Earth.',
+            questions:[
+              { d:1, q:'Air is 78% one gas and 21% another. Which pair?', opts:['78% O₂, 21% N₂','78% N₂, 21% O₂','78% CO₂, 21% O₂','78% Ar, 21% N₂'], correct:1, why:'Nitrogen ~78%; oxygen ~21%. People often mix these up.' },
+              { d:3, q:'Ozone layer is vital because it:', opts:['Holds clouds','Absorbs most harmful UV radiation','Provides breathing oxygen','Makes sky blue'], correct:1, why:'Ozone blocks dangerous UV.' },
+              { d:4, q:'CO₂ is only ~0.04% of air, yet strongly affects climate. Lesson?', opts:['Tiny amounts can have huge effects if they trap heat well','CO₂ is the main gas','Percentages do not matter','CO₂ is what we breathe'], correct:0, why:'A tiny fraction of a powerful greenhouse gas has outsized effect.' },
+              { d:4, q:'Why does the troposphere host nearly all weather?', opts:['Coldest layer','Holds most air and water vapour','Closest to space','Contains the ozone layer'], correct:1, why:'Most mass and water vapour are here, so weather forms here.' }
+            ]},
+          { name:'Testing Gases', icon:'🔥',
+            video:{ id:'_GqBl83Koig', title:'FuseSchool – Testing for Hydrogen and Oxygen', desc:'Identifying gases.' },
+            questions:[
+              { d:1, q:'Glowing splint RELIGHTS. Gas?', opts:['CO₂','Oxygen','Hydrogen','Nitrogen'], correct:1, why:'Oxygen supports burning, relighting a glowing splint.' },
+              { d:2, q:'Which identifies CO₂?', opts:['Squeaky pop','Relights splint','Turns limewater milky','Blue flame'], correct:2, why:'CO₂ turns limewater milky.' },
+              { d:4, q:'Exhaled air turns limewater milky faster than inhaled. This proves:', opts:['Identical air','Exhaled has more CO₂ from respiration','Exhaled has more oxygen','Limewater detects oxygen'], correct:1, why:'Respiration produces CO₂, so exhaled air is richer in it.' },
+              { d:4, q:'Student lowers a LIT splint into oxygen. What happens?', opts:['Squeaky pop','Splint burns more brightly (pop test is for hydrogen)','Nothing','Tube turns milky'], correct:1, why:'Oxygen makes flames burn vigorously — it does not pop.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'The toughest atmosphere set.',
+            questions:[
+              { d:3, q:'Climbing a mountain, breathing gets harder MAINLY because:', opts:['No oxygen at all','Air pressure lower → fewer O₂ molecules per breath','Nitrogen vanishes','Ozone blocks air'], correct:1, why:'Less air pressing down = thinner air = less O₂ per breath.' },
+              { d:4, q:'Why is the sky blue by day and red at sunset?', opts:['Sun changes colour','Air scatters blue most; at sunset more atmosphere scatters blue away, leaving red','Sea reflects up','Clouds naturally red'], correct:1, why:'Blue wavelengths scatter most. At sunset the longer light path scatters blue away.' },
+              { d:4, q:'Astronauts outside a ship cannot hear each other shout. Why?', opts:['Space too cold','Sound needs particles to travel; space is almost vacuum','Helmets soundproof','Sound blocked by sunlight'], correct:1, why:'Sound is a vibration; without a medium it cannot travel.' },
+              { d:3, q:'Ozone layer is in which layer?', opts:['Troposphere','Stratosphere','Mesosphere','Exosphere'], correct:1, why:'The ozone layer sits in the stratosphere.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 2 · The Carbon Cycle', sub:'How carbon moves (WS2)',
+        lessons:[
+          { name:'Carbon Cycle', icon:'♻️',
+            video:{ id:'WNWstCstODE', title:'KS3 – The Carbon Cycle', desc:'Follow carbon\'s journey.' },
+            questions:[
+              { d:1, q:'Which two RELEASE CO₂?', opts:['Photosynthesis + dissolving','Respiration + combustion','Photosynthesis + respiration','Freezing + melting'], correct:1, why:'Respiration and combustion both release CO₂.' },
+              { d:3, q:'What do respiration and combustion share chemically?', opts:['Both make O₂','Both need O₂ and release energy + CO₂','Both freeze water','Both only in plants'], correct:1, why:'Both use O₂, release energy and produce CO₂.' },
+              { d:4, q:'Many think plants only release O₂. Why is this wrong?', opts:['Never wrong','Plants respire all the time (releasing CO₂), as well as photosynthesising','Only photosynthesise','Release CO₂ only when burned'], correct:1, why:'Plants respire constantly day and night.' },
+              { d:4, q:'Photosynthesis and respiration are "opposite." Evidence?', opts:['Different seasons','Products of one are reactants of the other (CO₂/water ↔ glucose/O₂)','Only animals respire','No shared chemicals'], correct:1, why:'Inputs/outputs literally swap between them.' }
+            ]},
+          { name:'Boss: Human Impact', icon:'🏆', isBoss:true,
+            questions:[
+              { d:3, q:'Two human actions most unbalancing the carbon cycle?', opts:['Sleeping + eating','Burning fossil fuels + deforestation','Walking + reading','Swimming + running'], correct:1, why:'Combustion adds CO₂; deforestation removes trees that absorb it.' },
+              { d:4, q:'Burning a forest is a "double issue" — explain in two steps:', opts:['Expensive + noisy','Step 1: releases stored CO₂. Step 2: fewer trees to absorb future CO₂','Trees pretty','Only affects animals'], correct:1, why:'Burning releases stored carbon AND removes the absorbers.' },
+              { d:4, q:'Oceans are the largest carbon sink. Why is this "double-edged"?', opts:['Cannot store','Absorbs CO₂ (good for air) but acidifies water (bad for sea life)','Only releases carbon','No downside'], correct:1, why:'Helps the atmosphere but harms the oceans — a trade-off.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'Sinks, sources, solutions.',
+            questions:[
+              { d:3, q:'A natural store of carbon is a carbon:', opts:['Source','Sink','Spark','Spring'], correct:1, why:'Sinks store carbon (forests, oceans, soil); sources release it.' },
+              { d:4, q:'Why is fossil fuel CO₂ worse than fresh wood-fire CO₂?', opts:['Looks dirtier','Fossil fuels release ancient carbon, adding NEW carbon faster than sinks can absorb','Wood has no carbon','No difference'], correct:1, why:'Fossil fuels add long-buried carbon to the cycle very quickly.' },
+              { d:4, q:'Why is planting forests NOT a complete climate fix?', opts:['Trees release CO₂','Trees absorb CO₂ but cannot keep up unless we also cut emissions','Trees dirty the air','No effect'], correct:1, why:'Reforestation helps but cannot outpace fossil fuel emissions alone.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 3 · Greenhouse Effect & Warming', sub:'Why the planet is heating up (WS3)',
+        lessons:[
+          { name:'Greenhouse Effect', icon:'🏠',
+            video:{ id:'SN5-DnOHQmE', title:'NASA – Greenhouse Effect', desc:'Clear short explainer.' },
+            intro:'Without any greenhouse effect Earth would average -18°C, not 15°C.',
+            questions:[
+              { d:1, q:'Three major greenhouse gases?', opts:['N₂, O₂, Ar','CO₂, CH₄, water vapour','He, Ne, Kr','H₂, Cl₂, S'], correct:1, why:'CO₂, methane and water vapour are the main heat-trappers.' },
+              { d:3, q:'How do greenhouse gases warm the planet?', opts:['Make their own heat','Let sunlight in but trap escaping heat (IR radiation)','Block all sunlight','Cool the upper air'], correct:1, why:'Sun warms surface; gases trap outgoing heat like a blanket.' },
+              { d:4, q:'No greenhouse effect = -18°C. Conclusion?', opts:['Greenhouse gases always harmful','Some greenhouse effect is essential; the problem is too much','Earth hotter without them','No difference'], correct:1, why:'A natural greenhouse keeps Earth liveable. Extra gases over-warm it.' }
+            ]},
+          { name:'How They Work', icon:'☀️',
+            video:{ id:'sTvqIijqvTg', title:'MinuteEarth – How Greenhouse Gases Work', desc:'Trapping heat.' },
+            intro:'Black paper under glass jar reached 21.1°C vs 19.1°C outside.',
+            questions:[
+              { d:3, q:'Bell jar reached 21.1°C vs 19.1°C outside. Glass acts like:', opts:['Cooling fan','Greenhouse gases, trapping heat','A mirror','Source of cold'], correct:1, why:'Glass traps heat — a model of greenhouse gases.' },
+              { d:4, q:'Why BLACK paper, not white?', opts:['Looks better','Black absorbs more light, heats more, making the effect measurable','White absorbs more','Colour does not matter'], correct:1, why:'Dark surfaces absorb more energy, showing the temperature difference clearly.' },
+              { d:4, q:'One way the bell jar model is NOT a perfect match for the atmosphere?', opts:['Matches perfectly','Real GHGs trap outgoing IR; glass mostly stops warm air from escaping','Atmosphere has no gases','Identical'], correct:1, why:'Good science knows model limits — glass and gases trap heat differently.' }
+            ]},
+          { name:'Fixing Climate Change', icon:'🌍',
+            video:{ id:'LxgMdjyw8uw', title:'Kurzgesagt – We WILL Fix Climate Change', desc:'A hopeful look.' },
+            intro:'Serious problem, real progress.',
+            questions:[
+              { d:3, q:'A realistic CONSEQUENCE of warming?', opts:['More habitats everywhere','Extreme weather, rising seas, habitat loss','Cooler summers','More oxygen'], correct:1, why:'Warming drives extreme weather and lost habitats.' },
+              { d:4, q:'Why is switching off fossil fuels so HARD?', opts:['Nobody tries','So much energy, transport and industry depends on them','Clean energy does not exist','Actually easy'], correct:1, why:'Fossil fuels are deeply embedded — replacing them is a huge transition.' },
+              { d:4, q:'Best mindset given evidence?', opts:['Give up','Stay informed and act — progress is real and effort matters','Ignore it','Panic'], correct:1, why:'Balanced: serious but solvable — informed action beats despair.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'Solutions and trade-offs.',
+            questions:[
+              { d:3, q:'Activity adding the MOST extra CO₂?', opts:['Cycling','Burning petrol/gas/coal for cars and electricity','Drinking water','Planting a tree'], correct:1, why:'Transport and electricity from fossil fuels dominate emissions.' },
+              { d:4, q:'Methane vs CO₂?', opts:['Methane harmless','Methane traps heat more strongly per molecule, but less of it exists','Methane cools planet','Not a greenhouse gas'], correct:1, why:'Per molecule methane is much more potent.' },
+              { d:3, q:'Genuinely LOW-CARBON renewable?', opts:['Coal','Natural gas','Solar power','Oil'], correct:2, why:'Solar (with wind, hydro, geothermal) is renewable and emits almost no CO₂.' },
+              { d:4, q:'Planting helps but is not enough alone. Why?', opts:['Trees release CO₂','Trees absorb CO₂ but cannot keep up without also cutting emissions','No effect','Forests make methane'], correct:1, why:'Sinks alone cannot match the scale of emissions.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 4 · Climate Experiments', sub:'Hands-on evidence',
+        lessons:[
+          { name:'Sea Level Rise', icon:'🧊',
+            intro:'Compare floating sea ice vs land ice.',
+            questions:[
+              { d:2, q:'Floating SEA ice melts. Water level:', opts:['Rises a lot','Stays about the same — already displaced its weight','Drops','Freezes'], correct:1, why:'Floating ice already displaces its weight; melting barely changes level — like ice in a full glass.' },
+              { d:3, q:'LAND ice (on a rock above water) melts and runs in. Level:', opts:['Stays same','Rises — this is NEW water added to sea','Drops','Disappears'], correct:1, why:'Land ice was NOT in the water; melting adds new water.' },
+              { d:4, q:'Which threatens sea levels more — Arctic sea ice or Greenland\'s land ice?', opts:['Sea ice','Greenland\'s land ice — adds new water','Neither','Equally'], correct:1, why:'Floating sea ice barely changes levels; land ice adds new water.' }
+            ]},
+          { name:'Thermal Expansion', icon:'🌡️',
+            intro:'Warm water expands.',
+            questions:[
+              { d:2, q:'Even with NO ice melting, why would warming oceans raise sea levels?', opts:['Water shrinks','Warm water expands (thermal expansion)','Disappears','New water from heat'], correct:1, why:'Heated water takes up more space.' },
+              { d:3, q:'In a flask-and-tube experiment, water rises in the tube because:', opts:['Leak','Warmed water expands, pushing up the tube','Glass shrinks','Air added'], correct:1, why:'Thermal expansion pushes water up the narrow tube.' },
+              { d:4, q:'Two main causes of sea-level rise?', opts:['Rain + wind','Melting land ice + thermal expansion','Tides + Moon','Fishing + shipping'], correct:1, why:'Both add up — new water from ice plus expanding warm water.' }
+            ]},
+          { name:'Boss: Albedo Effect', icon:'🏆', isBoss:true,
+            intro:'Albedo = how much light reflects.',
+            questions:[
+              { d:3, q:'Under a lamp, why does black paper get hotter than white?', opts:['Reflects more','Absorbs more light, turning it to heat','Makes light','Is thinner'], correct:1, why:'Dark = low albedo, absorbs more. Light = high albedo, reflects.' },
+              { d:4, q:'Order the melting ice feedback loop:', opts:['Ice melts → more white → cools','Ice melts → dark ocean exposed → absorbs heat → more ice melts','Ice forms → less heat → more ice','Nothing happens'], correct:1, why:'Less reflective ice = dark ocean absorbs more heat = more melting. Self-reinforcing.' },
+              { d:4, q:'HIGH-albedo surface (fresh snow) mainly:', opts:['Absorbs sunlight','Reflects most sunlight, stays cool','Produces light','Traps heat like CO₂'], correct:1, why:'High albedo = highly reflective.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'Tie all the evidence together.',
+            questions:[
+              { d:3, q:'Show sea-level rise WITHOUT ice. Which experiment?', opts:['Albedo','Thermal expansion','Limewater','Owl pellet'], correct:1, why:'Thermal expansion alone shows warming water rising.' },
+              { d:4, q:'Adding CO₂ to a jar under a lamp warms it more. This models:', opts:['Albedo','Greenhouse effect','Thermal expansion','Photosynthesis'], correct:1, why:'CO₂ traps heat — a small-scale greenhouse effect.' },
+              { d:4, q:'Why is it powerful that SEVERAL experiments all agree?', opts:['Coincidence','Independent evidence lines = much stronger conclusion','One enough','Proves nothing'], correct:1, why:'Multiple independent lines converging makes the case very strong.' },
+              { d:4, q:'Putting it all together, the common human cause is:', opts:['Too much rain','Extra GHGs, especially CO₂ from fossil fuels','The Moon','Eating vegetables'], correct:1, why:'All evidence points to extra greenhouse gases driving the changes.' }
+            ]}
+        ]
       }
-    }
-    session.sessionXp += xpDelta;
-    session.lastResult = { isCorrect, q, xpDelta, wasPreviouslyWrong };
-    saveState();
-    renderFeedback();
-  }
-
-  function renderFeedback() {
-    showScreen("screen-feedback");
-    const { isCorrect, q, xpDelta, wasPreviouslyWrong } = session.lastResult;
-    const banner = document.getElementById("feedback-banner");
-    const emoji = document.getElementById("feedback-emoji");
-    const headline = document.getElementById("feedback-headline");
-    const correctAns = document.getElementById("feedback-correct-answer");
-    const explanation = document.getElementById("feedback-explanation");
-
-    correctAns.textContent = "";
-
-    if (isCorrect) {
-      banner.className = "mt-12 p-6 rounded-2xl text-center bg-emerald-100 slide-in";
-      emoji.textContent = wasPreviouslyWrong ? "✨" : "✅";
-      headline.textContent = wasPreviouslyWrong
-        ? `Redeemed! +${xpDelta} XP 🔥`
-        : `Correct! +${xpDelta} XP`;
-    } else {
-      banner.className = "mt-12 p-6 rounded-2xl text-center bg-rose-100 slide-in";
-      emoji.textContent = "💙";
-      headline.textContent = "Not quite — that's okay.";
-      if (q.type === "mcq") {
-        correctAns.textContent = `The right answer was: "${q.options[q.correct]}"`;
-      } else if (q.type === "tf") {
-        correctAns.textContent = `The right answer was: ${q.correct ? "True" : "False"}`;
+    ]
+  },
+  math: {
+    color:'#CE82FF', colorDark:'#9D4EDD',
+    units: [
+      {
+        title:'Unit 1 · Fractions, Decimals & Percentages', sub:'Switch between forms and apply them',
+        lessons:[
+          { name:'Equivalent Forms', icon:'🔢',
+            intro:'Fractions, decimals and percentages are three ways to write the same number.',
+            questions:[
+              { d:1, q:'1/2 as a percentage is:', opts:['25%','50%','5%','100%'], correct:1, why:'1/2 = 0.5 = 50%. To convert, divide and multiply by 100.' },
+              { d:2, q:'0.75 as a fraction in simplest form:', opts:['7/5','75/100','3/4','3/5'], correct:2, why:'0.75 = 75/100 = 3/4 after dividing top and bottom by 25.' },
+              { d:3, q:'Which is BIGGEST: 0.6, 5/8, 65%?', opts:['0.6','5/8','65%','All equal'], correct:2, why:'0.6 = 60%, 5/8 = 0.625 = 62.5%, 65%. So 65% wins.' },
+              { d:4, q:'A jacket costs €80. 25% off, then 10% extra off the new price. Final price?', opts:['€52','€54','€55','€56'], correct:1, why:'80 × 0.75 = 60; 60 × 0.9 = €54. Discounts don\'t simply add.' }
+            ]},
+          { name:'Percentages of Amounts', icon:'%',
+            questions:[
+              { d:1, q:'10% of 200 =', opts:['10','20','30','40'], correct:1, why:'10% = 1/10. 200 ÷ 10 = 20.' },
+              { d:2, q:'15% of 80 =', opts:['10','12','15','20'], correct:1, why:'10% of 80 = 8, 5% of 80 = 4, so 15% = 12.' },
+              { d:3, q:'A shirt costs €40 plus 20% tax. Total?', opts:['€42','€48','€50','€60'], correct:1, why:'20% of 40 = 8. Total = 40 + 8 = €48.' },
+              { d:4, q:'After a 25% INCREASE the price is €60. Original price?', opts:['€45','€48','€50','€75'], correct:1, why:'1.25 × original = 60, so original = 60 ÷ 1.25 = €48. Don\'t just subtract 25%!' }
+            ]},
+          { name:'Boss: Mixed Practice', icon:'🏆', isBoss:true,
+            questions:[
+              { d:3, q:'A test has 40 marks. You score 32. As a percentage?', opts:['75%','80%','85%','90%'], correct:1, why:'32/40 = 0.8 = 80%.' },
+              { d:4, q:'1/4 of a class are boys. 60% of the boys wear glasses. What fraction of the WHOLE class are boys with glasses?', opts:['3/20','1/5','15/100','Both A and C are equal'], correct:3, why:'1/4 × 60/100 = 60/400 = 3/20 = 15/100. Both A and C are correct equal forms!' },
+              { d:4, q:'A bag has 12 sweets. You eat 1/4, then 1/3 of what is left. How many remain?', opts:['4','5','6','8'], correct:2, why:'12 − 3 = 9; 9 − 3 = 6. Be careful — the second fraction is of the remainder.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 2 · Algebra Basics', sub:'Letters that stand for numbers',
+        lessons:[
+          { name:'Solving Equations', icon:'⚖️',
+            intro:'Whatever you do to one side, do to the other.',
+            questions:[
+              { d:1, q:'If x + 5 = 12, then x =', opts:['5','7','12','17'], correct:1, why:'Subtract 5 from both sides: x = 7.' },
+              { d:2, q:'3x = 21, x =', opts:['3','7','18','24'], correct:1, why:'Divide both sides by 3: x = 7.' },
+              { d:3, q:'2x + 5 = 17, x =', opts:['5','6','11','12'], correct:1, why:'Subtract 5: 2x = 12. Divide by 2: x = 6.' },
+              { d:4, q:'4(x − 3) = 20, x =', opts:['2','5','8','11'], correct:2, why:'Divide both sides by 4: x − 3 = 5, so x = 8.' }
+            ]},
+          { name:'Expressions & Simplifying', icon:'➕',
+            questions:[
+              { d:2, q:'Simplify: 3x + 4x − x', opts:['5x','6x','7x','8x'], correct:1, why:'3 + 4 − 1 = 6, so 6x.' },
+              { d:3, q:'Expand: 3(x + 4)', opts:['3x + 4','3x + 7','3x + 12','x + 12'], correct:2, why:'Multiply each term: 3·x + 3·4 = 3x + 12.' },
+              { d:4, q:'Simplify: 2(x + 3) + 3(x − 1)', opts:['5x + 3','5x − 3','5x + 6','6x + 3'], correct:0, why:'2x + 6 + 3x − 3 = 5x + 3.' }
+            ]},
+          { name:'Boss: Word Problems', icon:'🏆', isBoss:true,
+            questions:[
+              { d:3, q:'I think of a number, double it, add 5, and get 17. The number is:', opts:['5','6','7','8'], correct:1, why:'2x + 5 = 17 → 2x = 12 → x = 6.' },
+              { d:4, q:'A rectangle has length 2 more than width. Perimeter = 24. Width = ?', opts:['4','5','6','7'], correct:1, why:'2(w + w+2) = 24 → 4w + 4 = 24 → w = 5.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 3 · Geometry & Measurement', sub:'Shapes, angles and area',
+        lessons:[
+          { name:'Angles', icon:'📐',
+            intro:'Angles on a straight line add to 180°. Angles in a triangle add to 180°.',
+            questions:[
+              { d:1, q:'Angles in any triangle sum to:', opts:['90°','180°','270°','360°'], correct:1, why:'Always 180° — a key fact.' },
+              { d:2, q:'A triangle has angles 70° and 60°. The third angle:', opts:['40°','50°','60°','70°'], correct:1, why:'180 − 70 − 60 = 50°.' },
+              { d:3, q:'On a straight line, one angle is 130°. The other:', opts:['30°','40°','50°','60°'], correct:2, why:'Straight line = 180°. 180 − 130 = 50°.' },
+              { d:4, q:'In a right-angled triangle, one acute angle is 35°. The other acute angle is:', opts:['45°','55°','65°','90°'], correct:1, why:'90 + 35 + x = 180, so x = 55°.' }
+            ]},
+          { name:'Area & Perimeter', icon:'📏',
+            questions:[
+              { d:1, q:'Area of a rectangle 6 cm × 4 cm:', opts:['10 cm²','20 cm²','24 cm²','48 cm²'], correct:2, why:'Area = length × width = 24 cm².' },
+              { d:2, q:'Perimeter of that same rectangle:', opts:['10 cm','20 cm','24 cm','48 cm'], correct:1, why:'P = 2(6 + 4) = 20 cm.' },
+              { d:3, q:'Area of a triangle with base 10 cm and height 6 cm:', opts:['16 cm²','30 cm²','60 cm²','120 cm²'], correct:1, why:'A = (base × height) ÷ 2 = (10 × 6) ÷ 2 = 30 cm².' },
+              { d:4, q:'A square has area 49 cm². Its perimeter is:', opts:['7 cm','14 cm','28 cm','49 cm'], correct:2, why:'Side = √49 = 7 cm. Perimeter = 4 × 7 = 28 cm.' }
+            ]},
+          { name:'Boss: Mixed Geometry', icon:'🏆', isBoss:true,
+            questions:[
+              { d:3, q:'A compound shape made of a 5×4 rectangle and a 3×3 square joined. Total area:', opts:['20','23','29','32'], correct:2, why:'Rectangle 20 + square 9 = 29 (units squared).' },
+              { d:4, q:'Two triangles inside a rectangle share its diagonal. Each triangle\'s area is what fraction of the rectangle?', opts:['1/4','1/3','1/2','2/3'], correct:2, why:'A diagonal splits a rectangle into two equal triangles — each is half.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 4 · Ratios & Rates', sub:'Comparing quantities',
+        lessons:[
+          { name:'Ratios', icon:'➗',
+            intro:'A ratio compares two quantities. Simplify like fractions.',
+            questions:[
+              { d:1, q:'Simplify 4 : 8', opts:['1 : 2','1 : 4','2 : 4','4 : 8'], correct:0, why:'Divide both by 4: 1 : 2.' },
+              { d:2, q:'Share €30 in ratio 2 : 3. The smaller share:', opts:['€10','€12','€15','€18'], correct:1, why:'5 parts = €30, so 1 part = €6. 2 parts = €12.' },
+              { d:3, q:'A recipe uses 2 cups flour to 5 cups water. For 15 cups water, how much flour?', opts:['4','5','6','7'], correct:2, why:'15 ÷ 5 = 3 times the recipe. 2 × 3 = 6 cups flour.' },
+              { d:4, q:'In a class of 28, boys:girls = 3:4. How many girls?', opts:['12','14','15','16'], correct:3, why:'7 parts = 28, so 1 part = 4. Girls = 4 × 4 = 16.' }
+            ]},
+          { name:'Speed & Rates', icon:'🏃',
+            questions:[
+              { d:2, q:'A car travels 120 km in 2 hours. Average speed:', opts:['40 km/h','50 km/h','60 km/h','240 km/h'], correct:2, why:'Speed = distance ÷ time = 120 ÷ 2 = 60 km/h.' },
+              { d:3, q:'At 50 km/h for 3 hours, distance =', opts:['100 km','150 km','200 km','250 km'], correct:1, why:'Distance = speed × time = 50 × 3 = 150 km.' },
+              { d:4, q:'A train covers 180 km in 2 hours 30 mins. Average speed?', opts:['60 km/h','72 km/h','75 km/h','90 km/h'], correct:1, why:'2.5 hours. 180 ÷ 2.5 = 72 km/h.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'The toughest set — combine concepts.',
+            questions:[
+              { d:4, q:'A drink is 1 part syrup : 4 parts water. To make 600 ml, how much syrup?', opts:['100 ml','120 ml','150 ml','200 ml'], correct:1, why:'5 parts = 600 ml; 1 part = 120 ml of syrup.' },
+              { d:4, q:'Run 5 km in 25 min; walk 5 km in 50 min. Average speed for the whole 10 km?', opts:['6 km/h','7.5 km/h','8 km/h','10 km/h'], correct:2, why:'Total 10 km in 75 min = 1.25 hours. 10 ÷ 1.25 = 8 km/h.' },
+              { d:4, q:'A map scale is 1:50,000. 4 cm on the map = ? in real life', opts:['200 m','2 km','5 km','20 km'], correct:1, why:'4 cm × 50,000 = 200,000 cm = 2,000 m = 2 km.' }
+            ]}
+        ]
       }
+    ]
+  },
+  investments: {
+    color:'#FFB300', colorDark:'#E59B00',
+    units: [
+      {
+        title:'Unit 1 · Varsity Junior — Stories (Start Here!)', sub:'Fun animated story episodes from Zerodha — perfect to start',
+        lessons:[
+          { name:'Watch the Series', icon:'📺',
+            playlist:{ id:'PLX2SHiKfualHCnKlJ8eaPeVkZ-cyvmff6', title:'Varsity Junior (English) — Zerodha', desc:'5 animated story episodes from a small town that teach financial lessons through everyday adventures. Watch a few, then come back and quiz yourself!' },
+            intro:'Each story follows a group of friends in a small town. As the story develops, a money lesson unfolds naturally — no boring lectures!',
+            questions:[
+              { d:1, q:'What is a "budget"?', opts:['A type of bank','A plan for how to spend and save your money','A coin','A store'], correct:1, why:'A budget is a plan: you decide ahead of time what to spend money on and what to save.' },
+              { d:2, q:'Saving means:', opts:['Spending all your money','Setting some money aside for later instead of spending it now','Throwing money away','Lending money to friends'], correct:1, why:'Saving = keeping money for later. It builds up over time so you can afford bigger things.' },
+              { d:3, q:'You get €20 pocket money. You spend €15 and save €5. What did you do well?', opts:['Spent too much','Made a plan and saved part of it — exactly what budgeting is','Should have spent it all','Should have given it all away'], correct:1, why:'Spending less than you receive and saving the rest is the first rule of money. Good job in the example!' },
+              { d:3, q:'Why might a haircut cost MORE than it did last year?', opts:['Hair grew faster','Inflation — prices generally rise over time','The barber got nicer','It is a mistake'], correct:1, why:'Inflation means prices slowly rise. The same haircut costs more next year — money "loses value" over time if you don\'t invest it.' }
+            ]},
+          { name:'Money & Choices', icon:'🧠',
+            intro:'Every euro you spend on one thing is a euro you can\'t spend on something else. That is called opportunity cost.',
+            questions:[
+              { d:2, q:'You spend €10 on sweets, so you can\'t buy a book you wanted. The book is the:', opts:['Inflation cost','Opportunity cost (what you give up)','Saving cost','Bank cost'], correct:1, why:'Opportunity cost = the value of the next-best thing you give up when you choose something.' },
+              { d:3, q:'Which best matches a NEED vs a WANT?', opts:['Food = need, latest game = want','Both are wants','Both are needs','Need = something fun, want = something useful'], correct:0, why:'Needs are essential (food, shelter, school). Wants are nice-to-haves. Smart spenders cover needs first.' },
+              { d:4, q:'A friend offers to "sell" you their old phone for €40 in two weeks, but you spend the €40 on snacks today. What\'s the lesson?', opts:['Snacks were the better choice','Short-term spending can cost you a much bigger long-term opportunity','Phones are not worth it','Friends should give phones for free'], correct:1, why:'Money spent now is unavailable later. Big lesson: think ahead before spending on small short-term wants.' }
+            ]},
+          { name:'Boss: Story Wisdom', icon:'🏆', isBoss:true,
+            questions:[
+              { d:3, q:'You save €5 every week. After one year, you have:', opts:['€60','€100','€260','€1000'], correct:2, why:'€5 × 52 weeks = €260. Small regular saving adds up to real money over time!' },
+              { d:4, q:'Your friend says "I don\'t need to plan — money just shows up." Why is this risky thinking?', opts:['It works fine','Without a plan you might run out, and you miss the chance to save and grow money','It is correct advice','Planning is only for adults'], correct:1, why:'Without a plan, money disappears on small things. With a plan, you control where it goes — and can save and invest some of it.' },
+              { d:4, q:'Which is the BEST way to grow €100 over many years?', opts:['Hide it under your mattress','Spend it on sweets','Invest it carefully so it earns more over time','Burn it'], correct:2, why:'Money kept idle loses value to inflation. Carefully invested, it can grow — that\'s the whole point of investing!' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 2 · Why Invest & What is a Stock?', sub:'The basics — from Zerodha Varsity\'s main playlist',
+        lessons:[
+          { name:'Why Invest at All?', icon:'🌱',
+            playlist:{ id:'PLX2SHiKfualH9XGLv9r1sdKucoGky35J7', title:'Zerodha Varsity – Stock Market Basics', desc:'10-video beginner series. The first videos cover WHY you should invest. Watch the first 1-2, then quiz yourself!' },
+            intro:'Money kept in cash slowly loses value to inflation. Investing lets your money grow faster than prices rise.',
+            questions:[
+              { d:1, q:'Inflation means:', opts:['Prices stay the same','Prices generally go DOWN','Prices generally go UP over time','Money disappears'], correct:2, why:'Inflation = the general rise in prices over time. €100 today buys less than €100 will buy you next year.' },
+              { d:2, q:'You keep €1,000 in a piggy bank for 10 years. Most likely it:', opts:['Doubles','Buys less than today because of inflation','Earns interest automatically','Disappears'], correct:1, why:'Cash doing nothing loses purchasing power to inflation. The number is the same; what it buys is less.' },
+              { d:3, q:'The MAIN reason to invest is to:', opts:['Get rich quick','Make your money grow FASTER than inflation, so it keeps its value','Hide money from the government','Have more cash to count'], correct:1, why:'Investing aims to grow money faster than prices rise — beating inflation over the long term.' },
+              { d:4, q:'A safe savings account earns 2% but inflation is 4%. What is happening to your "real" money?', opts:['It is growing','It is shrinking in real terms (you can buy less each year)','Nothing','Doubling'], correct:1, why:'If inflation > interest, your real (buying-power) money shrinks. That\'s why investing matters.' }
+            ]},
+          { name:'What is a Stock?', icon:'📜',
+            intro:'A stock (or share) is a tiny piece of ownership in a company. Own a share = own a small part of that business.',
+            questions:[
+              { d:1, q:'Owning one share of a company means you:', opts:['Work there','Own a small piece of that company','Borrow from them','Run the company'], correct:1, why:'A share is a small ownership stake — you become a part-owner (a "shareholder").' },
+              { d:2, q:'If a company makes profits, shareholders may receive a share of it called a:', opts:['Bonus','Dividend','Refund','Loan'], correct:1, why:'A dividend is a payment of profits to shareholders. Not all companies pay them, but many do.' },
+              { d:3, q:'A stock\'s PRICE goes up when:', opts:['More people want to sell than buy','More people want to buy than sell (demand > supply)','The company sleeps','Random chance only'], correct:1, why:'Like anything, more buyers than sellers pushes the price up. Demand & supply drive prices.' },
+              { d:4, q:'A company\'s stock price falls after bad news. Why?', opts:['Bad news has no effect','Investors lower expectations of future profits, so they\'re willing to pay less','Stocks always fall','The news scares the building'], correct:1, why:'Stock prices reflect what investors expect for the future. Bad news = lower expectations = lower price.' }
+            ]},
+          { name:'How Companies Get Listed', icon:'🏢',
+            intro:'When a company first sells shares to the public, it\'s called an IPO — Initial Public Offering.',
+            questions:[
+              { d:2, q:'IPO stands for:', opts:['Investor Public Offer','Initial Public Offering','International Profit Order','Internet Price Order'], correct:1, why:'Initial Public Offering — when a private company first sells shares to the public on a stock exchange.' },
+              { d:3, q:'Why would a company do an IPO?', opts:['To get money to grow the business','To close down','To pay taxes','To buy lunch'], correct:0, why:'Companies raise money through IPOs to fund expansion, new products, paying off debt, etc.' },
+              { d:4, q:'After the IPO, regular investors can buy and sell those shares on:', opts:['eBay','A stock exchange (like NYSE, NSE, LSE)','A bank only','Direct from the CEO'], correct:1, why:'Once listed, shares trade on a stock exchange where buyers and sellers meet — the "secondary market".' }
+            ]},
+          { name:'Boss: Stock Basics', icon:'🏆', isBoss:true,
+            questions:[
+              { d:3, q:'A "shareholder" is someone who:', opts:['Shares lunch','Owns shares (stock) in a company','Works at a company','Runs the bank'], correct:1, why:'Shareholders are part-owners of a company through the stock they hold.' },
+              { d:4, q:'Two ways a stock can make money for you:', opts:['Dividends + price going up (capital gain)','Magic + luck','Inflation + savings','Borrowing + spending'], correct:0, why:'You can earn from dividends (profit payments) AND from selling the stock for more than you paid (capital gain).' },
+              { d:4, q:'A company\'s VALUE is reflected in its stock price. If the company invents a popular new product, the price will most likely:', opts:['Stay flat','Rise — investors expect higher future profits','Fall','Disappear'], correct:1, why:'Good news → higher expected profits → more buyers → higher price.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 3 · The Market & Index', sub:'How the whole market is measured (Varsity videos 4-6)',
+        lessons:[
+          { name:'What Moves Stocks?', icon:'📊',
+            intro:'Stock prices move every minute during trading hours, reacting to news, earnings, demand and the economy.',
+            questions:[
+              { d:2, q:'Which factor MOST affects a single company\'s stock price?', opts:['The colour of its logo','Its profits and growth expectations','The weather where you live','The CEO\'s favourite food'], correct:1, why:'Profits and growth expectations drive a company\'s stock price most. News influences these expectations.' },
+              { d:3, q:'A drug company announces a successful new medicine. What probably happens to its stock?', opts:['Goes down','Likely goes UP — expected future profits rise','Stays exactly the same','Disappears'], correct:1, why:'Good news raises expected profits, so demand for the stock rises, pushing the price up.' },
+              { d:4, q:'Why do stock prices change every MINUTE during trading hours?', opts:['Random','Continuous buying and selling by many traders, each reacting to information','Prices are pre-set','Computers fail constantly'], correct:1, why:'Each trade adjusts the price slightly. With thousands of traders reacting to new info every second, prices move constantly.' }
+            ]},
+          { name:'Stock Market Index', icon:'📈',
+            intro:'An index (like S&P 500, NIFTY, FTSE 100) tracks a basket of stocks to show how the whole market is doing.',
+            questions:[
+              { d:2, q:'A stock market index like the S&P 500 measures:', opts:['One company\'s price','The combined performance of many top companies','The weather','Your bank balance'], correct:1, why:'An index combines many stocks into one number that shows the overall market\'s direction.' },
+              { d:3, q:'If the index goes UP, it generally means:', opts:['The economy is doing badly','Many of the big companies in it are gaining value','One CEO got promoted','Banks are closed'], correct:1, why:'Index up = on average, the big companies in it are worth more. A useful "health check" of the market.' },
+              { d:4, q:'Why is an index useful even if you only own ONE stock?', opts:['It is not useful','It shows whether your stock is doing better or worse than the average','It tells you the future','It pays you dividends'], correct:1, why:'You can compare your stock\'s performance to the index — beating the index is one way to measure success.' },
+              { d:4, q:'The SENSEX and NIFTY are indices from which country?', opts:['USA','UK','India','Germany'], correct:2, why:'SENSEX (BSE) and NIFTY (NSE) are India\'s main stock market indices.' }
+            ]},
+          { name:'Bulls vs Bears', icon:'🐂',
+            intro:'When prices are generally rising, it\'s a "bull market". When they\'re falling, it\'s a "bear market".',
+            questions:[
+              { d:2, q:'A BULL market is when prices:', opts:['Are falling','Are generally rising','Stop moving','Disappear'], correct:1, why:'Bull market = rising prices, optimism. Think of a bull tossing its horns UP.' },
+              { d:3, q:'A BEAR market is when prices are:', opts:['Rising fast','Falling significantly over time','Frozen','Random'], correct:1, why:'Bear market = falling prices, pessimism. Think of a bear swiping its paw DOWN.' },
+              { d:4, q:'A long-term investor sees a bear market. What is the WISE response (not get-rich-quick)?', opts:['Sell everything in panic','Stay calm; markets recover historically — possibly even buy more at lower prices','Stop investing forever','Burn the money'], correct:1, why:'Historically markets recover. Selling in panic locks in losses. Patient investors often benefit from bear markets.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 4 · Smart Investing Habits', sub:'How real investors think (videos 7-10 + life lessons)',
+        lessons:[
+          { name:'Trader vs Investor', icon:'⚖️',
+            intro:'Traders buy and sell quickly (days, weeks). Investors hold for years. Both can succeed, but the strategies are very different!',
+            questions:[
+              { d:2, q:'A TRADER typically:', opts:['Holds stocks for decades','Buys and sells over short time periods (days/weeks)','Never sells','Only buys'], correct:1, why:'Traders aim for quick price moves. It is risky and time-consuming — not the usual path for beginners.' },
+              { d:3, q:'A long-term INVESTOR typically:', opts:['Sells every day','Holds stocks for years, riding out short-term ups and downs','Cannot make money','Watches prices every minute'], correct:1, why:'Investors hold for years, letting compounding and company growth do the work. Much less stressful, often more successful for beginners.' },
+              { d:4, q:'For most teenagers learning about money, which approach is SAFER and better suited?', opts:['Day trading every morning before school','Long-term investing in good companies or low-cost index funds','Cryptocurrency gambling','Penny stocks'], correct:1, why:'Long-term investing in steady, diversified assets is the boring-but-winning approach for new investors. Forget what TikTok shows you.' }
+            ]},
+          { name:'Diversification', icon:'🥗',
+            intro:'"Don\'t put all your eggs in one basket." Spread money across many different investments to reduce risk.',
+            questions:[
+              { d:2, q:'Diversification means:', opts:['Putting all money in one stock','Spreading money across many different investments','Hiding money','Selling everything'], correct:1, why:'Diversifying lowers the risk that one bad investment ruins everything.' },
+              { d:3, q:'Why is owning 20 different stocks safer than owning 1 stock with the same amount of money?', opts:['It is not safer','If one company fails, the others can balance the loss','You earn 20× more','Bigger numbers always win'], correct:1, why:'Spreading risk = if one investment loses, others may gain. Far less chance of losing everything.' },
+              { d:4, q:'An INDEX FUND lets you own a tiny piece of hundreds of companies at once. This is mainly useful because it:', opts:['Costs a lot','Provides instant diversification cheaply','Guarantees profit','Avoids the stock market'], correct:1, why:'Index funds spread your money across many companies in one purchase — easy, cheap diversification.' }
+            ]},
+          { name:'Compounding Magic', icon:'✨',
+            intro:'Compounding = earning returns on your returns. Over decades it\'s HUGE — Einstein supposedly called it the 8th wonder of the world.',
+            questions:[
+              { d:2, q:'Compounding means:', opts:['Spending savings','Earning returns on previous returns, snowballing over time','Losing money slowly','Paying taxes'], correct:1, why:'Compounding: year 1 you earn interest; year 2 you earn interest ON the interest too. It snowballs.' },
+              { d:3, q:'€100 invested at 10% per year for 1 year = €110. After year 2, it is roughly:', opts:['€120','€121','€110','€100'], correct:1, why:'Year 2: 10% of €110 = €11. So €110 + €11 = €121. Each year you earn slightly more than the last.' },
+              { d:4, q:'A 13-year-old who invests €1,000 once and earns 8%/year would have roughly how much at age 60 (47 years)? (Approximate!)', opts:['€2,000','€10,000','€40,000','€100,000'], correct:2, why:'~€40,000! That is the magic of compounding over time. The earlier you start, the bigger the snowball.' },
+              { d:4, q:'The biggest "ingredient" for compounding to work is:', opts:['Lots of money','TIME — the longer you stay invested, the bigger the effect','Being lucky','Watching prices'], correct:1, why:'Time matters more than amount. Starting at 13 beats starting at 30 even with much less money — that\'s why you\'re learning now!' }
+            ]},
+          { name:'Boss: Investor Mindset', icon:'🏆', isBoss:true,
+            questions:[
+              { d:3, q:'A regulator like SEBI (India) or the SEC (US) exists to:', opts:['Help traders win','Protect investors and keep markets fair and honest','Set stock prices','Sell stocks'], correct:1, why:'Regulators make rules and enforce them so the market is fair — they protect ordinary investors from fraud.' },
+              { d:4, q:'A friend says "this stock will DEFINITELY double in a month." Wise response?', opts:['Invest everything you have','Be very skeptical — no one can promise that, and "hot tips" often lose money','Borrow more to invest','Yell at them'], correct:1, why:'Anyone promising guaranteed quick gains is either wrong or scamming you. Real investing is slow and steady.' },
+              { d:4, q:'The BEST money habit for a 13-year-old is:', opts:['Try to get rich fast on crypto','Save regularly, learn slowly, and invest small amounts over many years','Spend everything now','Wait until you\'re 40'], correct:1, why:'Save → learn → invest small early. Time is your superpower. You don\'t need to be smart, just patient.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'Trickier scenarios — apply what you know.',
+            questions:[
+              { d:4, q:'Stock A doubled last year. Stock B grew 10%. Which is more likely to keep doubling next year?', opts:['Stock A — winners keep winning','Neither — past performance does not guarantee future results','Stock B','Both equally'], correct:1, why:'Past performance is NOT a reliable guide to the future. A massive jump may already have priced in the good news.' },
+              { d:4, q:'You see a "meme stock" exploding on social media. Sensible reaction?', opts:['Buy immediately — fear of missing out','Be cautious — speculative bubbles often crash painfully','Sell your house','Tell everyone to buy'], correct:1, why:'Hype-driven bubbles often reverse fast. The smart investor avoids chasing fads.' },
+              { d:4, q:'Two friends both invest €100/month for 30 years at 8%. One starts at 18, the other at 28. The 18-year-old ends with roughly:', opts:['Same amount','Twice as much','Much more — extra 10 years of compounding makes a big difference','Less'], correct:2, why:'Starting 10 years earlier can DOUBLE your final amount — that\'s how powerful early compounding is.' },
+              { d:4, q:'The single most important skill for a young investor is:', opts:['Picking winning stocks','Patience — and not panicking when prices fall temporarily','Watching the news daily','Trading every day'], correct:1, why:'Most investors who lose money do so by panicking and selling at lows. Patience beats cleverness.' }
+            ]}
+        ]
+      }
+    ]
+  }
+};
+</script>
+<script>
+/* ============================================================
+   BLOBB knowledge — rule-based Q&A
+============================================================ */
+const BLOBB_KB = [
+  // Biology
+  { keys:['producer','autotroph'], a:'A producer (or autotroph) is an organism that makes its own food, usually by photosynthesis — like a plant or alga. They start every food chain.' },
+  { keys:['consumer','heterotroph'], a:'A consumer (heterotroph) cannot make its own food. It eats other organisms — for example animals, fungi and most bacteria.' },
+  { keys:['decomposer','fungi','bacteria break'], a:'Decomposers (bacteria and fungi) break down dead matter and recycle nutrients back into the soil. Without them ecosystems would clog up with waste.' },
+  { keys:['food chain','food web'], a:'A food chain is one path of energy (eg grass → grasshopper → frog). A food web links many chains, showing all feeding connections in an ecosystem.' },
+  { keys:['10%','ten percent','energy pyramid'], a:'Only about 10% of energy passes to the next trophic level. The rest is lost as heat through respiration and movement.' },
+  { keys:['photosynthesis','chlorophyll'], a:'Photosynthesis: plants use light energy to turn CO₂ + water into glucose + oxygen. It happens in chloroplasts, which contain the green pigment chlorophyll.' },
+  { keys:['respiration','cellular respiration'], a:'Respiration: living things break glucose down using oxygen to release energy, with CO₂ and water as products. It is the reverse of photosynthesis.' },
+  { keys:['mutualism'], a:'Mutualism is a relationship where BOTH species benefit — like bees getting nectar while pollinating flowers.' },
+  { keys:['parasitism','parasite'], a:'Parasitism: one organism benefits while the other (the host) is harmed — like a tick feeding on a dog.' },
+  { keys:['commensalism'], a:'Commensalism: one organism benefits and the other is unaffected — like a bird nesting in a tree.' },
+  { keys:['biotic'], a:'Biotic factors are the LIVING parts of an ecosystem — bacteria, fungi, plants, animals.' },
+  { keys:['abiotic'], a:'Abiotic factors are the NON-LIVING parts — sunlight, water, soil pH, temperature, air.' },
+  { keys:['ecosystem'], a:'An ecosystem is all the living (biotic) AND non-living (abiotic) parts of an area, plus the way they interact.' },
+  { keys:['biodiversity'], a:'Biodiversity is the variety of different organisms in an ecosystem. More biodiversity usually means a more stable, resilient ecosystem.' },
+  { keys:['owl pellet'], a:'An owl pellet is the indigestible bones and fur an owl coughs up after a meal. Dissecting one reveals what the owl ate.' },
+
+  // Chemistry
+  { keys:['ph scale','what is ph'], a:'The pH scale runs from 0 (very acidic) to 14 (very alkaline). pH 7 is neutral, like pure water. Each step represents a 10× change in acidity.' },
+  { keys:['acid '], a:'Acids release H⁺ (hydrogen ions) in solution. They taste sour, can react with metals and carbonates, and have a pH below 7.' },
+  { keys:['base ','alkali'], a:'Bases accept (take up) H⁺ ions. A base that dissolves in water is called an alkali. Alkalis feel soapy and have a pH above 7.' },
+  { keys:['neutralisation','neutralization'], a:'Neutralisation: H⁺ from an acid + OH⁻ from an alkali → water (H₂O). A salt is also formed. The result is roughly neutral pH 7.' },
+  { keys:['indicator','litmus','universal indicator'], a:'An indicator changes colour depending on pH. Litmus shows acid (red) vs alkali (blue). Universal indicator gives a colour spectrum showing the approximate pH.' },
+  { keys:['hydrogen ion','h+'], a:'A hydrogen ion (H⁺) is a hydrogen atom that has lost its electron, leaving just a proton. More H⁺ in solution = more acidic = lower pH.' },
+  { keys:['ocean acidification'], a:'Ocean acidification: as the ocean absorbs extra CO₂ from human activities, it forms carbonic acid which releases H⁺, lowering the pH. This harms shellfish and corals.' },
+  { keys:['carbonic acid'], a:'Carbonic acid (H₂CO₃) forms when CO₂ dissolves in water. It releases H⁺, lowering pH — the chemistry behind ocean acidification.' },
+  { keys:['limewater'], a:'Limewater is the test for carbon dioxide — it turns milky/cloudy when CO₂ is bubbled through it.' },
+  { keys:['squeaky pop','test for hydrogen'], a:'Hydrogen gas burns with a squeaky pop when a lit splint is held near it. That\'s the standard test.' },
+  { keys:['test for oxygen'], a:'Oxygen relights a glowing splint, because oxygen supports burning.' },
+
+  // Earth & climate
+  { keys:['atmosphere','layers of atmosphere'], a:'Earth\'s atmosphere is about 78% nitrogen and 21% oxygen, with traces of argon, CO₂, water vapour and others. It has layers: troposphere (weather), stratosphere (ozone), mesosphere, thermosphere, exosphere.' },
+  { keys:['ozone'], a:'The ozone layer sits in the stratosphere and absorbs most of the Sun\'s harmful ultraviolet (UV) radiation, protecting living things.' },
+  { keys:['greenhouse effect','greenhouse gas'], a:'Greenhouse gases (mainly CO₂, methane and water vapour) let sunlight through but trap outgoing heat. A natural greenhouse effect keeps Earth at ~15°C — without it we\'d be at -18°C.' },
+  { keys:['global warming','climate change'], a:'Burning fossil fuels and deforestation are adding extra CO₂ to the atmosphere, strengthening the greenhouse effect and warming the planet. Effects include extreme weather, rising seas, and habitat loss.' },
+  { keys:['carbon cycle','carbon dioxide cycle'], a:'Carbon moves between the air, living things, oceans and rocks. Photosynthesis and dissolving REMOVE CO₂; respiration and combustion ADD CO₂. Humans are unbalancing it.' },
+  { keys:['carbon sink'], a:'A carbon sink stores more carbon than it releases — like forests, oceans and soil. A carbon SOURCE is the opposite (like burning fossil fuels).' },
+  { keys:['fossil fuel'], a:'Fossil fuels (coal, oil, natural gas) formed over millions of years from buried remains of ancient living things. Burning them releases that stored carbon as CO₂.' },
+  { keys:['albedo'], a:'Albedo = how much light a surface reflects. High albedo (white snow, ice) reflects sunlight; low albedo (dark ocean, soil) absorbs it as heat.' },
+  { keys:['thermal expansion'], a:'When water warms, it expands and takes up more space. Thermal expansion is one of the two main causes of sea-level rise (the other is melting land ice).' },
+  { keys:['sea level','melting ice'], a:'Sea levels are rising because of two things: (1) melting LAND ice (Greenland, Antarctica) adds new water, and (2) warmer ocean water expands. Melting sea ice barely changes the level.' },
+
+  // Math
+  { keys:['percentage','percent'], a:'A percentage is a fraction out of 100. To find x% of a number: multiply by x and divide by 100. Example: 20% of 50 = 50 × 20 ÷ 100 = 10.' },
+  { keys:['fraction'], a:'A fraction shows a part of a whole. The top (numerator) is how many parts you have; the bottom (denominator) is how many equal parts the whole was split into.' },
+  { keys:['ratio'], a:'A ratio compares two quantities, written like 2:3. Simplify ratios like fractions. To share a total in a ratio, add the parts, divide the total by the total parts, then multiply.' },
+  { keys:['algebra','equation','solve for x'], a:'In algebra, letters stand for unknown numbers. To solve an equation, do the same thing to BOTH sides until x is alone. Example: 2x + 5 = 11 → subtract 5 → 2x = 6 → divide by 2 → x = 3.' },
+  { keys:['triangle','angles'], a:'Angles inside any triangle add up to 180°. So if you know two angles, the third = 180 minus the other two.' },
+  { keys:['area of'], a:'Common areas: rectangle = length × width; triangle = (base × height) ÷ 2; square = side²; circle = π × r².' },
+  { keys:['perimeter'], a:'Perimeter is the distance around a shape\'s edge. Just add up all the side lengths. Rectangle perimeter = 2(length + width).' },
+  { keys:['speed','distance','time'], a:'Speed = distance ÷ time. Distance = speed × time. Time = distance ÷ speed. Remember to keep units consistent (eg km/h with km and hours).' },
+  { keys:['pythagoras','pythagorean'], a:'Pythagoras\' theorem: in a right-angled triangle, a² + b² = c², where c is the hypotenuse (longest side, opposite the right angle).' },
+  { keys:['mean','average'], a:'Mean (average) = sum of all values ÷ how many values there are. The median is the middle value when sorted; the mode is the most common.' },
+  { keys:['prime number'], a:'A prime number has exactly two factors: 1 and itself. The first primes are 2, 3, 5, 7, 11, 13, 17, 19... (1 is NOT prime.)' },
+  { keys:['negative number'], a:'Adding a negative is like subtracting; subtracting a negative is like adding. Multiplying two negatives gives a positive.' },
+
+  // Investing & finance
+  { keys:['stock','share '], a:'A stock (or share) is a small piece of ownership in a company. If the company does well, your share can grow in value, and you may receive a dividend (a slice of the profits).' },
+  { keys:['dividend'], a:'A dividend is part of a company\'s profits paid out to shareholders. Not all companies pay dividends — some reinvest profits to grow the business instead.' },
+  { keys:['stock market','share market','stock exchange'], a:'The stock market is where shares of public companies are bought and sold. Exchanges like the NYSE, NSE or LSE are the places where this happens — by computer, very fast.' },
+  { keys:['ipo','initial public offering'], a:'An IPO (Initial Public Offering) is when a private company first offers its shares to the public. Companies do this to raise money to grow.' },
+  { keys:['inflation'], a:'Inflation is the general rise in prices over time. €100 today buys less than €100 will buy next year. Investing helps your money grow faster than inflation eats it.' },
+  { keys:['compounding','compound interest'], a:'Compounding means earning returns on your previous returns. Year 1 you earn interest; year 2 you earn interest on the interest too. Over many years it snowballs — that\'s why starting young is so powerful!' },
+  { keys:['diversif','diversification'], a:'Diversification = spreading your money across many different investments. If one fails, the others can balance the loss. "Don\'t put all your eggs in one basket."' },
+  { keys:['index fund','index funds'], a:'An index fund is a low-cost investment that owns tiny pieces of many companies at once — instant diversification. Great for beginners and long-term investors.' },
+  { keys:['bull market','bullish'], a:'A bull market is when stock prices are generally rising and investors are optimistic. (Think of a bull tossing its horns UP.)' },
+  { keys:['bear market','bearish'], a:'A bear market is when prices are falling significantly and investors are pessimistic. (Think of a bear swiping its paw DOWN.) Markets historically recover from bear phases.' },
+  { keys:['sensex','nifty'], a:'SENSEX (BSE) and NIFTY (NSE) are India\'s two main stock market indices — they track baskets of top Indian companies to show how the market is doing.' },
+  { keys:['index','sp 500','s&p','dow','ftse'], a:'A stock index combines many stocks into one number to show how the overall market is doing. Famous indices: S&P 500 (US), FTSE 100 (UK), NIFTY (India), DAX (Germany).' },
+  { keys:['investor','trader'], a:'A long-term INVESTOR holds stocks for years, letting them grow. A short-term TRADER buys and sells over days or weeks aiming for quick gains. Long-term investing is much safer for beginners.' },
+  { keys:['budget','budgeting'], a:'A budget is a plan for your money — what you\'ll spend, what you\'ll save. Even pocket money is easier to manage with a simple budget.' },
+  { keys:['opportunity cost'], a:'Opportunity cost = the value of what you give up when you choose something. Buy €10 of sweets → you also "spent" the book you could have bought instead.' },
+  { keys:['risk','risky'], a:'Risk in investing means the chance of losing money. Higher potential returns usually come with higher risk. Diversification and patience help manage it.' },
+  { keys:['saving','save money'], a:'Saving means setting money aside for later. Saving regularly — even small amounts — adds up over time. Once you have some saved, you can start investing it for growth.' },
+  { keys:['sebi','sec '], a:'SEBI (in India) and the SEC (in the US) are stock-market regulators. They make rules and enforce them so the markets are fair and ordinary investors are protected from fraud.' },
+  { keys:['varsity','zerodha'], a:'Zerodha Varsity is a free educational resource for learning the stock market, made by India\'s largest broker. Varsity Junior is their kid-friendly animated series — a great place to start!' }
+];
+
+function blobbAnswer(text) {
+  text = text.toLowerCase();
+  // Refuse to answer lesson questions directly
+  if (/\b(answer|correct option|which option)\b/.test(text) && /\b(question|lesson|quiz)\b/.test(text)) {
+    return "I'm not allowed to tell you the answers to lesson questions — that's how you learn! But I can explain a topic if you want. What concept is bugging you?";
+  }
+  // Look for keywords
+  for (const item of BLOBB_KB) {
+    for (const k of item.keys) {
+      if (text.includes(k)) return item.a;
     }
-    explanation.textContent = q.explanation;
   }
+  // Specific common questions
+  if (/\b(hi|hello|hey)\b/.test(text)) return "Hi! What science or math topic can I help with?";
+  if (/\bthank/.test(text)) return "You're welcome! Keep at it. 🐘";
+  if (/\bwho are you|what are you\b/.test(text)) return "I'm Blobb, your study buddy. I can explain science and math concepts — but I won't give you lesson answers!";
+  return "I'm not sure about that one — I don't want to guess and tell you something wrong. Try Khan Academy or ask your teacher. Or rephrase the question and I'll try again!";
+}
 
-  function continueAfterFeedback() {
-    const ch = CHAPTERS[session.slug];
-    session.questionIdx++;
-    if (session.questionIdx < ch.questions.length) {
-      renderQuestion();
-    } else {
-      completeSession();
-    }
+/* ============================================================
+   STATE
+============================================================ */
+const STORAGE_KEY = 'learnquest_v1';
+let state = {
+  currentSubject:'biology',
+  diamonds:50, streak:0, hearts:5, lastVisit:null,
+  progress:{}, userVideos:[],
+  theme:'auto',
+  music:true, sfx:true,
+  boost:null, // { mult:2, expires:timestamp }
+  lessonsCompleted:0,
+  questionsAnswered:0
+};
+
+function loadState(){ try{ const s=localStorage.getItem(STORAGE_KEY); if(s) state={...state,...JSON.parse(s)}; }catch(e){} }
+function saveState(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+
+function updateStreak(){
+  const today=new Date().toDateString();
+  if(state.lastVisit!==today){
+    const y=new Date(); y.setDate(y.getDate()-1);
+    state.streak = (state.lastVisit===y.toDateString()) ? state.streak+1 : 1;
+    state.lastVisit=today; saveState();
   }
+}
 
-  function completeSession() {
-    const cs = chapterState(session.slug);
+function escapeHtml(s){ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function getYoutubeId(url){ if(!url) return null; const m=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/); if(m) return m[1]; if(/^[A-Za-z0-9_-]{11}$/.test(url.trim())) return url.trim(); return null; }
 
-    // Medal calc
-    const heartsAtEnd = heartsFor(session.slug);
-    let m = cs.medal;
-    if (m === "none") m = "bronze";
-    if (heartsAtEnd >= 2 && (m === "bronze" || m === "silver")) m = "silver";
-    if (heartsAtEnd === 3 && cs.wrongQuestions.length === 0) m = "gold";
-    // Medals never regress
-    const rank = { none:0, bronze:1, silver:2, gold:3 };
-    if (rank[m] > rank[cs.medal]) cs.medal = m;
-
-    // Daily XP + goal bonus
-    if (state.daily.date !== todayStr()) {
-      state.daily = { xp: 0, date: todayStr(), goalHitToday: false };
-    }
-    const before = state.daily.xp;
-    state.daily.xp += session.sessionXp;
-    if (!state.daily.goalHitToday && before < DAILY_GOAL && state.daily.xp >= DAILY_GOAL) {
-      state.daily.xp += 5;
-      session.sessionXp += 5;
-      state.daily.goalHitToday = true;
-    }
-
-    // Streak
-    const today = todayStr();
-    if (state.streak.lastDay === today) {
-      // already counted today
-    } else if (state.streak.lastDay === yesterdayStr()) {
-      state.streak.count += 1;
-      state.streak.lastDay = today;
-    } else {
-      state.streak.count = 1;
-      state.streak.lastDay = today;
-    }
-
-    saveState();
-    renderSummary();
+/* ============================================================
+   THEME
+============================================================ */
+function applyTheme() {
+  const body = document.body;
+  body.className = '';
+  let theme = state.theme;
+  if (theme === 'auto') {
+    const h = new Date().getHours();
+    theme = (h >= 7 && h < 19) ? 'light' : 'dark';
   }
+  body.classList.add('theme-' + theme);
+}
 
-  function renderSummary() {
-    showScreen("screen-summary");
-    document.getElementById("summary-xp").textContent = session.sessionXp;
-    const hearts = heartsFor(session.slug);
-    let heartHtml = "";
-    for (let i = 0; i < 3; i++) heartHtml += i < hearts ? "❤️" : `<span class="heart-lost">❤️</span>`;
-    document.getElementById("summary-hearts").innerHTML = heartHtml;
-    const medal = chapterState(session.slug).medal;
-    const medalLabel = medal === "gold" ? "🥇 Gold" : medal === "silver" ? "🥈 Silver" : medal === "bronze" ? "🥉 Bronze" : "—";
-    document.getElementById("summary-medal").textContent = medalLabel;
-    const note = document.getElementById("summary-note");
-    if (medal !== "gold") {
-      note.textContent = "Tip: come back tomorrow to redeem missed questions and level up your medal.";
-    } else {
-      note.textContent = "🌟 Gold mastery! You've answered every question right at least once.";
-    }
-    renderHeaderStats();
+/* ============================================================
+   AUDIO — Web Audio synthesized sounds + soft melody
+============================================================ */
+let audioCtx = null;
+function getAudio() {
+  if (!audioCtx) try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
+  return audioCtx;
+}
+function tone(freq, duration=0.15, type='sine', vol=0.2) {
+  if (!state.sfx) return;
+  const ctx = getAudio(); if (!ctx) return;
+  const osc = ctx.createOscillator(); const gain = ctx.createGain();
+  osc.type = type; osc.frequency.value = freq;
+  gain.gain.setValueAtTime(vol, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(); osc.stop(ctx.currentTime + duration);
+}
+function playCorrect() { tone(880, 0.12, 'sine', 0.18); setTimeout(()=>tone(1320, 0.18, 'sine', 0.18), 80); }
+function playWrong() { tone(220, 0.18, 'sawtooth', 0.18); setTimeout(()=>tone(180, 0.25, 'sawtooth', 0.18), 100); }
+function playStart() {
+  tone(523, 0.1); setTimeout(()=>tone(659, 0.1), 110); setTimeout(()=>tone(784, 0.18), 220);
+}
+function playComplete() {
+  [523, 659, 784, 1047].forEach((f,i)=>setTimeout(()=>tone(f, 0.18, 'sine', 0.22), i*110));
+}
+function playPurchase() { tone(1047, 0.1); setTimeout(()=>tone(1319, 0.15), 90); }
+
+// Soft background melody (only on subject path screen)
+let melodyTimer = null;
+const MELODY = [523, 0, 659, 0, 784, 0, 659, 0, 587, 0, 523, 0]; // C E G E D C
+let melodyStep = 0;
+function startMelody() {
+  if (!state.music || melodyTimer) return;
+  melodyStep = 0;
+  melodyTimer = setInterval(() => {
+    const f = MELODY[melodyStep % MELODY.length];
+    if (f > 0) tone(f, 0.4, 'sine', 0.04);
+    melodyStep++;
+  }, 700);
+}
+function stopMelody() { if (melodyTimer) { clearInterval(melodyTimer); melodyTimer = null; } }
+
+/* ============================================================
+   BOBBY messages
+============================================================ */
+const BOBBY_LINES = {
+  welcome: ["Hi! I'm Bobby! Ready to learn?", "Welcome back! Let's get smart today.", "Hi friend! Pick a lesson, I'm cheering for you!"],
+  encourage: ["You can do this!", "Smart cookie!", "Keep going!", "Look at you go!"],
+  streak: ["A 5-question streak! 🔥", "You're on fire!", "Unstoppable!"],
+  comeback: ["Hey, missed you!", "Welcome back, friend!", "Let's pick up where you left off."],
+  shopHint: ["Out of hearts? The shop can help!", "Diamonds can buy boosts in the shop!"],
+};
+function showBobbyBubble(msg, ms=4000) {
+  const b = document.getElementById('bobby-bubble');
+  b.textContent = msg;
+  b.style.display = 'block';
+  clearTimeout(showBobbyBubble._t);
+  showBobbyBubble._t = setTimeout(() => { b.style.display = 'none'; }, ms);
+}
+function bobbySay(category) {
+  const lines = BOBBY_LINES[category] || BOBBY_LINES.encourage;
+  showBobbyBubble(lines[Math.floor(Math.random() * lines.length)]);
+}
+document.getElementById('bobby-wrap').onclick = () => bobbySay('encourage');
+
+/* ============================================================
+   MOTIVATION POPUPS
+============================================================ */
+function showMotivation(main, sub='') {
+  const pop = document.getElementById('motivation-popup');
+  document.getElementById('mp-main').textContent = main;
+  document.getElementById('mp-sub').textContent = sub;
+  pop.classList.remove('show');
+  void pop.offsetWidth;
+  pop.classList.add('show');
+}
+
+/* ============================================================
+   HEADER STATS RENDERING
+============================================================ */
+function updateHeader() {
+  document.getElementById('stat-streak').textContent = state.streak;
+  document.getElementById('stat-diamonds').textContent = state.diamonds;
+  document.getElementById('stat-hearts').textContent = state.hearts;
+  document.getElementById('streak-num').textContent = state.streak;
+  // Boost indicator
+  const bi = document.getElementById('boost-indicator');
+  if (state.boost && Date.now() < state.boost.expires) {
+    bi.classList.add('active');
+    document.getElementById('boost-text').textContent = state.boost.mult + 'x';
+    const left = Math.ceil((state.boost.expires - Date.now()) / 1000);
+    const m = Math.floor(left/60), s = left % 60;
+    document.getElementById('boost-time').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+  } else {
+    if (state.boost) { state.boost = null; saveState(); }
+    bi.classList.remove('active');
   }
+}
+setInterval(updateHeader, 1000);
 
-  function goHome() {
-    session = null;
-    renderHome();
-  }
+/* ============================================================
+   RENDER PATH
+============================================================ */
+function render() {
+  updateHeader();
+  document.querySelectorAll('.subject-tab').forEach(t => t.classList.toggle('active', t.dataset.subject === state.currentSubject));
+  const subj = SUBJECTS[state.currentSubject];
+  const container = document.getElementById('units-container');
+  container.innerHTML = '';
 
-  function confirmExit() {
-    if (confirm("Leave this lesson? You'll lose this session's progress (questions you answered will still count).")) {
-      goHome();
-    }
-  }
+  subj.units.forEach((unit, uIdx) => {
+    const block = document.createElement('div');
+    block.className = 'unit-block';
+    const head = document.createElement('div');
+    head.className = 'unit-header';
+    head.style.background = subj.color;
+    head.style.boxShadow = '0 4px 0 ' + subj.colorDark;
 
-  // =====================================================================
-  // UI helpers
-  // =====================================================================
-  function showScreen(id) {
-    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-    const el = document.getElementById(id);
-    el.classList.remove("slide-in"); void el.offsetWidth; el.classList.add("slide-in");
-    el.classList.add("active");
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
+    // Check if unit has any completed lessons → enable revision
+    const hasCompleted = unit.lessons.some((_, lIdx) => state.progress[state.currentSubject+'-'+uIdx+'-'+lIdx] === 'complete');
+    head.innerHTML = `
+      <div><h2>${unit.title}</h2><p>${unit.sub}</p></div>
+      <button class="revision-btn" ${hasCompleted ? '' : 'disabled'} data-revise="${uIdx}">🎯 Daily Revision</button>
+    `;
+    block.appendChild(head);
 
-  function renderHeaderStats() {
-    document.getElementById("streak-count").textContent = state.streak.count;
-    document.getElementById("xp-today").textContent = Math.min(state.daily.xp, 999);
-  }
-
-  function renderHearts(elId) {
-    const hearts = heartsFor(session.slug);
-    let html = "";
-    for (let i = 0; i < 3; i++) html += i < hearts ? "❤️" : `<span class="heart-lost">❤️</span>`;
-    document.getElementById(elId).innerHTML = html;
-  }
-
-  function renderLibrary() {
-    const libEl = document.getElementById("library");
-    libEl.innerHTML = "";
-    Object.entries(CHAPTERS).forEach(([slug, ch]) => {
-      const hearts = heartsFor(slug);
-      const medal = chapterState(slug).medal;
-      const medalEmoji = medal === "gold" ? "🥇" : medal === "silver" ? "🥈" : medal === "bronze" ? "🥉" : "▫️";
-      let heartHtml = "";
-      for (let i = 0; i < 3; i++) heartHtml += i < hearts ? "❤️" : `<span class="heart-lost">❤️</span>`;
-
-      const card = document.createElement("button");
-      card.onclick = () => startLesson(slug);
-      card.className = "w-full text-left bg-white rounded-2xl p-4 shadow-sm hover:shadow-md transition border border-slate-100";
-      card.innerHTML = `
-        <div class="flex items-center gap-3">
-          <div class="text-3xl">${ch.emoji}</div>
-          <div class="flex-1">
-            <h4 class="font-bold">${ch.title}</h4>
-            <p class="text-xs text-slate-500 mt-0.5">${ch.description}</p>
-          </div>
-          <div class="text-right">
-            <div class="text-xl">${medalEmoji}</div>
-            <div class="text-sm mt-1">${heartHtml}</div>
-          </div>
-        </div>
-      `;
-      libEl.appendChild(card);
+    const path = document.createElement('div'); path.className = 'path';
+    unit.lessons.forEach((lesson, lIdx) => {
+      const key = state.currentSubject + '-' + uIdx + '-' + lIdx;
+      const status = state.progress[key];
+      const prevKey = state.currentSubject + '-' + uIdx + '-' + (lIdx - 1);
+      const isLocked = lIdx > 0 && state.progress[prevKey] !== 'complete';
+      const isCurrent = !status && !isLocked;
+      const node = document.createElement('div');
+      node.className = 'node' + (status === 'complete' ? ' complete' : '') + (isLocked ? ' locked' : '') + (isCurrent ? ' current' : '');
+      const displayName = lesson.name.replace(/^Boss: /, '🏆 ');
+      node.innerHTML = (isCurrent ? '<div class="node-label">Start</div>' : '') +
+                       '<div class="node-circle">' + (status === 'complete' ? '⭐' : (isLocked ? '🔒' : lesson.icon)) + '</div>' +
+                       '<div class="node-name">' + displayName + '</div>';
+      if (!isLocked) node.onclick = () => openLesson(state.currentSubject, uIdx, lIdx);
+      if (lesson.isBoss && !isLocked && status !== 'complete') {
+        const c = node.querySelector('.node-circle'); c.style.background = '#FFC800'; c.style.boxShadow = '0 6px 0 #E5A100';
+      }
+      if (lesson.isBonus && !isLocked && status !== 'complete') {
+        const c = node.querySelector('.node-circle'); c.style.background = '#CE82FF'; c.style.boxShadow = '0 6px 0 #9D4EDD';
+      }
+      path.appendChild(node);
     });
-  }
+    block.appendChild(path);
+    container.appendChild(block);
+  });
 
-  function renderHome() {
-    showScreen("screen-home");
-    renderHeaderStats();
-    renderLibrary();
-  }
+  // Revision button handlers
+  document.querySelectorAll('.revision-btn').forEach(b => {
+    if (!b.disabled) b.onclick = () => openRevision(parseInt(b.dataset.revise));
+  });
 
-  // Boot
-  renderHome();
-  </script>
+  renderUserVideos();
+}
+
+function renderUserVideos() {
+  const wrap = document.getElementById('your-videos');
+  if (state.userVideos.length === 0) {
+    wrap.innerHTML = '<div style="font-size:11px;color:var(--ink-soft);font-weight:600;text-align:center;padding:5px">None yet</div>';
+    return;
+  }
+  const icons = { biology:'🌱', chemistry:'⚗️', earth:'🌍', math:'🧮', investments:'📈' };
+  wrap.innerHTML = state.userVideos.map((v,i) =>
+    `<div class="your-video-item"><span>${icons[v.subject]||'📺'} ${escapeHtml(v.title)}</span><button onclick="removeVideo(${i})">✕</button></div>`
+  ).join('');
+}
+window.removeVideo = function(i){ state.userVideos.splice(i,1); saveState(); renderUserVideos(); };
+
+/* ============================================================
+   LESSON FLOW
+============================================================ */
+let currentLesson = null, currentQuestionIdx = 0, lessonCorrect = 0, lessonStreak = 0, lessonStart = 0;
+
+function openLesson(subject, uIdx, lIdx) {
+  if (state.hearts <= 0) { openShop(); return; }
+  currentLesson = Object.assign({ subject, uIdx, lIdx }, SUBJECTS[subject].units[uIdx].lessons[lIdx]);
+  currentQuestionIdx = 0; lessonCorrect = 0; lessonStreak = 0; lessonStart = Date.now();
+  stopMelody();
+  playStart();
+  document.getElementById('modal').classList.add('show');
+  document.querySelector('.modal').scrollTop = 0;
+  if (currentLesson.video || currentLesson.playlist || currentLesson.intro) showIntro(); else showQuestion();
+}
+
+function showIntro() {
+  const c = document.getElementById('modal-content');
+  const L = currentLesson;
+  let html = '<div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>';
+  if (L.video) {
+    html += '<div class="video-intro">🎬 ' + escapeHtml(L.video.desc || 'Watch this, then answer!') + '</div>'
+         +  '<div class="video-block"><iframe src="https://www.youtube.com/embed/'+L.video.id+'" allowfullscreen></iframe></div>';
+  }
+  if (L.playlist) {
+    html += '<div class="video-intro">🎬 <strong>' + escapeHtml(L.playlist.title) + '</strong><br>' + escapeHtml(L.playlist.desc || 'Watch the playlist, then test yourself!') + '</div>'
+         +  '<div class="video-block"><iframe src="https://www.youtube.com/embed/videoseries?list='+L.playlist.id+'" allowfullscreen></iframe></div>';
+  }
+  const subjectVideoMatch = state.userVideos.filter(v => v.subject === L.subject);
+  if (subjectVideoMatch.length > 0) {
+    const v = subjectVideoMatch[Math.floor(Math.random()*subjectVideoMatch.length)];
+    html += '<div class="video-intro">⭐ Your video: <strong>'+escapeHtml(v.title)+'</strong></div>'
+         +  '<div class="video-block"><iframe src="https://www.youtube.com/embed/'+v.id+'" allowfullscreen></iframe></div>';
+  }
+  if (L.intro) {
+    html += '<div class="lesson-stage"><div class="lesson-stage-label">💡 Did you know</div><div class="lesson-stage-text">'+L.intro+'</div></div>';
+  }
+  html += '<button class="check-btn" id="start-q-btn">Start the questions →</button>';
+  c.innerHTML = html;
+  document.getElementById('start-q-btn').onclick = showQuestion;
+}
+
+const DIFF_LABELS = { 1:'🟢 Easy', 2:'🟡 Medium', 3:'🟠 Hard', 4:'🔴 Extra Hard' };
+
+function showQuestion() {
+  const c = document.getElementById('modal-content');
+  const total = currentLesson.questions.length;
+  const q = currentLesson.questions[currentQuestionIdx];
+  const progress = (currentQuestionIdx / total) * 100;
+  c.innerHTML = `
+    <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div style="font-size:11px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.5px">Q ${currentQuestionIdx+1} of ${total}</div>
+      <div class="difficulty-badge d${q.d||1}">${DIFF_LABELS[q.d||1]}</div>
+    </div>
+    <div class="question">${q.q}</div>
+    <div class="options">${q.opts.map((o,i)=>'<button class="option" data-idx="'+i+'">'+o+'</button>').join('')}</div>
+    <button class="check-btn" id="check-btn" disabled>Check</button>`;
+  let selected = null;
+  c.querySelectorAll('.option').forEach(btn => {
+    btn.onclick = () => {
+      c.querySelectorAll('.option').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected'); selected = parseInt(btn.dataset.idx);
+      document.getElementById('check-btn').disabled = false;
+    };
+  });
+  document.getElementById('check-btn').onclick = () => {
+    if (selected === null) return;
+    c.querySelectorAll('.option').forEach((b,i) => {
+      b.disabled = true;
+      if (i === q.correct) b.classList.add('correct');
+      else if (i === selected) b.classList.add('incorrect');
+    });
+    const right = selected === q.correct;
+    if (right) { lessonCorrect++; lessonStreak++; playCorrect(); }
+    else { lessonStreak = 0; state.hearts = Math.max(0, state.hearts-1); saveState(); playWrong(); }
+    state.questionsAnswered++; saveState();
+    updateHeader();
+
+    // Motivation popups
+    if (lessonStreak === 5) showMotivation('5 IN A ROW! 🔥', 'You are on fire!');
+    else if (lessonStreak === 3) showMotivation('Nice streak!', '3 correct in a row');
+
+    const fb = document.createElement('div');
+    fb.className = 'feedback ' + (right ? 'correct' : 'incorrect');
+    fb.innerHTML = '<div class="feedback-title">'+(right?'✅ Nice work!':'❌ Not quite')+'</div><div class="feedback-explain">'+q.why+'</div>';
+    c.insertBefore(fb, document.getElementById('check-btn'));
+    const cb = document.getElementById('check-btn');
+    cb.textContent = (currentQuestionIdx+1 === total) ? 'Finish' : 'Continue'; cb.disabled = false;
+    cb.onclick = () => {
+      currentQuestionIdx++;
+      if (state.hearts <= 0) { closeModal(); openShop(); return; }
+      if (currentQuestionIdx >= total) finishLesson();
+      else showQuestion();
+    };
+    document.querySelector('.modal').scrollTop = document.querySelector('.modal').scrollHeight;
+  };
+}
+
+function finishLesson() {
+  const key = currentLesson.subject + '-' + currentLesson.uIdx + '-' + currentLesson.lIdx;
+  state.progress[key] = 'complete';
+  state.lessonsCompleted++;
+
+  const total = currentLesson.questions.length;
+  const elapsedMs = Date.now() - lessonStart;
+  const seconds = Math.round(elapsedMs / 1000);
+  const mm = Math.floor(seconds / 60), ss = seconds % 60;
+  const timeStr = mm > 0 ? `${mm}m ${ss}s` : `${ss}s`;
+  const speed = (lessonCorrect / Math.max(1, seconds / 60)).toFixed(1); // correct per minute
+  const pct = Math.round((lessonCorrect / total) * 100);
+
+  // Diamond reward
+  let diamonds = lessonCorrect * 4 + (currentLesson.isBoss ? 20 : 0) + (currentLesson.isBonus ? 15 : 0);
+  if (state.boost && Date.now() < state.boost.expires) diamonds *= state.boost.mult;
+  state.diamonds += diamonds;
+  saveState();
+
+  playComplete();
+  // Motivation by score
+  if (pct === 100) showMotivation('PERFECT! 🌟', 'Every single one right!');
+  else if (pct >= 80) showMotivation('Fantastic!', `${pct}% — well done`);
+  else if (pct >= 60) showMotivation('Well done!', `${pct}% — keep practising`);
+
+  const topic = SUBJECTS[currentLesson.subject].units[currentLesson.uIdx].title;
+  document.getElementById('modal-content').innerHTML = `
+    <div class="complete-screen">
+      <div class="trophy">${currentLesson.isBoss?'🏆':(currentLesson.isBonus?'✨':'🎉')}</div>
+      <div class="complete-title">Lesson complete!</div>
+      <div class="complete-sub">${currentLesson.name.replace(/^Boss: /,'')}</div>
+      <div class="complete-topic">📚 ${topic}</div>
+      <div class="reward-grid">
+        <div class="reward"><div class="reward-label">Score</div><div class="reward-value" style="color:var(--accent)">${pct}%</div></div>
+        <div class="reward"><div class="reward-label">Time</div><div class="reward-value">${timeStr}</div></div>
+        <div class="reward"><div class="reward-label">Speed</div><div class="reward-value">${speed}/min</div></div>
+        <div class="reward"><div class="reward-label">💎 Earned</div><div class="reward-value" style="color:var(--diamond)">+${diamonds}</div></div>
+        <div class="reward"><div class="reward-label">🔥 Streak</div><div class="reward-value" style="color:#FF9600">${state.streak}</div></div>
+        <div class="reward"><div class="reward-label">✅ Correct</div><div class="reward-value">${lessonCorrect}/${total}</div></div>
+      </div>
+      <button class="check-btn" onclick="closeModal()">Awesome!</button>
+    </div>`;
+}
+
+window.closeModal = function(){ document.getElementById('modal').classList.remove('show'); startMelody(); render(); };
+document.getElementById('modal-close').onclick = closeModal;
+
+document.querySelectorAll('.subject-tab').forEach(tab => { tab.onclick = () => { state.currentSubject = tab.dataset.subject; saveState(); render(); }; });
+
+/* ============================================================
+   DAILY REVISION — pick 5 random questions from completed lessons in this unit
+============================================================ */
+function openRevision(uIdx) {
+  const subj = SUBJECTS[state.currentSubject];
+  const unit = subj.units[uIdx];
+  const pool = [];
+  unit.lessons.forEach((lesson, lIdx) => {
+    const key = state.currentSubject+'-'+uIdx+'-'+lIdx;
+    if (state.progress[key] === 'complete') {
+      lesson.questions.forEach(q => pool.push(q));
+    }
+  });
+  if (pool.length === 0) return;
+  // Shuffle, take 5
+  const shuffled = pool.slice().sort(() => Math.random() - 0.5);
+  const picks = shuffled.slice(0, Math.min(5, shuffled.length));
+  currentLesson = { subject:state.currentSubject, uIdx, lIdx:-1, name:'Revision', icon:'🎯', isRevision:true, questions:picks };
+  currentQuestionIdx = 0; lessonCorrect = 0; lessonStreak = 0; lessonStart = Date.now();
+  stopMelody(); playStart();
+  document.getElementById('modal').classList.add('show');
+  document.querySelector('.modal').scrollTop = 0;
+  const c = document.getElementById('modal-content');
+  c.innerHTML = `
+    <div class="revision-screen">
+      <div class="revision-pill">🎯 Daily Revision</div>
+      <h2 style="font-family:'Fraunces',serif;font-size:24px;margin-bottom:8px;color:var(--ink)">Mixed questions from ${unit.title}</h2>
+      <p style="color:var(--ink-soft);font-weight:700;margin-bottom:20px">${picks.length} random questions from what you've learned. No new content — just practice!</p>
+      <button class="check-btn" id="rev-start">Start revision →</button>
+    </div>`;
+  document.getElementById('rev-start').onclick = showQuestion;
+}
+
+/* ============================================================
+   SETTINGS modal
+============================================================ */
+function openSettings() {
+  const c = document.getElementById('modal-content');
+  c.innerHTML = `
+    <h2 style="font-family:'Fraunces',serif;font-size:26px;margin-bottom:14px">⚙️ Settings</h2>
+    <h3 style="font-family:'Fraunces',serif;font-size:17px;margin-bottom:6px">Background theme</h3>
+    <p style="font-size:13px;color:var(--ink-soft);font-weight:600;margin-bottom:8px">"Auto" = light during day, dark at night.</p>
+    <div class="theme-grid" id="theme-grid">
+      <button class="theme-btn ${state.theme==='auto'?'active':''}" data-theme="auto" style="background:#fff;color:#333">🌓 Auto</button>
+      <button class="theme-btn ${state.theme==='light'?'active':''}" data-theme="light" style="background:#FFFAF1;color:#333">☀️ Light</button>
+      <button class="theme-btn ${state.theme==='dark'?'active':''}" data-theme="dark" style="background:#0F1530;color:#fff">🌙 Dark</button>
+      <button class="theme-btn ${state.theme==='blue'?'active':''}" data-theme="blue" style="background:#E3F2FD;color:#0D2840">💙 Blue</button>
+      <button class="theme-btn ${state.theme==='pink'?'active':''}" data-theme="pink" style="background:#FCE4EC;color:#3D1A2E">🌸 Pink</button>
+      <button class="theme-btn ${state.theme==='mint'?'active':''}" data-theme="mint" style="background:#E0F7EC;color:#0F2E1F">🌿 Mint</button>
+    </div>
+    <h3 style="font-family:'Fraunces',serif;font-size:17px;margin:20px 0 6px">Sound</h3>
+    <div class="toggle-row"><span>🎵 Background music</span><div class="toggle ${state.music?'on':''}" id="t-music"></div></div>
+    <div class="toggle-row"><span>🔊 Sound effects</span><div class="toggle ${state.sfx?'on':''}" id="t-sfx"></div></div>
+    <p style="font-size:12px;color:var(--ink-soft);margin-top:14px">Your progress: <strong>${state.lessonsCompleted}</strong> lessons completed, <strong>${state.questionsAnswered}</strong> questions answered.</p>
+  `;
+  document.getElementById('modal').classList.add('show');
+  document.querySelectorAll('#theme-grid .theme-btn').forEach(b => {
+    b.onclick = () => { state.theme = b.dataset.theme; saveState(); applyTheme(); openSettings(); };
+  });
+  document.getElementById('t-music').onclick = () => { state.music = !state.music; saveState(); if(state.music) startMelody(); else stopMelody(); openSettings(); };
+  document.getElementById('t-sfx').onclick = () => { state.sfx = !state.sfx; saveState(); openSettings(); };
+}
+document.getElementById('open-settings').onclick = openSettings;
+
+/* ============================================================
+   SHOP
+============================================================ */
+function openShop() {
+  const c = document.getElementById('modal-content');
+  const boostActive = state.boost && Date.now() < state.boost.expires;
+  c.innerHTML = `
+    <h2 style="font-family:'Fraunces',serif;font-size:26px;margin-bottom:6px">🛍️ Shop</h2>
+    <p style="font-size:13px;color:var(--ink-soft);font-weight:700;margin-bottom:18px">You have <span style="color:var(--diamond);font-weight:900">💎 ${state.diamonds}</span> &nbsp; <span style="color:var(--red);font-weight:900">❤️ ${state.hearts}/5</span></p>
+
+    <div class="shop-item">
+      <div class="shop-icon">❤️</div>
+      <div class="shop-item-body">
+        <div class="shop-item-title">Refill Hearts</div>
+        <div class="shop-item-desc">Get back to 5 hearts. Costs 50 diamonds.</div>
+      </div>
+      <button class="shop-buy-btn" id="buy-hearts" ${state.diamonds<50||state.hearts>=5?'disabled':''}>💎 50</button>
+    </div>
+
+    <div class="shop-item">
+      <div class="shop-icon">⚡</div>
+      <div class="shop-item-body">
+        <div class="shop-item-title">2× Diamond Boost (10 min)</div>
+        <div class="shop-item-desc">Double your diamonds in lessons for 10 minutes.</div>
+      </div>
+      <button class="shop-buy-btn" id="buy-2x" ${state.diamonds<30||boostActive?'disabled':''}>💎 30</button>
+    </div>
+
+    <div class="shop-item">
+      <div class="shop-icon">⚡⚡</div>
+      <div class="shop-item-body">
+        <div class="shop-item-title">3× Diamond Boost (10 min)</div>
+        <div class="shop-item-desc">Triple your diamonds in lessons for 10 minutes.</div>
+      </div>
+      <button class="shop-buy-btn" id="buy-3x" ${state.diamonds<50||boostActive?'disabled':''}>💎 50</button>
+    </div>
+
+    ${boostActive ? `<p style="margin-top:14px;text-align:center;color:var(--gold-dark);font-weight:800">⚡ ${state.boost.mult}× boost active!</p>` : ''}
+    ${state.hearts <= 0 ? '<p style="margin-top:18px;text-align:center;color:var(--red);font-weight:800;font-size:13px">No hearts left! Refill to keep learning.</p>' : ''}
+  `;
+  document.getElementById('modal').classList.add('show');
+
+  const buyHearts = document.getElementById('buy-hearts');
+  if (buyHearts && !buyHearts.disabled) buyHearts.onclick = () => { state.diamonds -= 50; state.hearts = 5; saveState(); playPurchase(); openShop(); };
+  const buy2x = document.getElementById('buy-2x');
+  if (buy2x && !buy2x.disabled) buy2x.onclick = () => { state.diamonds -= 30; state.boost = { mult:2, expires: Date.now() + 10*60*1000 }; saveState(); playPurchase(); openShop(); };
+  const buy3x = document.getElementById('buy-3x');
+  if (buy3x && !buy3x.disabled) buy3x.onclick = () => { state.diamonds -= 50; state.boost = { mult:3, expires: Date.now() + 10*60*1000 }; saveState(); playPurchase(); openShop(); };
+}
+document.getElementById('open-shop').onclick = openShop;
+
+/* ============================================================
+   BLOBB CHAT
+============================================================ */
+const BLOBB_GREETING = "Hello there! Need any help with science or math? I am right here.";
+let blobbHistory = [];
+function blobbRender() {
+  const m = document.getElementById('blobb-msgs');
+  m.innerHTML = blobbHistory.map(msg => `<div class="msg ${msg.who}">${escapeHtml(msg.text)}</div>`).join('');
+  m.scrollTop = m.scrollHeight;
+}
+function blobbOpen() {
+  document.getElementById('blobb-panel').classList.add('show');
+  if (blobbHistory.length === 0) { blobbHistory.push({ who:'bot', text:BLOBB_GREETING }); blobbRender(); }
+  setTimeout(() => document.getElementById('blobb-input').focus(), 200);
+}
+function blobbClose() { document.getElementById('blobb-panel').classList.remove('show'); }
+document.getElementById('blobb-fab').onclick = blobbOpen;
+document.getElementById('blobb-close').onclick = blobbClose;
+function blobbSend() {
+  const input = document.getElementById('blobb-input');
+  const text = input.value.trim(); if (!text) return;
+  blobbHistory.push({ who:'user', text });
+  input.value = '';
+  blobbRender();
+  setTimeout(() => {
+    const reply = blobbAnswer(text);
+    blobbHistory.push({ who:'bot', text:reply });
+    blobbRender();
+  }, 400);
+}
+document.getElementById('blobb-send').onclick = blobbSend;
+document.getElementById('blobb-input').addEventListener('keydown', e => { if (e.key === 'Enter') blobbSend(); });
+
+/* ============================================================
+   ADD VIDEO
+============================================================ */
+document.getElementById('add-vid-btn').onclick = () => {
+  const url = document.getElementById('vid-url').value.trim();
+  const title = document.getElementById('vid-title').value.trim();
+  const subject = document.getElementById('vid-subject').value;
+  const id = getYoutubeId(url);
+  if (!id) { alert('Please enter a valid YouTube URL or 11-character video ID.'); return; }
+  if (!title) { alert('Please give your video a title.'); return; }
+  state.userVideos.push({ id, title, subject }); saveState();
+  document.getElementById('vid-url').value = ''; document.getElementById('vid-title').value = '';
+  renderUserVideos();
+};
+
+/* ============================================================
+   INIT
+============================================================ */
+loadState();
+updateStreak();
+applyTheme();
+render();
+setTimeout(() => bobbySay(state.lessonsCompleted > 0 ? 'comeback' : 'welcome'), 800);
+
+// Start melody on first user interaction (browsers block autoplay)
+let melodyStarted = false;
+function tryStartMelody() {
+  if (!melodyStarted && state.music) {
+    melodyStarted = true;
+    startMelody();
+  }
+}
+document.addEventListener('click', tryStartMelody, { once: true });
+document.addEventListener('keydown', tryStartMelody, { once: true });
+</script>
 </body>
 </html>
