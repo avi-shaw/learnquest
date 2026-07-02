@@ -125,6 +125,7 @@
   .subject-tab.earth.active { background: var(--blue); color: white; border-color: var(--blue-dark); }
   .subject-tab.math.active { background: var(--purple); color: white; border-color: #9D4EDD; }
   .subject-tab.investments.active { background: #FFB300; color: white; border-color: #E59B00; }
+  .subject-tab.english.active { background: #E63946; color: white; border-color: #B82935; }
 
   /* ===== UNIT + PATH ===== */
   .unit-block { margin-bottom: 14px; }
@@ -453,6 +454,7 @@
       <div class="subject-tab earth" data-subject="earth">🌍 Earth</div>
       <div class="subject-tab math" data-subject="math">🧮 Math</div>
       <div class="subject-tab investments" data-subject="investments">📈 Investing</div>
+      <div class="subject-tab english" data-subject="english">📖 English</div>
     </div>
     <div id="units-container"></div>
   </div>
@@ -484,6 +486,7 @@
           <option value="earth">Earth</option>
           <option value="math">Math</option>
           <option value="investments">Investing</option>
+          <option value="english">English</option>
         </select>
         <button id="add-vid-btn">+ Add Video</button>
       </div>
@@ -1144,6 +1147,345 @@ const SUBJECTS = {
         ]
       }
     ]
+  },
+  english: {
+    color:'#E63946', colorDark:'#B82935',
+    units: [
+      {
+        title:'Unit 1 · Twelfth Night (Shakespeare)', sub:'Mistaken identity, gender, love and folly — 1601',
+        lessons:[
+          { name:'Plot & Setting', icon:'🎭',
+            intro:'Twelfth Night is a comedy set in Illyria. After a shipwreck, Viola disguises herself as a boy named Cesario and falls in love with Duke Orsino — who is in love with Olivia — who falls in love with "Cesario". Chaos and laughter follow.',
+            questions:[
+              { d:2, q:'Where is Twelfth Night set?', opts:['Verona','Illyria','Venice','Athens'], correct:1, why:'Illyria — a fictionalised coastal land, perfect for Shakespeare\'s romantic confusion.' },
+              { d:3, q:'Why does Viola disguise herself as a man?', opts:['She hates being female','She is shipwrecked alone in a strange land and disguise gives her safety and work','She wants revenge','She is forced by her brother'], correct:1, why:'Alone, washed up in Illyria with no protection, she takes the safer path of male disguise to serve at Orsino\'s court.' },
+              { d:3, q:'Who does Olivia fall in love with?', opts:['Orsino','Sebastian, immediately','"Cesario" (Viola in disguise)','Malvolio'], correct:2, why:'Olivia falls for "Cesario" — not knowing this is Viola disguised as a man. Classic Shakespearean dramatic irony.' },
+              { d:4, q:'The play is named "Twelfth Night" because it was meant to be performed on:', opts:['The 12th of any month','The 12th night after Christmas (Epiphany Eve), a festive carnival night of misrule','Viola\'s 12th birthday','The 12th scene'], correct:1, why:'Twelfth Night was a festival of inversion — servants ruled, men dressed as women — fitting the play\'s themes of disguise and disorder.' }
+            ]},
+          { name:'Characters', icon:'🎩',
+            intro:'Three storylines weave together: the romantic triangle (Viola/Orsino/Olivia), the comic plot against Malvolio, and the twin reunion (Viola/Sebastian).',
+            questions:[
+              { d:2, q:'Sebastian is Viola\'s:', opts:['Father','Twin brother (presumed drowned)','Cousin','Servant'], correct:1, why:'Her identical twin Sebastian — also believed dead in the shipwreck — turns up, causing further confusion.' },
+              { d:3, q:'Who is Feste?', opts:['Olivia\'s suitor','The Fool (jester) who serves both households and speaks much truth through jokes','Viola\'s nurse','Malvolio\'s brother'], correct:1, why:'Feste is the wise Fool — Shakespeare often gives his clowns the sharpest insights.' },
+              { d:4, q:'Why is Malvolio called a "puritan" by his enemies?', opts:['He is religious','He is humourless, self-important, and disapproves of fun — the play mocks this kind of joyless moralism','He prays a lot','He is named Puritan'], correct:1, why:'Maria says he is "a kind of puritan" — a self-righteous killjoy. The plot to humiliate him punishes this.' },
+              { d:4, q:'Sir Toby Belch represents the OPPOSITE of Malvolio because he stands for:', opts:['Hard work','Drunken revelry, excess and "cakes and ale" — life as a feast','Religious devotion','Romance'], correct:1, why:'His famous line "Dost thou think, because thou art virtuous, there shall be no more cakes and ale?" sums up the play\'s comic spirit against Malvolio.' }
+            ]},
+          { name:'Themes', icon:'💭',
+            intro:'Major themes: love\'s madness, identity, gender, appearance vs reality, social class, and the line between comedy and cruelty.',
+            questions:[
+              { d:3, q:'Which is the MOST central theme of Twelfth Night?', opts:['War','Disguise and mistaken identity, and what they reveal about love and the self','Magic','Royalty'], correct:1, why:'Almost every plot strand turns on someone being mistaken for someone else — and through disguise, characters discover who they really are.' },
+              { d:4, q:'How does the play explore GENDER fluidity (radical for 1601)?', opts:['It doesn\'t','Viola dressed as Cesario destabilises everyone — Olivia falls for "him", Orsino feels strangely drawn to "him" — questioning what gender really is','Only women appear','Only men appear'], correct:1, why:'Long before modern conversations, Shakespeare uses Viola/Cesario to show that romantic feeling can cross gender lines. Olivia loving a "man" who is actually a woman is the play\'s most provocative idea.' },
+              { d:4, q:'The cruel trick on Malvolio raises uncomfortable questions because:', opts:['It is funny with no downside','We laugh, but his treatment becomes genuinely cruel — the comedy darkens, asking if the "jokers" go too far','He deserves worse','It has no consequence'], correct:1, why:'Malvolio is locked up as mad. Many modern productions emphasise the cruelty, making us question who the real villains are.' }
+            ]},
+          { name:'Vocab — Set 1', icon:'📚',
+            intro:'Words from Twelfth Night to add to your vocabulary.',
+            questions:[
+              { d:2, q:'"DOTAGE" — Orsino accuses himself of dotage. It means:', opts:['Wisdom','Foolish, excessive affection (especially with age)','Anger','Honour'], correct:1, why:'Dotage = foolish or excessive fondness. Often used about obsessive love or doddering old age.' },
+              { d:3, q:'"REVELS" — Sir Toby loves them. They are:', opts:['Quiet prayers','Lively parties, feasting and merrymaking','Battles','Lessons'], correct:1, why:'Revels = noisy festivities. Shakespeare often uses it for celebratory chaos.' },
+              { d:3, q:'"COUNTENANCE" — appears throughout. It means:', opts:['Bank account','A person\'s face, expression, or composure (also: to approve of)','A type of cloth','A weapon'], correct:1, why:'Countenance = face/expression, or "to give approval to". A useful literary word.' },
+              { d:4, q:'"COZEN" — Malvolio is "cozened". It means to:', opts:['Embrace','Cheat or deceive someone','Praise','Hire'], correct:1, why:'Cozen = deceive, trick. Maria and Toby cozen Malvolio with the forged letter.' },
+              { d:4, q:'"MELANCHOLY" — Orsino\'s mood. It means:', opts:['Joyful','A deep, brooding sadness often considered romantic in this era','Confused','Angry'], correct:1, why:'Melancholy = brooding sadness. The Elizabethans found it almost fashionable — a sign of a "deep" soul.' }
+            ]},
+          { name:'Quote Analysis', icon:'💬',
+            intro:'Famous lines and what they really mean.',
+            questions:[
+              { d:3, q:'"If music be the food of love, play on..." (Orsino, Act 1 Scene 1). This shows Orsino is:', opts:['Hungry','In love with the IDEA of being in love — feeding his feelings with music','A musician','Asleep'], correct:1, why:'He wallows in romantic feeling, indulging his own emotions. He loves love itself more than Olivia.' },
+              { d:4, q:'"Some are born great, some achieve greatness, and some have greatness thrust upon them." Why is the play\'s use of this line IRONIC?', opts:['It is not ironic','Malvolio reads it in a forged letter and believes greatness is being "thrust upon" him — but he is actually being mocked','It is a real prophecy','Olivia wrote it'], correct:1, why:'Dramatic irony: WE know the letter is fake, but Malvolio doesn\'t. His self-deluded "greatness" is the joke.' },
+              { d:4, q:'"I am not what I am." (Viola). The deepest meaning is:', opts:['She forgot her name','She is in disguise — but it also raises the play\'s big question: who is anyone, really?','She doesn\'t exist','She is being silly'], correct:1, why:'A literal disguise statement that also probes identity itself — a philosophical kernel of the play.' }
+            ]},
+          { name:'Boss: Twelfth Night', icon:'🏆', isBoss:true,
+            questions:[
+              { d:4, q:'DRAMATIC IRONY is when:', opts:['A character is dramatic','The AUDIENCE knows something the characters don\'t','It rains on stage','Two stories combine'], correct:1, why:'We know Cesario is Viola; Orsino and Olivia don\'t. That gap = dramatic irony, the engine of the play\'s comedy.' },
+              { d:4, q:'How does Shakespeare USE the comedy of Twelfth Night to make a serious point?', opts:['He doesn\'t — it\'s only funny','By making us laugh at disguise and confusion, he asks us how stable identity, love and gender really are','It is a tragedy','It is non-fiction'], correct:1, why:'Great comedies do serious work. The laughter masks real philosophical questions about self and society.' },
+              { d:4, q:'At the play\'s end, MOST couples are happy — but Malvolio leaves vowing revenge. This suggests Shakespeare:', opts:['Forgot about him','Wanted a perfectly happy ending','Deliberately leaves a dark note — comedy has limits and exclusions','Made a mistake'], correct:2, why:'The unresolved Malvolio plotline gives the comedy a shadow — a sign of Shakespeare\'s sophistication.' },
+              { d:4, q:'Which line BEST summarises the play\'s spirit?', opts:['"To be or not to be"','"Some are born great, some achieve greatness..."','"If music be the food of love, play on"','"Friends, Romans, countrymen"'], correct:2, why:'The opening line captures the whole play: love as appetite, indulgence, music, longing.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 2 · The Importance of Being Earnest (Oscar Wilde)', sub:'Victorian satire, wit, and the masks we wear — 1895',
+        lessons:[
+          { name:'Plot & Setting', icon:'🎩',
+            intro:'Two London gentlemen — Jack and Algernon — each invent a fictitious person to escape social obligations. Jack pretends his wicked brother "Ernest" lives in town; Algernon invents an ill friend "Bunbury" in the country. Both end up courting women named Gwendolen and Cecily, who insist their suitors must be called Ernest.',
+            questions:[
+              { d:2, q:'What is "Bunburying"?', opts:['A type of pastry','Inventing a fictional friend or relative as an excuse to escape social duties','A real holiday','Going hunting'], correct:1, why:'Algernon\'s coinage: pretending you must visit "Bunbury" so you can dodge boring engagements. A perfect satire on Victorian double lives.' },
+              { d:3, q:'Why are Gwendolen and Cecily so determined to marry a man named "Ernest"?', opts:['It is a family tradition','They each believe the NAME itself is romantic and inspires confidence — Wilde mocks how the women fixate on a label rather than the person','It is a religious requirement','It pays well'], correct:1, why:'Both women are obsessed with the name, not the man. Wilde lampoons how arbitrary romantic ideals can be.' },
+              { d:4, q:'The play\'s subtitle is "A TRIVIAL Comedy for SERIOUS People." This is:', opts:['A mistake','Typical Wilde irony — the "trivial" play actually skewers serious Victorian hypocrisy, and "serious people" are the targets','A warning','Modest honesty'], correct:1, why:'Wilde\'s subtitle is a paradox: the trivial is serious; the serious are absurd. Classic Wildean inversion.' }
+            ]},
+          { name:'Wilde\'s Wit & Devices', icon:'✨',
+            intro:'Wilde is famous for EPIGRAMS — short, sharp, paradoxical statements — and inversions of common wisdom.',
+            questions:[
+              { d:3, q:'An EPIGRAM is:', opts:['A type of poem','A short, witty, often paradoxical saying that twists conventional wisdom','A scientific symbol','A piece of music'], correct:1, why:'Epigrams are Wilde\'s trademark. They sound profound, but reveal hypocrisy through wit.' },
+              { d:4, q:'"The truth is rarely pure and never simple." (Algernon). This is an example of:', opts:['Literal advice','A paradox — inverting the proverb "the truth will set you free" to expose how complex reality really is','A confession','Bad grammar'], correct:1, why:'Wilde flips the expected proverb. The paradox makes us re-examine the cliché.' },
+              { d:4, q:'"To lose one parent... may be regarded as a misfortune; to lose both looks like CARELESSNESS." (Lady Bracknell). The humour comes from:', opts:['Bad maths','Treating profound grief as a social faux pas — Wilde mocks aristocratic coldness through absurd politeness','A genuine accusation','A real fact'], correct:1, why:'The shocking switch from sympathy to disdain reveals how the upper class treated tragedy as inconvenience.' },
+              { d:4, q:'Lady Bracknell\'s interrogation of Jack about his suitability uses what literary device most?', opts:['Romance','SATIRE — exaggerating the Victorian class system to expose its absurdity','Tragedy','Realism'], correct:1, why:'Her checklist (income? address? politics? parents?) is so cold and mercenary it satirises Victorian marriage as a transaction.' }
+            ]},
+          { name:'Characters & Themes', icon:'👥',
+            questions:[
+              { d:2, q:'Lady Bracknell represents:', opts:['Modern feminism','The rigid, snobbish Victorian upper class','The working class','The clergy'], correct:1, why:'She is the play\'s gatekeeper of class — funny because Wilde sees right through her pretensions.' },
+              { d:3, q:'A central THEME of Earnest is:', opts:['War','The gap between appearance ("respectability") and reality (private indulgence) in Victorian society','Magic','Travel'], correct:1, why:'Everyone pretends to be earnest while leading double lives. Wilde shows respectability itself is a costume.' },
+              { d:4, q:'The play\'s title is a PUN on:', opts:['Two unrelated meanings','"Earnest" (sincere/serious) and the name "Ernest" — sincerity itself becomes a comic disguise','Money','Religion'], correct:1, why:'The whole comedy hinges on the wordplay. To be "earnest" should mean sincere — but the characters fake the name to fake sincerity.' },
+              { d:4, q:'Wilde uses INVERSION when characters say lines like "I never travel without my diary. One should always have something sensational to read in the train." The technique is to:', opts:['Tell the truth','Flip the expected logic for comic effect — diaries are private, not "sensational reading"','Lie outright','Quote real diaries'], correct:1, why:'Wilde takes a familiar idea and turns it upside down — revealing absurdity in everyday assumptions.' }
+            ]},
+          { name:'Vocab — Set 2', icon:'📚',
+            intro:'Sophisticated words used in Wilde\'s play.',
+            questions:[
+              { d:2, q:'"TRIVIAL" — used in the subtitle. It means:', opts:['Very important','Of little importance, frivolous, superficial','Three-sided','Painful'], correct:1, why:'Trivial = unimportant. Wilde uses it ironically — the "trivial" play is actually sharp social criticism.' },
+              { d:3, q:'"INDIFFERENCE" — a common Wildean attitude. It means:', opts:['Strong opinion','A lack of interest, concern, or feeling','Anger','Different from everyone'], correct:1, why:'Indifference = not caring. Wilde\'s characters affect indifference to seem fashionably cool.' },
+              { d:4, q:'"OSTENTATIOUS" — what Wilde mocks in society. It means:', opts:['Modest','Showy, designed to attract attention, flashy','Honest','Quiet'], correct:1, why:'Ostentatious = vulgar showing-off. A key concept Wilde satirises — fake virtue is ostentatious.' },
+              { d:4, q:'"INSCRUTABLE" — Lady Bracknell finds Jack\'s origins inscrutable. It means:', opts:['Easy to read','Impossible to understand, mysterious','Obviously poor','Aristocratic'], correct:1, why:'Inscrutable = unreadable, mysterious. His handbag-origin is unforgivably unclear to her.' },
+              { d:4, q:'"AFFECTATION" — a Wildean target. It means:', opts:['Genuine feeling','Pretentious behaviour or attitude meant to impress — fake manners','Truthfulness','A type of contract'], correct:1, why:'Affectation = pretending. Wilde reveals upper-class manners as elaborate affectations.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'Wilde\'s wit demands close reading.',
+            questions:[
+              { d:4, q:'"All women become like their mothers. That is their tragedy. No man does. That\'s HIS." (Algernon). The humour relies on:', opts:['A factual study','Inverting expectation TWICE — the second line reverses our anticipation, making the casual cruelty funny and unsettling','Random sentences','A real tragedy'], correct:1, why:'Wilde sets up the joke, then twists it again. Triple inversion — characteristic of his sharpest lines.' },
+              { d:4, q:'Wilde\'s plays are often called "comedies of MANNERS". This means:', opts:['Polite plays','Comedies that satirise the customs and behaviours of a particular social class','Comedies with no plot','Music-hall comedies'], correct:1, why:'A comedy of manners exposes the absurdity of class rituals — Wilde is its great Victorian master.' },
+              { d:4, q:'Wilde himself was famously prosecuted in 1895 for his secret life. This adds what dimension to Earnest?', opts:['None','Tragic poignancy — Wilde wrote about double lives WHILE leading one, knowing the cost','Pure coincidence','Made-up gossip'], correct:1, why:'The play\'s themes of hidden identity and respectable masks resonate with Wilde\'s own life — and his eventual ruin.' },
+              { d:4, q:'In the end, Jack discovers he REALLY IS named Ernest. What\'s the joke?', opts:['Pure luck','He has been "Ernest" all along without knowing — sincerity, like everything in Wilde, is a kind of accident','Magic intervened','Bad writing'], correct:1, why:'Even "earnestness" turns out to be a happy accident, not a virtue. Wilde\'s last great ironic punch.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 3 · The Hate U Give (Angie Thomas)', sub:'Race, voice, identity and justice — 2017',
+        lessons:[
+          { name:'Plot & Setting', icon:'🏘️',
+            intro:'Sixteen-year-old Starr Carter lives between two worlds: Garden Heights, her predominantly Black neighbourhood, and Williamson Prep, her mostly white private school. When her childhood friend Khalil is shot by a police officer, Starr is the only witness — and must decide whether to speak out.',
+            questions:[
+              { d:2, q:'Starr witnesses the killing of:', opts:['Her brother','Khalil, her childhood friend, by a police officer','Her father','A stranger'], correct:1, why:'Khalil, unarmed, is shot by Officer One-Fifteen during a traffic stop. Starr is the only witness.' },
+              { d:3, q:'Why does Starr feel she must live a "double life"?', opts:['She is dishonest','She has to behave differently at her white prep school vs at home in Garden Heights to fit in safely in both worlds','She has two families','She enjoys it'], correct:1, why:'Code-switching: Starr changes her speech and behaviour to navigate two worlds — a key theme of the novel.' },
+              { d:4, q:'The novel\'s title comes from Tupac Shakur\'s acronym "THUG LIFE", which stands for:', opts:['Tough Hustle Under Greed','The Hate U Give Little Infants F***s Everybody','The Highest Universal Gospel','It is just a name'], correct:1, why:'Tupac\'s acronym: the hate society gives children comes back as violence later. The novel\'s thesis in one line.' }
+            ]},
+          { name:'Characters', icon:'👨‍👩‍👧',
+            questions:[
+              { d:2, q:'Maverick Carter is Starr\'s:', opts:['Brother','Father — a former gang member turned shopkeeper who teaches his kids about Black pride','Boyfriend','Teacher'], correct:1, why:'Maverick is a complex father figure — protective, principled, scarred by his past, deeply political.' },
+              { d:3, q:'Why is Uncle Carlos\'s character significant?', opts:['He is funny','He is BLACK and a POLICE OFFICER — embodying the moral complexity of the police debate inside Starr\'s own family','He is Khalil\'s father','He owns the store'], correct:1, why:'Uncle Carlos refuses easy answers — he\'s a Black officer who also defends the police, complicating Starr\'s anger.' },
+              { d:3, q:'What role does Chris play?', opts:['He is Khalil\'s killer','Starr\'s white boyfriend — through him the novel explores interracial relationships and how he learns to listen','He is her teacher','He is her uncle'], correct:1, why:'Chris is a sympathetic, well-meaning white character whose journey models how allies can learn — imperfectly.' },
+              { d:4, q:'Hailey, Starr\'s white school friend, is significant because she:', opts:['Helps Starr','Reveals casual racism even in supposedly "good" people — forcing Starr to confront prejudice in her own friendship circle','Is Khalil\'s cousin','Is a lawyer'], correct:1, why:'Hailey\'s comments (calling Khalil a "drug dealer", her "fake protest") show how racism hides in plain sight, even among friends.' }
+            ]},
+          { name:'Major Themes', icon:'⚖️',
+            intro:'The novel braids together: racism & police brutality, double consciousness, the power of voice, community & loyalty, and the cycle of poverty.',
+            questions:[
+              { d:3, q:'"DOUBLE CONSCIOUSNESS" — a concept Thomas explores — means:', opts:['Being unconscious twice','The experience of seeing yourself partly through the eyes of a society that judges you — having to navigate TWO identities at once','Sleeping a lot','Being a twin'], correct:1, why:'Originally W.E.B. Du Bois\'s term. Starr lives it daily — being "Williamson Starr" and "Garden Heights Starr" simultaneously.' },
+              { d:4, q:'The novel argues that the most powerful tool against injustice is:', opts:['Money','Voice — speaking the truth, even when terrified, even when costly','Weapons','Silence'], correct:1, why:'Starr\'s arc is the journey from silenced witness to public voice. The book\'s emotional climax is her on the police car shouting.' },
+              { d:4, q:'Why is the THUG LIFE acronym so important to the novel\'s message?', opts:['It is just a song lyric','It argues that violence is not random — society\'s hatred (poverty, neglect, racism) creates the conditions that hurt everyone, including children','It is unrelated','It blames the children'], correct:1, why:'Thomas uses Tupac\'s line as a sociological argument: the hate society gives infants returns as broken communities. Cycles of harm, not bad individuals.' },
+              { d:4, q:'The novel\'s view of the POLICE is best described as:', opts:['All police are evil','Nuanced — One-Fifteen is shown as deadly, but Uncle Carlos (also a cop) is loving and principled. The PROBLEM is systemic, not "every officer"','All police are heroes','Police don\'t matter'], correct:1, why:'Thomas avoids cartoon villains. The novel critiques systems and structures, not individuals as types — making the critique stronger.' }
+            ]},
+          { name:'Vocab & Style', icon:'📚',
+            intro:'Words and stylistic features from Thomas\'s prose.',
+            questions:[
+              { d:2, q:'"VIGIL" — held for Khalil. It means:', opts:['A party','A peaceful gathering, often with candles, to honour or remember someone','A protest with violence','A trial'], correct:1, why:'A vigil is a quiet, communal act of remembrance — common after tragedies.' },
+              { d:3, q:'"INDICTMENT" — what Khalil\'s family hopes for. It means:', opts:['A reward','A formal charge or accusation, usually criminal — when a grand jury decides there\'s enough evidence for trial','A funeral','An apology'], correct:1, why:'Indictment = the legal first step toward prosecution. The novel\'s climax hinges on whether One-Fifteen will be indicted.' },
+              { d:3, q:'"CODE-SWITCHING" — what Starr does constantly. It means:', opts:['Computer programming','Adjusting your language, accent, or behaviour depending on the social context you\'re in','Lying','Texting'], correct:1, why:'Code-switching is a real phenomenon, especially for people moving between cultural contexts. Starr does it explicitly between Garden Heights and Williamson.' },
+              { d:4, q:'"APPROPRIATION" — Starr confronts Chris about cultural appropriation. It means:', opts:['Giving credit','Taking elements of a culture not your own, often without understanding, respect or credit','Sharing fairly','Inventing new culture'], correct:1, why:'Cultural appropriation is borrowing from a marginalised culture (e.g. slang, music, dress) without acknowledging its meaning or origin.' },
+              { d:4, q:'"SYSTEMIC" — used about racism. It means:', opts:['One person being mean','Built into the structures, laws, and institutions of a society, not just individual prejudice','A type of computer','Old-fashioned'], correct:1, why:'Systemic racism = embedded in housing, education, policing, etc. The novel argues this is harder to fix than just "bad apples".' }
+            ]},
+          { name:'Quote Analysis', icon:'💬',
+            intro:'Key lines from the novel and what they really say.',
+            questions:[
+              { d:4, q:'"What\'s the point of having a voice if you\'re gonna be silent in those moments you shouldn\'t be?" — Starr. This line captures:', opts:['A small worry','The novel\'s central moral argument — silence is complicity; bravery means speaking even when terrified','Just a school motto','A random thought'], correct:1, why:'This is the novel\'s thesis. Starr\'s entire arc — from witness to activist — turns on this question.' },
+              { d:4, q:'"Sometimes you can do everything right and things will still go wrong. The key is to never stop doing right." — Maverick. This advice is significant because it:', opts:['Tells Starr to give up','Acknowledges injustice (the world is unfair) while urging persistence — moral integrity even when it doesn\'t pay','Means he doesn\'t care','Promises a happy ending'], correct:1, why:'Maverick refuses both naive optimism and bitter cynicism. He offers Starr a way to keep going without illusions.' },
+              { d:4, q:'Tupac\'s "THUG LIFE" acronym is unpacked in the novel as a kind of:', opts:['Insult','SOCIAL DIAGNOSIS — explaining how cycles of poverty and neglect produce violence later, instead of blaming the victims','Magic spell','Joke'], correct:1, why:'Thomas reframes "thug" not as moral failure but as the predictable result of how children are treated. The acronym is the novel\'s argument in shorthand.' }
+            ]},
+          { name:'Boss: The Hate U Give', icon:'🏆', isBoss:true,
+            questions:[
+              { d:4, q:'Why does the novel use FIRST-PERSON narration from Starr\'s point of view?', opts:['It is easier','It puts the reader inside Starr\'s mind — feeling her code-switching, her grief, her fear, her growing voice — which is impossible from outside','It was Random','It saves words'], correct:1, why:'The first-person voice IS the novel\'s argument. We feel her double consciousness because we are inside it.' },
+              { d:4, q:'A common criticism that the novel is "too political" misses the point because:', opts:['It IS political and bad','Politics IS lived experience for Starr — her daily life IS the politics. Saying "stay out of politics" is itself a privilege','Politics is boring','It is not political'], correct:1, why:'Thomas\'s point: for marginalised people, separating "politics" from "life" is impossible. The book makes this visible to readers who could ignore it.' },
+              { d:4, q:'The ending — Officer One-Fifteen is NOT indicted, riots break out, but Starr finds her voice — is best described as:', opts:['Happily ever after','Realistic and unresolved — Starr personally grows but the systemic injustice continues. Thomas refuses easy resolution','A failure','Pure tragedy'], correct:1, why:'Thomas refuses the comfort of a tidy ending. The systemic problem persists; the personal growth is real. Both are true.' },
+              { d:4, q:'The novel\'s ULTIMATE message about hate and change is:', opts:['Hate wins','Naming injustice ("the hate u give") and refusing silence is how change begins — slow, costly, but necessary','Nothing matters','Run away'], correct:1, why:'The novel ends with Starr listing names — saying them out loud. Naming is resisting. Voice is the seed of change.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 4 · I Am Malala (Malala Yousafzai)', sub:'Education, courage and one girl\'s voice against the Taliban — 2013',
+        lessons:[
+          { name:'Plot & Setting', icon:'🏔️',
+            intro:'I Am Malala (2013) is a memoir, co-written with British journalist Christina Lamb. It tells Malala Yousafzai\'s life from her childhood in the Swat Valley of Pakistan, through the Taliban takeover, to the day she was shot — and beyond. The book is structured in parts: "Before the Taliban", "Under the Taliban", and the aftermath of the shooting.',
+            questions:[
+              { d:1, q:'Where is Malala from?', opts:['Afghanistan','The Swat Valley in northwest Pakistan','India','Iraq'], correct:1, why:'Malala\'s home is Mingora, in the beautiful Swat Valley of Pakistan — once a tourist destination before the Taliban took control.' },
+              { d:2, q:'I Am Malala is a:', opts:['Novel','Memoir (autobiography)','Poem','Play'], correct:1, why:'It\'s a memoir — a true first-person account of Malala\'s own life, co-written with journalist Christina Lamb.' },
+              { d:3, q:'On October 9, 2012, what happened to Malala?', opts:['She gave a UN speech','A Taliban gunman boarded her school bus and shot her in the head','She won the Nobel Prize','She moved to Britain'], correct:1, why:'At 15, she was shot at point-blank range on her school bus. She miraculously survived after being airlifted to Birmingham, UK.' },
+              { d:4, q:'The book is structured in chronological parts. The FIRST part is titled:', opts:['"After the Shooting"','"Before the Taliban" — her happy childhood in Swat','"In Birmingham"','"At the UN"'], correct:1, why:'"Before the Taliban" describes the lush Swat Valley and her carefree early years — setting up the contrast with what comes later.' }
+            ]},
+          { name:'Family & Key People', icon:'👨‍👩‍👧',
+            questions:[
+              { d:2, q:'Malala\'s father, Ziauddin Yousafzai, is:', opts:['A politician','An educator who founded the Khushal School and a fearless advocate for girls\' education','A soldier','A doctor'], correct:1, why:'Ziauddin is the central inspiration in her life — a progressive teacher who refused to silence himself, even at great personal risk.' },
+              { d:2, q:'Malala\'s mother is named:', opts:['Toor Pekai','Khushal','Christina','Atal'], correct:0, why:'Toor Pekai is her devout, loving mother. Khushal and Atal are Malala\'s younger BROTHERS; Christina Lamb is the co-author.' },
+              { d:3, q:'Who is Fazlullah?', opts:['A friend of Malala','The Taliban leader who took control of Swat Valley — known as the "Radio Mullah" for his radio broadcasts','Her teacher','A government official'], correct:1, why:'Fazlullah used radio broadcasts to spread Taliban propaganda — he became a symbol of how charisma and media can be weaponised against people.' },
+              { d:4, q:'Why is Christina Lamb\'s involvement as co-author significant?', opts:['She made it up','As an experienced British journalist, she helped shape Malala\'s personal story into a clear narrative AND added historical and political context about Pakistan','She translated it','She doesn\'t matter'], correct:1, why:'Lamb\'s journalism gives the memoir its broader political grounding — the book is BOTH personal and historical because of this collaboration.' },
+              { d:4, q:'Malala\'s family belongs to the Pashtun tribe. They follow the "Pashtunwali" code, which emphasises:', opts:['Wealth and power','Hospitality, honour, and protection of guests','Silence and obedience','Military service'], correct:1, why:'Pashtunwali is a centuries-old code of ethics centred on hospitality (melmastia), honour (nang) and refuge for those in need (nanawatai). It shapes the family\'s identity.' }
+            ]},
+          { name:'Themes', icon:'💭',
+            intro:'Major themes: education as a right, courage and resistance, faith (true Islam vs Taliban extremism), family bonds, women\'s rights, and the power of voice.',
+            questions:[
+              { d:2, q:'The CENTRAL cause Malala fights for is:', opts:['Free food','Education, especially for girls','Money for her family','Owning land'], correct:1, why:'Education — especially girls\' education — is the spine of the entire memoir. Everything radiates from this single value.' },
+              { d:3, q:'How does the book treat ISLAM as a theme?', opts:['It rejects Islam','It distinguishes between Malala\'s peaceful, tolerant faith and the violent extremism of the Taliban — who CLAIM to represent Islam but distort it','It ignores religion','It only criticises Islam'], correct:1, why:'A key argument of the book: the Taliban are NOT Islam. Malala holds onto her faith as a source of strength and peace, refusing to let extremists define it.' },
+              { d:4, q:'A central theme is "the power of one voice". How does Malala\'s story support this?', opts:['One voice changes nothing','A single teenage girl\'s refusal to be silenced inspired millions — proving that ordinary individuals can challenge systems of oppression','Voices only matter in groups','Only adults have power'], correct:1, why:'Her diary for the BBC, her speeches, her blog — all began as small acts of voice that grew into a global movement. The book argues voice is power.' },
+              { d:4, q:'COURAGE in the book is shown NOT as the absence of fear, but as:', opts:['Never being afraid','Acting bravely DESPITE being afraid — Malala admits her fear repeatedly, yet keeps speaking','Loud anger','Physical strength'], correct:1, why:'The memoir is honest about fear. Malala admits she was scared — that\'s what makes her courage real and relatable, not superhuman.' }
+            ]},
+          { name:'Vocab — Set 1', icon:'📚',
+            intro:'Words from the memoir to add to your vocabulary.',
+            questions:[
+              { d:2, q:'"ACTIVIST" — Malala is one. It means:', opts:['Someone who only watches','A person who works actively to bring about political or social change','A famous singer','Someone who exercises a lot'], correct:1, why:'An activist actively campaigns for a cause — Malala\'s entire memoir is the story of becoming one.' },
+              { d:3, q:'"OPPRESSION" — what the Taliban impose. It means:', opts:['Mild dislike','Prolonged cruel or unjust treatment, especially by those in power','Praise','Helping people'], correct:1, why:'Oppression is systemic, sustained cruelty. The Taliban ban music, education for girls, free dress — full oppression.' },
+              { d:3, q:'"EXTREMISM" — the Taliban\'s mindset. It means:', opts:['A balanced view','Holding extreme political or religious views, especially those resorting to violence','A type of sport','Moderation'], correct:1, why:'Extremism takes ideas to their most extreme, often violent conclusions. The book is a study of how extremism rises in a community.' },
+              { d:4, q:'"PROPAGANDA" — what Fazlullah\'s radio broadcasts produced. It means:', opts:['Honest news','Information (often biased or misleading) designed to promote a political view','Music for entertainment','Educational content'], correct:1, why:'Propaganda is persuasion disguised as truth. Fazlullah used radio to turn ordinary people into supporters — propaganda as a tool of takeover.' },
+              { d:4, q:'"RESILIENCE" — Malala\'s defining quality. It means:', opts:['Weakness','The ability to recover from difficulty; toughness in the face of setbacks','Loud anger','Wealth'], correct:1, why:'Resilience is bouncing back. After being shot in the head, Malala recovered, returned to school AND won the Nobel Prize — extraordinary resilience.' }
+            ]},
+          { name:'Vocab — Set 2', icon:'🔤',
+            intro:'More precise words to master from the memoir.',
+            questions:[
+              { d:3, q:'"PERSEVERANCE" — what kept her father\'s school open. It means:', opts:['Giving up','Continued steady effort to achieve something DESPITE difficulties','Wealth','Loud arguments'], correct:1, why:'Perseverance = persistence over time, especially when it\'s hard. Ziauddin\'s school survived because of it.' },
+              { d:3, q:'"DEFIANCE" — Malala\'s response to bans. It means:', opts:['Quiet agreement','Open resistance to authority or established rules; refusal to obey','Loving someone','Being shy'], correct:1, why:'Defiance is open, deliberate refusal. Going to school after the Taliban banned it = defiance.' },
+              { d:4, q:'"INDIGNATION" — a feeling she describes. It means:', opts:['Quiet happiness','Anger at unfairness or injustice — righteous anger','Sleepiness','Confusion'], correct:1, why:'Indignation is anger AT INJUSTICE. Not selfish anger — moral anger. A key emotion in activism.' },
+              { d:4, q:'"DEVOUT" — describes her mother\'s faith. It means:', opts:['Casual','Deeply religious and committed to one\'s faith','Doubtful','Wealthy'], correct:1, why:'Toor Pekai is devout — her faith is central to her life. Important word for discussing religion in literature.' },
+              { d:4, q:'"VINDICATE" — what Malala\'s survival did to her cause. It means:', opts:['To prove someone wrong','To prove that something is right, justified, or true after doubt','To attack','To forget'], correct:1, why:'Her survival and global impact VINDICATED her cause — showed the world that what she stood for was right.' }
+            ]},
+          { name:'Quote Analysis', icon:'💬',
+            intro:'Some of Malala\'s most famous lines and what they really mean.',
+            questions:[
+              { d:3, q:'"One child, one teacher, one book, one pen can change the world." This line uses repetition (anaphora) to argue that:', opts:['Education is expensive','HUGE change can start from the smallest, simplest tools — accessible to everyone, anywhere','Only one of each is allowed','Pens are magical'], correct:1, why:'The repetition of "one" makes the message universal and humble. World-changing power lies in ordinary classroom things — that\'s why education matters.' },
+              { d:4, q:'"I come from a country that was created at midnight. When I almost died it was just after midday." This opening uses contrast (juxtaposition) to:', opts:['Confuse the reader','Frame her personal story against the larger story of Pakistan — birth/death, beginning/near-end, midnight/midday','Be poetic for no reason','Discuss the weather'], correct:1, why:'Pakistan was born at midnight (15 Aug 1947). Malala nearly died at midday. The contrast knits her individual fate to her nation\'s.' },
+              { d:4, q:'"They thought that the bullets would silence us. But they failed." Why is the SHIFT from "they thought" to "they failed" so powerful?', opts:['It is dramatic for no reason','It moves from THE ENEMY\'S BELIEF to its DEFEAT in just two short sentences — the brevity itself is defiance','Bullets are loud','It rhymes'], correct:1, why:'Short, punchy sentences mirror her message: violence couldn\'t silence the truth. The structure ENACTS the resistance the words describe.' }
+            ]},
+          { name:'Boss: I Am Malala', icon:'🏆', isBoss:true,
+            questions:[
+              { d:3, q:'In 2014, at age 17, Malala became:', opts:['Prime Minister of Pakistan','The youngest person ever to win the Nobel Peace Prize','A pop singer','Hidden away'], correct:1, why:'At 17 she shared the Nobel Peace Prize with Indian activist Kailash Satyarthi — the youngest ever recipient.' },
+              { d:4, q:'A common LITERARY FEATURE of memoir that I Am Malala uses powerfully is:', opts:['Pure fiction','First-person voice — letting the reader inside Malala\'s thoughts, fears and dreams, making her relatable rather than a distant heroine','Third-person narration','No characters'], correct:1, why:'The first-person memoir form is the point: we see Malala not as a statue but as a real teenager. That intimacy IS the persuasion.' },
+              { d:4, q:'The book has been banned in many schools in Pakistan. The most likely reason for this is:', opts:['Bad writing','Its political criticism of extremism and its open advocacy of girls\' education are seen as threatening by some conservative groups','It is too long','It is fiction'], correct:1, why:'Banning a book about education for girls IS the very phenomenon the book describes. The ban itself proves Malala\'s point.' },
+              { d:4, q:'The ULTIMATE message of I Am Malala is best summarised as:', opts:['Run from danger','Education is a fundamental right worth standing up — and risking life — for; and one voice can light a fire that spreads globally','Stay quiet','Education doesn\'t matter'], correct:1, why:'Education + voice + courage. Three values that the entire memoir argues for — and that Malala\'s life embodies.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'Tougher reflection and analysis questions.',
+            questions:[
+              { d:4, q:'Critics sometimes call I Am Malala "co-written" rather than purely autobiographical. Why is this honest framing important to know?', opts:['It is fake','Christina Lamb shaped narrative and historical context — important to acknowledge how memoirs are CRAFTED, not just lived','It doesn\'t matter','Lamb wrote it all'], correct:1, why:'All memoirs are constructed — chosen, edited, shaped. Acknowledging Lamb\'s role shows literary maturity, not dishonesty.' },
+              { d:4, q:'Comparing Malala (memoir) with Starr in The Hate U Give (fiction), BOTH protagonists experience:', opts:['Nothing similar','Pressure to remain silent in the face of injustice, and the personal cost of choosing to use their voice','Identical events','Wealth'], correct:1, why:'Both stories ask the same question in different forms: when injustice happens, do you stay silent? Both heroines refuse. Great comparative angle for essays.' },
+              { d:4, q:'The book emphasises Malala\'s ORDINARINESS (loving her brothers, being scared of exams, watching TV) alongside her courage. Why is this craft choice important?', opts:['It is irrelevant','By showing her as a regular teenager, the book argues that EVERY child has the same right to education AND the same potential for courage','It pads the book out','It is a mistake'], correct:1, why:'If Malala were a superhero, her message wouldn\'t apply to us. By being ordinary, she shows extraordinary acts are possible for any child.' },
+              { d:4, q:'A strong ESSAY THESIS on I Am Malala might be:', opts:['"Malala is brave."','"Through the first-person narrative and the contrast between Malala\'s ordinary girlhood and extraordinary advocacy, Yousafzai argues that the right to education is both universal and worth risking life for."','"It is a long book."','"I liked the book."'], correct:1, why:'A strong thesis names the TECHNIQUES (first-person, contrast) and the ARGUMENT (universal right, worth risking). That\'s essay-ready.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 5 · The Outsiders (S.E. Hinton)', sub:'Class 9 prep — greasers, socs and one boy\'s coming of age — 1967',
+        lessons:[
+          { name:'Plot & Setting', icon:'🌆',
+            intro:'The Outsiders (1967) is set in 1960s Tulsa, Oklahoma. It follows 14-year-old Ponyboy Curtis, a "greaser" (poor East Side kid), as he clashes with the wealthy "Socs" (Socials, from the West Side). After a violent night involving a knife fight, Ponyboy and his friend Johnny flee — and the events that follow force them all to grow up fast. Cool fact: S.E. Hinton wrote this book when she was only 15–16 years old!',
+            questions:[
+              { d:1, q:'Where and when is The Outsiders set?', opts:['1960s Tulsa, Oklahoma','1930s New York','Modern London','1800s Texas'], correct:0, why:'Tulsa, Oklahoma in the mid-1960s — a real place divided by class, which Hinton knew from her own high school.' },
+              { d:2, q:'The two rival groups in the novel are:', opts:['Cowboys and Indians','Greasers (poor East Side) and Socs (rich West Side)','Sharks and Jets','Rockers and Mods'], correct:1, why:'The whole novel turns on this class divide. "Greaser" and "Soc" (short for Social) are how the two sides define themselves.' },
+              { d:3, q:'What violent event forces Ponyboy and Johnny to run away?', opts:['A robbery','Johnny kills Bob (a Soc) with a switchblade to save Ponyboy from being drowned','A car chase','A house fire'], correct:1, why:'The pivotal moment: a group of Socs jump Ponyboy and Johnny at the fountain. Bob is drowning Ponyboy. Johnny stabs Bob to save him.' },
+              { d:4, q:'A brilliant twist revealed at the END of the novel is that The Outsiders is:', opts:['A dream','Ponyboy\'s ENGLISH ESSAY — the book we\'re reading IS the assignment he\'s writing to pass his English class','A newspaper article','A trick'], correct:1, why:'Meta and beautiful: the last line loops back to the first line. The whole book is Ponyboy\'s essay — literature is how he processes trauma.' }
+            ]},
+          { name:'The Curtis Brothers', icon:'👨‍👨‍👦',
+            intro:'Ponyboy and his two older brothers Sodapop and Darry are orphans — their parents died in a car crash. Darry, only 20, has become the "dad" and works two jobs to keep the family together.',
+            questions:[
+              { d:1, q:'Who is the NARRATOR of The Outsiders?', opts:['Sodapop','Ponyboy Curtis','Dally','Johnny'], correct:1, why:'First-person narration from 14-year-old Ponyboy — his voice IS the book. His maturity as a narrator is part of the point.' },
+              { d:2, q:'Why do Ponyboy\'s older brothers care for him?', opts:['Their parents left on a trip','Their parents recently died in a car accident','His mother is ill','He was adopted'], correct:1, why:'The parents\' death is the emotional wound underneath everything. Darry becomes the reluctant father-figure.' },
+              { d:3, q:'Why do Ponyboy and Darry clash throughout the book?', opts:['They hate each other','Darry is strict because he has HAD TO become "the dad" — Ponyboy resents this and misinterprets Darry\'s toughness as coldness','Different sports teams','Money'], correct:1, why:'Darry\'s harshness is love in disguise. Ponyboy only realises this after Darry cries at the hospital — a turning point in their relationship.' },
+              { d:4, q:'Sodapop is often described as:', opts:['The angry one','The handsome, warm-hearted "movie-star looking" middle brother who dropped out of school to work — the emotional glue of the family','Cold and cruel','Uneducated and lazy'], correct:1, why:'Soda is warm, easygoing, and beloved. He mediates between Darry and Ponyboy. Hinton uses him to show that being a "greaser" doesn\'t mean being a "hood".' }
+            ]},
+          { name:'Johnny & Dally', icon:'🥀',
+            intro:'Johnny Cade — 16, abused at home, "the gang\'s pet" — is the novel\'s tragic heart. Dally Winston is the toughest, most hardened greaser — but the two are bonded by fierce loyalty.',
+            questions:[
+              { d:2, q:'Johnny Cade is described as:', opts:['Rich and loud','Small, nervous, with "big scared eyes" — physically abused at home and looked after by the gang','The leader of the greasers','A soc in disguise'], correct:1, why:'Johnny is the tender heart of the group. His terrible home life makes the gang his real family.' },
+              { d:3, q:'Why does Ponyboy say "of all of us, Dally was the one I liked least"?', opts:['Dally was ugly','Dally is genuinely dangerous — hardened, criminal, cold. Yet Johnny hero-worships him, which creates dramatic tension','Dally is a soc','Dally is a snob'], correct:1, why:'Dally is scary — but Johnny sees a hero in him. This gap between Ponyboy\'s view and Johnny\'s view is important.' },
+              { d:4, q:'Ponyboy realises after Johnny\'s death that "Johnny was the only thing Dally had ever loved." Why is this the KEY to understanding Dally?', opts:['Dally is romantic','His toughness was a mask for a deep capacity to love — losing Johnny destroys him, which explains his suicide-by-cop moments later','He hated everyone','He was faking'], correct:1, why:'Dally\'s hardness collapses when Johnny dies. His final act — waving an unloaded gun at police so they shoot him — is a broken man\'s exit, not aggression.' },
+              { d:4, q:'When Dally saves Johnny (and Ponyboy) after the fire, then dies for Johnny\'s loss, Hinton is showing that:', opts:['Dally is simply a criminal','Even the "toughest hood" has love, honour and vulnerability — Hinton refuses to let the reader dismiss anyone as "just a hood"','Only heroes are important','Nothing matters'], correct:1, why:'Hinton\'s central humanist argument: no one is only what society labels them. The "toughest" characters have the softest cores.' }
+            ]},
+          { name:'Themes', icon:'💭',
+            intro:'Major themes: class conflict, "outsider" identity, family and loyalty, the loss of innocence, violence and its cost, and — most beautifully — the idea that all groups struggle beneath their surfaces.',
+            questions:[
+              { d:2, q:'The CENTRAL conflict of the novel is between:', opts:['Boys and girls','Social classes — poor greasers vs rich socs','Different countries','Adults and children'], correct:1, why:'Class is the engine of every plot event. Hinton grew up watching this in her own school and it was her rage that fuelled the book at 15.' },
+              { d:3, q:'Cherry Valance tells Ponyboy: "Things are rough all over." What is her point?', opts:['The weather is bad','Even RICH kids (socs) suffer — different problems, real struggles. Both sides are "outsiders" in their own way','Only greasers struggle','Only socs struggle'], correct:1, why:'A pivotal line. Cherry challenges Ponyboy\'s black-and-white view: privilege doesn\'t erase pain. Everyone struggles.' },
+              { d:4, q:'The TITLE "The Outsiders" refers most deeply to:', opts:['Aliens','The greasers being outsiders to mainstream society — BUT also the socs feeling like outsiders in a different way; everyone in adolescence feels outside somewhere','A movie','No one'], correct:1, why:'The title works on multiple levels. Everyone in this book — greaser or soc, teen or adult — feels like an outsider. That\'s the human condition Hinton captures.' },
+              { d:4, q:'Johnny\'s dying words to Ponyboy — "Stay gold, Ponyboy. Stay gold." — refer to the theme of:', opts:['Money','Preserving innocence and goodness before "growing up" hardens you — from Frost\'s poem "Nothing Gold Can Stay"','Jewellery','Success'], correct:1, why:'"Gold" = the pure, hopeful part of you. Johnny begs Ponyboy not to become hardened like Dally. The whole novel is about this fight.' }
+            ]},
+          { name:'Symbols & Motifs', icon:'🌅',
+            intro:'Hinton\'s use of colour, poetry, weapons and cars carries the novel\'s meaning as much as the plot.',
+            questions:[
+              { d:3, q:'SUNSETS and SUNRISES in the novel symbolise:', opts:['Time','Beauty and shared humanity — both Ponyboy and Cherry watch the SAME sunset from different sides of town, showing what connects them','Danger','Nothing important'], correct:1, why:'The sunset scene proves Cherry\'s point: greasers and socs experience beauty identically. The sky belongs to everyone.' },
+              { d:3, q:'The Frost poem "NOTHING GOLD CAN STAY" is a motif meaning:', opts:['Money loses value','Beautiful, innocent, "gold" things (like new leaves, dawn, childhood) cannot last — everything must change and fade','Gold is worthless','Nothing stays gold'], correct:1, why:'A poem about the fleeting nature of innocence. Johnny quotes it because he KNOWS his own gold is fading. Devastating layer.' },
+              { d:4, q:'The GREASERS\' HAIR is a symbol of:', opts:['Bad hygiene','Identity, pride, and freedom from society\'s rules — cutting it (when Ponyboy and Johnny hide) is a symbolic loss of self','Fashion only','Money'], correct:1, why:'Their hair defines them. When they cut and dye it, Ponyboy mourns "It was my pride." Losing hair = losing identity.' },
+              { d:4, q:'Cherry\'s red CORVETTE and Randy\'s blue MUSTANG symbolise:', opts:['Just cars','Soc wealth AND the danger they represent — when a greaser sees "the blue Mustang", trouble is coming','Weather','Music'], correct:1, why:'Cars represent socs\' material advantage AND their power to threaten. A greaser knows a Mustang means an attack.' },
+              { d:4, q:'A beautiful META-DETAIL: the novel we read turns out to be Ponyboy\'s English essay. What does this suggest about literature?', opts:['Nothing','Writing/literature is HOW Ponyboy processes trauma and understands his world — the book itself argues for the power of storytelling','Ponyboy is lazy','It was accidental'], correct:1, why:'A gorgeous frame: the traumatised boy WRITES his way to understanding. Literature is survival — a very personal message from young Hinton herself.' }
+            ]},
+          { name:'Vocab — Set 1', icon:'📚',
+            intro:'Words from The Outsiders to add to your vocabulary.',
+            questions:[
+              { d:2, q:'"REEL" — Ponyboy is left reeling after Johnny\'s death. It means:', opts:['To dance','To feel stunned, disoriented, unsteady from a shock or blow','To catch fish','To speak quickly'], correct:1, why:'Reel = to stagger mentally from a shock. A very physical word for emotional pain.' },
+              { d:3, q:'"GALLANT" — Ponyboy admires the "gallant" Southern gentlemen from Gone With the Wind. It means:', opts:['Slow and dull','Brave, noble and courteous, especially toward danger','Wealthy','Foolish'], correct:1, why:'Gallant = brave AND courtly. Ponyboy applies this word to Dally at the end — reframing him as a doomed noble hero.' },
+              { d:4, q:'"AGHAST" — describes Cherry when she hears about Johnny\'s beating. It means:', opts:['Amused','Horrified, shocked into speechlessness','Bored','Angry'], correct:1, why:'Aghast = struck with horror. A stronger word than "shocked" — implies moral horror.' },
+              { d:4, q:'"IMPLORE" — characters implore each other at moments of desperation. It means:', opts:['To ignore','To beg someone earnestly, to plead','To attack','To agree'], correct:1, why:'Implore is stronger than "ask" — it\'s pleading with urgency. Useful in essays: "Ponyboy implores Darry to understand..."' },
+              { d:4, q:'"UNFATHOMABLE" — used for deep emotion or complexity. It means:', opts:['Easily understood','Impossible to fully understand or measure','Cheap','Musical'], correct:1, why:'Literally "cannot be sounded to the bottom". Perfect for describing grief or motivations in the novel.' }
+            ]},
+          { name:'Vocab — Set 2', icon:'🔤',
+            intro:'More sophisticated words for essay writing.',
+            questions:[
+              { d:3, q:'"DELINQUENT" — how society labels greasers. It means:', opts:['A hard worker','A young person guilty of minor crimes or antisocial behaviour','A wealthy student','A teacher'], correct:1, why:'Delinquent = a young offender. Hinton\'s point: the label doesn\'t capture the human beings underneath.' },
+              { d:3, q:'"IRONY" — the whole novel plays with it. In literary terms it means:', opts:['A metal','A gap between what is expected/said and what actually happens or is true','A joke about food','Perfect timing'], correct:1, why:'It\'s ironic that Dally, "the toughest hood," dies from love — the OPPOSITE of what his image suggests.' },
+              { d:4, q:'"DISILLUSIONED" — Ponyboy becomes this by the end. It means:', opts:['Excited','Having lost faith in something you once believed in — sadder but wiser','Confused','Rich'], correct:1, why:'Disillusioned = your illusions have been stripped away. The novel is a study in disillusion — and finding meaning after.' },
+              { d:4, q:'"CATHARSIS" — what Ponyboy achieves by writing the story. It means:', opts:['A type of car','Emotional release or purification through processing intense feelings, often via art','A punishment','A sports term'], correct:1, why:'Catharsis is an ancient Greek idea — releasing bottled emotion through storytelling. Ponyboy\'s essay IS his catharsis.' },
+              { d:4, q:'"ARCHETYPE" — the novel plays with these. It means:', opts:['A modern style','A classic, recognisable character type or model — "the tough hood", "the sensitive dreamer", etc.','A weapon','A car brand'], correct:1, why:'The novel uses archetypes (Dally the outlaw, Johnny the innocent) but then complicates them — making it richer than a "gang story".' }
+            ]},
+          { name:'Quote Analysis', icon:'💬',
+            intro:'The most famous lines of the novel — and their deeper meaning.',
+            questions:[
+              { d:3, q:'"Stay gold, Ponyboy. Stay gold." (Johnny, dying). This line is powerful because it:', opts:['Is short','Uses the Frost poem as a personal message — Johnny begs Ponyboy to hold onto his innocence and see beauty, even in a hard world','Talks about money','Rhymes'], correct:1, why:'Devastating economy: seven words carry the entire novel\'s theme. A dying boy\'s wisdom to a living friend.' },
+              { d:4, q:'"Things are rough all over." (Cherry Valance). Why is this line the moral CENTRE of the novel?', opts:['It is short','It shatters the greaser/soc binary — struggle is universal. This one line is Hinton\'s answer to "us vs them"','It rhymes','Ponyboy said it'], correct:1, why:'Everything else in the novel tests this line: is it TRUE that both sides struggle? Hinton\'s answer: yes.' },
+              { d:4, q:'"You get tough like me and you don\'t get hurt. You look out for yourself and nothing can touch you." (Dally). Ponyboy later realises this advice is:', opts:['Excellent','A lie — Dally\'s "toughness" was armour that shattered the moment he lost Johnny. Nothing kept him safe','True','Meaningless'], correct:1, why:'Dally\'s creed COLLAPSES with Johnny\'s death — proving that no armour protects you from love. Deeply ironic.' },
+              { d:4, q:'The novel begins and ends with the SAME sentence: "When I stepped out into the bright sunlight from the darkness of the movie house..." This CIRCULAR STRUCTURE suggests:', opts:['Hinton made a mistake','The story is Ponyboy\'s essay — writing it has been a journey; he is now DIFFERENT, though the sentence is the same','Nothing special','It is a printing error'], correct:1, why:'A gorgeous device: same words, transformed meaning. Ponyboy at the end has processed what Ponyboy at the beginning could not — the essay itself has done the work.' }
+            ]},
+          { name:'Boss: The Outsiders', icon:'🏆', isBoss:true,
+            questions:[
+              { d:3, q:'How did S.E. Hinton\'s AGE affect the writing of The Outsiders?', opts:['She was 60','She was 15–16 (a teenager!) when she wrote it — which is why the teenage voice feels so authentic','She was 40','Unknown'], correct:1, why:'Hinton wrote the novel as a teenager, based on her own high school observations. That\'s why Ponyboy\'s voice never feels "written down to" — she WAS Ponyboy\'s age.' },
+              { d:4, q:'"S.E." Hinton used INITIALS rather than her first name Susan. Why is this relevant?', opts:['She just liked initials','Her publisher feared boys wouldn\'t read a "gang" novel written by a WOMAN — a real piece of literary history about gender and marketing','Legal reasons','A mistake'], correct:1, why:'A telling detail about 1967 publishing: female authors of "boys\' books" often hid their names. Worth knowing in an essay.' },
+              { d:4, q:'The 3 deaths in the novel (Bob → Johnny → Dally) form a TRAGIC CHAIN. What does this pattern show?', opts:['Random events','Violence begets violence — each death causes the next; Hinton refuses to let violence look like a "solution"','Only bad luck','Nothing'], correct:1, why:'Bob\'s death forces Johnny\'s escape; Johnny\'s injuries kill him; Johnny\'s death drives Dally\'s suicide-by-cop. Cause and effect — Hinton\'s pacifist argument.' },
+              { d:4, q:'The ULTIMATE message of The Outsiders is best summarised as:', opts:['Fight your rivals','Every human being — whatever their label — deserves to be seen as a full person; and storytelling helps us understand each other','Money matters most','Give up'], correct:1, why:'Hinton\'s humanist argument, delivered through Ponyboy\'s slow realisation that "socs" and "greasers" are both fully human. Empathy is the novel\'s final gift.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'Deeper analysis and comparison — great essay preparation.',
+            questions:[
+              { d:4, q:'Ponyboy and Johnny bond over the poem "Nothing Gold Can Stay" and the novel Gone With the Wind. What does Hinton suggest about LITERATURE\'s role?', opts:['It is irrelevant','Literature is a bridge — how these tough greasers touch beauty, meaning, and each other\'s inner lives. Art HUMANISES','It is only for the rich','It is boring'], correct:1, why:'Hinton\'s deepest argument: books and poems aren\'t decoration — they\'re how outsiders find connection. The novel practises what it preaches.' },
+              { d:4, q:'Comparing Ponyboy (The Outsiders) with Starr Carter (The Hate U Give), BOTH young narrators experience:', opts:['Nothing similar','Being caught between two worlds and using their VOICE (Ponyboy\'s essay / Starr\'s speaking out) to make sense of trauma','Identical events','Wealth'], correct:1, why:'Powerful comparison for essays: both are young narrators who write/speak their way to understanding. Voice as survival.' },
+              { d:4, q:'Comparing The Outsiders with I Am Malala, both texts use:', opts:['Nothing similar','FIRST-PERSON narration to argue that a young person\'s voice deserves to be heard — even when adults dismiss it','Poetry only','Silence'], correct:1, why:'Both use "I" narration to place teenage voice at the centre of history — a brilliant comparative angle.' },
+              { d:4, q:'The novel\'s ending — Ponyboy sitting down to WRITE the essay we\'ve just read — is called a FRAME NARRATIVE. Its effect is to:', opts:['Confuse the reader','Show that the novel is CRAFTED by Ponyboy — grief has been transformed into meaning through the act of writing itself','Waste time','Add pages'], correct:1, why:'A frame narrative turns the whole book into an artefact of survival. The story is not what happened — it\'s what Ponyboy MADE of what happened.' },
+              { d:4, q:'A strong ESSAY THESIS on The Outsiders could be:', opts:['"The Outsiders is a book about a gang."','"Through Ponyboy\'s first-person narration and the recurring motif of Frost\'s \'Nothing Gold Can Stay\', Hinton argues that though innocence cannot be preserved, storytelling itself becomes a way to honour and understand its loss."','"I liked it."','"It has three deaths."'], correct:1, why:'A strong thesis names TECHNIQUES (first-person, motif) AND makes an arguable claim (innocence + storytelling). Essay-ready.' }
+            ]}
+        ]
+      },
+      {
+        title:'Unit 6 · Literary Skills Toolkit', sub:'Devices, essay structure & analysis — useful for ALL the books',
+        lessons:[
+          { name:'Literary Devices', icon:'🔧',
+            intro:'Spot these in any book — they\'re the tools writers use.',
+            questions:[
+              { d:2, q:'A METAPHOR directly states one thing IS another. Which is a metaphor?', opts:['"He is like a lion."','"He is a lion in battle."','"He fought hard."','"He was angry."'], correct:1, why:'Metaphor = direct equation ("A is B"). Simile uses "like/as" — that would be the first option.' },
+              { d:3, q:'FORESHADOWING is:', opts:['A bright light','Hints early in a story about what will happen later','The narrator\'s shadow','A summary'], correct:1, why:'Foreshadowing plants clues. In Twelfth Night, Viola\'s grief for "lost" Sebastian foreshadows his reappearance.' },
+              { d:3, q:'IRONY occurs when:', opts:['Something is sad','There is a gap between what is said/expected and what actually happens or is true','Two things rhyme','A character speaks'], correct:1, why:'Irony has three main forms: verbal (saying the opposite), situational (unexpected outcome), and dramatic (audience knows what characters don\'t).' },
+              { d:4, q:'A SYMBOL is an object/image that REPRESENTS a bigger idea. In The Hate U Give, KHALIL\'S HAIRBRUSH symbolises:', opts:['Hair care','How a harmless object was taken as a "weapon" — symbolising racial bias in policing','A fashion choice','Music'], correct:1, why:'The officer\'s claim that the brush was a gun makes it the perfect symbol of how Black bodies are over-read as threats.' },
+              { d:4, q:'PARADOX is a statement that:', opts:['Is obvious','Seems self-contradictory but reveals a deeper truth','Is funny','Is short'], correct:1, why:'Wilde\'s "the truth is rarely pure and never simple" looks contradictory (truth should be pure) but reveals reality is complex.' }
+            ]},
+          { name:'Essay Structure', icon:'✍️',
+            intro:'Most essay paragraphs use PEEL: Point, Evidence, Explain, Link.',
+            questions:[
+              { d:3, q:'In PEEL, "P" stands for:', opts:['Personal','POINT — the main argument of the paragraph (one clear sentence)','Picture','Please'], correct:1, why:'Start each paragraph with one clear argument — your point. Don\'t bury it.' },
+              { d:3, q:'"EVIDENCE" in PEEL usually means:', opts:['Your feelings','A specific quote, line or detail from the text that supports your point','Wikipedia','Internet memes'], correct:1, why:'Strong essays use direct textual evidence — short, embedded quotes are best.' },
+              { d:4, q:'"EXPLAIN" is where you:', opts:['Repeat the quote','Analyse HOW the evidence supports your point — language techniques, effects on the reader, implications','Add another quote','Write a joke'], correct:1, why:'This is the heart of the analysis. Don\'t just say "this shows X" — explain WHY the writer\'s words create that effect.' },
+              { d:4, q:'"LINK" closes the paragraph by:', opts:['Saying "in conclusion"','Linking back to the main argument of the essay, OR forward to the next paragraph','Linking on social media','Quoting a friend'], correct:1, why:'A linking sentence reminds the reader how this paragraph serves your overall thesis — keeps essays focused.' },
+              { d:4, q:'A strong THESIS for a Twelfth Night essay would be:', opts:['"Twelfth Night is a play"','"Through Viola\'s disguise, Shakespeare destabilises Elizabethan ideas of identity and gender, revealing both as performative"','"Twelfth Night is funny"','"I liked the play"'], correct:1, why:'A thesis takes a CLEAR, arguable position about HOW or WHY the text works — not just description.' }
+            ]},
+          { name:'Bonus Round', icon:'✨', isBonus:true,
+            intro:'Real analysis challenges across all three texts.',
+            questions:[
+              { d:4, q:'A student writes: "Lady Bracknell is mean because she rejects Jack." A better, ANALYTICAL version would be:', opts:['Same thing','"Lady Bracknell\'s rejection of Jack on the basis of his birth dramatises Wilde\'s satire of Victorian class snobbery — her values, not Jack, are the play\'s real target."','"She is very mean."','"Jack is annoying too."'], correct:1, why:'Move from describing characters to analysing what they REPRESENT. Always ask: what is the author DOING with this?' },
+              { d:4, q:'When comparing texts, the strongest essays:', opts:['List similarities','Use a clear THEMATIC angle (e.g. "voice as resistance") to compare HOW each text treats it — pointing out where they agree AND where they differ','Just summarise both','Pick a favourite'], correct:1, why:'Comparison essays need a unifying lens. "How does each text treat double identity?" links Viola, Jack, and Starr powerfully.' },
+              { d:4, q:'In QUOTES, the BEST way to embed evidence is:', opts:['Drop a long quote and move on','Quote SHORT phrases inside your own sentence — keep your voice driving the analysis','Never quote','Memorise full paragraphs'], correct:1, why:'Embedded short quotes show control. E.g.: Wilde\'s "trivial comedy for serious people" inverts expectations from the very subtitle.' },
+              { d:4, q:'A common analysis MISTAKE is "feature-spotting" — listing devices without analysis. Which sentence is GOOD?', opts:['"There is a metaphor here."','"Thomas\'s metaphor of \'two worlds\' makes Starr\'s code-switching feel exhausting, not just descriptive — the burden of double identity becomes physical for the reader."','"This is a simile."','"There is irony."'], correct:1, why:'Always go from "spotting" to EFFECT: what does this device DO to the reader, and how does it serve the text\'s argument?' },
+              { d:4, q:'The most impressive essays show AWARENESS of the writer\'s CHOICES. A great phrase to use is:', opts:['"It just happens"','"Shakespeare deliberately/ Wilde chooses to / Thomas frames..." — emphasising the AUTHOR as a craftsperson making decisions','"Stuff occurs"','"Whatever happens"'], correct:1, why:'Texts don\'t "just happen" — authors make decisions. Always foreground the author as a craftsperson with intent.' }
+            ]}
+        ]
+      }
+    ]
   }
 };
 </script>
@@ -1227,7 +1569,59 @@ const BLOBB_KB = [
   { keys:['risk','risky'], a:'Risk in investing means the chance of losing money. Higher potential returns usually come with higher risk. Diversification and patience help manage it.' },
   { keys:['saving','save money'], a:'Saving means setting money aside for later. Saving regularly — even small amounts — adds up over time. Once you have some saved, you can start investing it for growth.' },
   { keys:['sebi','sec '], a:'SEBI (in India) and the SEC (in the US) are stock-market regulators. They make rules and enforce them so the markets are fair and ordinary investors are protected from fraud.' },
-  { keys:['varsity','zerodha'], a:'Zerodha Varsity is a free educational resource for learning the stock market, made by India\'s largest broker. Varsity Junior is their kid-friendly animated series — a great place to start!' }
+  { keys:['varsity','zerodha'], a:'Zerodha Varsity is a free educational resource for learning the stock market, made by India\'s largest broker. Varsity Junior is their kid-friendly animated series — a great place to start!' },
+
+  // English literature & writing
+  { keys:['twelfth night','illyria'], a:'Twelfth Night (1601) is a Shakespeare comedy set in Illyria. After a shipwreck Viola disguises herself as a boy "Cesario" and falls for Duke Orsino, who loves Olivia, who falls for "Cesario" — classic mistaken-identity comedy with deeper questions about love and gender.' },
+  { keys:['viola','cesario'], a:'Viola is the heroine of Twelfth Night. Shipwrecked alone, she disguises herself as a young man "Cesario" to work for Duke Orsino. Her line "I am not what I am" plays on her disguise AND raises bigger questions about identity itself.' },
+  { keys:['malvolio'], a:'Malvolio is Olivia\'s humourless steward in Twelfth Night, tricked by a forged letter into believing Olivia loves him. The play\'s funniest plot — but his harsh treatment darkens the comedy, raising real questions about cruelty disguised as fun.' },
+  { keys:['feste','fool'], a:'Feste is the Fool (jester) in Twelfth Night. Like many Shakespeare clowns, his "foolish" songs and jokes actually contain the play\'s sharpest insights about love, mortality and folly.' },
+  { keys:['oscar wilde','wilde'], a:'Oscar Wilde (1854–1900) was an Irish playwright famous for sparkling wit, paradoxes and social satire. The Importance of Being Earnest (1895) is his most famous play — a comedy of manners that mocks Victorian respectability.' },
+  { keys:['being earnest','importance of being earnest'], a:'Wilde\'s The Importance of Being Earnest (1895) is a comedy about two men who invent fictional identities to escape social duties. Subtitled "A Trivial Comedy for Serious People", it ironically satirises everything Victorian society took seriously.' },
+  { keys:['lady bracknell'], a:'Lady Bracknell is the gatekeeping aunt in The Importance of Being Earnest — embodying Victorian upper-class snobbery. Her cold interrogation of Jack is one of literature\'s funniest satirical scenes.' },
+  { keys:['bunbury','bunburying'], a:'"Bunburying" is Algernon\'s coinage in Earnest: inventing a fictional sick friend (Bunbury) as an excuse to escape obligations. Wilde\'s satire of Victorian double lives — looking respectable while secretly avoiding duty.' },
+  { keys:['epigram'], a:'An epigram is a short, witty, often paradoxical saying that twists conventional wisdom. Wilde was a master: "The truth is rarely pure and never simple." Epigrams make the reader rethink clichés.' },
+  { keys:['the hate u give','thug life','starr carter','khalil'], a:'The Hate U Give (2017) by Angie Thomas is about Starr Carter, a Black 16-year-old who witnesses her friend Khalil shot by a police officer. The title refers to Tupac\'s acronym THUG LIFE = "The Hate U Give Little Infants F***s Everybody" — meaning society\'s hate towards children comes back as violence.' },
+  { keys:['code-switching','code switching'], a:'Code-switching is changing your language, accent or behaviour depending on social context. In The Hate U Give, Starr switches between "Williamson Starr" (her white-prep-school self) and "Garden Heights Starr" (her neighbourhood self) — a real lived experience for many people.' },
+  { keys:['double consciousness'], a:'"Double consciousness" — coined by W.E.B. Du Bois — means seeing yourself partly through the eyes of a society that judges you, having to balance two identities at once. Starr lives it daily in The Hate U Give.' },
+  { keys:['metaphor'], a:'A metaphor directly states one thing IS another — "he is a lion in battle" (not "like a lion" — that\'s a simile). Metaphors create vivid images and reveal connections.' },
+  { keys:['simile'], a:'A simile compares two things using "like" or "as" — "as brave as a lion", "ran like the wind". Less direct than a metaphor but easier to spot.' },
+  { keys:['irony','dramatic irony'], a:'Irony = a gap between what is said/expected and what actually happens. THREE kinds: VERBAL (saying the opposite for effect), SITUATIONAL (unexpected outcome), DRAMATIC (audience knows what characters don\'t — like Olivia falling for "Cesario").' },
+  { keys:['foreshadowing'], a:'Foreshadowing = hints early in a story about what will happen later. Often subtle on first reading, obvious on re-read. A way authors prepare us without spoiling.' },
+  { keys:['symbolism','symbol'], a:'A symbol is an object or image that represents a bigger idea. In The Hate U Give, Khalil\'s hairbrush (mistaken for a gun) symbolises how Black bodies are over-read as threats.' },
+  { keys:['paradox'], a:'A paradox is a statement that seems self-contradictory but reveals a deeper truth. Wilde\'s "I can resist everything except temptation" is a perfect paradox — sounding contradictory, but capturing real human weakness.' },
+  { keys:['satire'], a:'Satire uses humour, irony or exaggeration to expose folly or hypocrisy in society. The Importance of Being Earnest is satire — Wilde makes us laugh at Victorian respectability.' },
+  { keys:['theme','themes'], a:'A THEME is the central idea or argument of a text — what it\'s "really" about beyond the plot. Twelfth Night = love and identity. Earnest = appearance vs reality. The Hate U Give = voice and systemic injustice.' },
+  { keys:['peel','essay structure'], a:'PEEL is an essay paragraph structure: POINT (your argument), EVIDENCE (a quote/example), EXPLAIN (analyse HOW the evidence supports the point), LINK (back to your thesis or forward to next paragraph). Use it for every body paragraph.' },
+  { keys:['thesis statement','thesis'], a:'A thesis is your ESSAY\'S main argument — one clear, arguable sentence. Not "Twelfth Night is funny" (description) but "Through Viola\'s disguise, Shakespeare destabilises Elizabethan ideas of gender" (claim).' },
+
+  // I Am Malala
+  { keys:['malala','i am malala','yousafzai'], a:'I Am Malala (2013) is the memoir of Malala Yousafzai, co-written with British journalist Christina Lamb. It tells her story from her childhood in Pakistan\'s Swat Valley, through the Taliban takeover and her near-fatal shooting in 2012, to becoming the youngest Nobel Peace Prize winner in 2014.' },
+  { keys:['swat valley','mingora'], a:'The Swat Valley in northwest Pakistan is Malala\'s home. Once a lush tourist destination, it was taken over by the Taliban in the late 2000s. Mingora is her town.' },
+  { keys:['ziauddin'], a:'Ziauddin Yousafzai is Malala\'s father — an educator who founded the Khushal School and a fearless advocate for girls\' education. He is the central inspiration in her life.' },
+  { keys:['fazlullah','radio mullah'], a:'Fazlullah was the Taliban leader who took control of the Swat Valley. Known as the "Radio Mullah", he spread propaganda via radio broadcasts — a powerful example of how media can be weaponised.' },
+  { keys:['christina lamb'], a:'Christina Lamb is the award-winning British journalist who co-wrote I Am Malala with Malala. She shaped the narrative and added political/historical context, making the memoir both personal and broadly informative.' },
+  { keys:['pashtun','pashtunwali'], a:'The Pashtun are an ethnic group from Afghanistan and northwest Pakistan, including Malala\'s family. Pashtunwali is their centuries-old code of ethics, emphasising hospitality, honour and refuge for those in need.' },
+  { keys:['nobel peace','nobel prize'], a:'In 2014, at 17, Malala Yousafzai became the youngest person ever to win the Nobel Peace Prize — sharing it with Indian children\'s rights activist Kailash Satyarthi.' },
+  { keys:['memoir','autobiography'], a:'A memoir is a true first-person account of someone\'s life or part of it. Unlike a full autobiography, it usually focuses on specific themes or periods. I Am Malala is a memoir.' },
+  { keys:['propaganda'], a:'Propaganda is information (often biased or misleading) designed to promote a political view. In I Am Malala, Fazlullah\'s radio broadcasts are a classic example of propaganda being used to gain power.' },
+  { keys:['resilience'], a:'Resilience is the ability to recover from difficulty. Malala embodies it — shot in the head at 15, she recovered, returned to school, AND won the Nobel Prize. Real resilience isn\'t never falling; it\'s rising again.' },
+
+  // The Outsiders
+  { keys:['outsiders','the outsiders','se hinton','s.e. hinton','hinton'], a:'The Outsiders (1967) by S.E. Hinton is a coming-of-age novel set in 1960s Tulsa, Oklahoma. It follows 14-year-old Ponyboy Curtis, a "greaser", and his clash with the wealthy "Socs". Amazing fact: Hinton wrote it when she was only 15-16 years old!' },
+  { keys:['ponyboy','pony boy','curtis'], a:'Ponyboy Curtis is the 14-year-old first-person narrator of The Outsiders. He\'s a "greaser" who loves reading, sunsets and Robert Frost\'s poetry — sensitive in a violent world. The whole novel is revealed at the end to be his English essay.' },
+  { keys:['darry','darrel'], a:'Darry Curtis is Ponyboy\'s eldest brother — just 20, but forced to become the family "dad" after their parents died in a car crash. He works two jobs. His strictness looks cold, but it\'s love in disguise.' },
+  { keys:['sodapop','soda '], a:'Sodapop Curtis is the middle Curtis brother — handsome, warm, easygoing. He dropped out of school to help support the family and mediates between Darry and Ponyboy. The emotional glue of the family.' },
+  { keys:['johnny cade','johnny '], a:'Johnny Cade is a 16-year-old greaser — small, quiet, physically abused at home. Called "the gang\'s pet", he becomes the novel\'s tragic heart. His dying words to Ponyboy — "Stay gold, Ponyboy" — are among the most famous in YA literature.' },
+  { keys:['dally','dallas winston'], a:'Dallas "Dally" Winston is the toughest greaser — hardened, criminal, cold on the outside. But he loves Johnny deeply. When Johnny dies, Dally forces the police to shoot him — his tough shell hid a fragile heart.' },
+  { keys:['greasers'], a:'"Greasers" are the poor East Side kids in The Outsiders — nicknamed for their oiled hair. They wear leather jackets and are looked down on as "hoods". But Hinton shows them as full human beings, not stereotypes.' },
+  { keys:['socs','soc ','socials'], a:'"Socs" (short for Socials) are the wealthy West Side kids in The Outsiders — they drive Corvettes and Mustangs and jump greasers for fun. But Cherry Valance tells Ponyboy "things are rough all over" — even socs have their own struggles.' },
+  { keys:['cherry valance'], a:'Cherry Valance is a soc girl who befriends Ponyboy at a drive-in. Her famous line "things are rough all over" is the moral centre of the novel — she teaches Ponyboy that ALL groups suffer, not just his side.' },
+  { keys:['stay gold','nothing gold can stay'], a:'"Nothing Gold Can Stay" is a Robert Frost poem quoted throughout The Outsiders. It says nothing beautiful, pure or "gold" (like innocence) can last. Johnny\'s dying words — "Stay gold, Ponyboy" — beg Ponyboy to hold onto his goodness anyway.' },
+  { keys:['gone with the wind'], a:'Gone With the Wind is the novel Ponyboy and Johnny read together in the abandoned church in The Outsiders. Johnny is captivated by the "gallant" Southern gentlemen — a lens through which he understands Dally\'s heroism.' },
+  { keys:['coming of age','bildungsroman'], a:'A coming-of-age novel (or "bildungsroman") follows a young person\'s growth into maturity — often through hardship. The Outsiders is a classic example: Ponyboy starts naive, loses innocence, and finds a new understanding.' },
+  { keys:['frame narrative','framed narrative'], a:'A frame narrative is a story WITHIN a story. The Outsiders is a great example: the whole novel turns out to be Ponyboy\'s English essay — the book we read IS the assignment. The frame gives the story new meaning.' },
+  { keys:['catharsis'], a:'Catharsis is emotional release or purification through processing intense feelings — often through art. In The Outsiders, Ponyboy writing his essay IS his catharsis: literature helps him survive his grief.' }
 ];
 
 function blobbAnswer(text) {
@@ -1460,7 +1854,7 @@ function renderUserVideos() {
     wrap.innerHTML = '<div style="font-size:11px;color:var(--ink-soft);font-weight:600;text-align:center;padding:5px">None yet</div>';
     return;
   }
-  const icons = { biology:'🌱', chemistry:'⚗️', earth:'🌍', math:'🧮', investments:'📈' };
+  const icons = { biology:'🌱', chemistry:'⚗️', earth:'🌍', math:'🧮', investments:'📈', english:'📖' };
   wrap.innerHTML = state.userVideos.map((v,i) =>
     `<div class="your-video-item"><span>${icons[v.subject]||'📺'} ${escapeHtml(v.title)}</span><button onclick="removeVideo(${i})">✕</button></div>`
   ).join('');
